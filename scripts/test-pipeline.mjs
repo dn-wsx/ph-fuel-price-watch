@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { addDays, CONFIG, fuelChange, windows, forecast, calibrate } from './model.mjs';
 import { parseOpinet } from './market.mjs';
 import { ANNOUNCEMENTS_URL } from './news.mjs';
-import { runUpdate, PUBLIC_FORECAST_URL } from './update.mjs';
+import { runUpdate, PUBLIC_FORECAST_URL, historyRows } from './update.mjs';
 
 const fixture = JSON.parse(await fs.readFile(new URL('./fixtures/updater.json', import.meta.url), 'utf8'));
 const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'fuel-pipeline-'));
@@ -45,6 +45,18 @@ const fetchImpl = async (url) => {
 };
 const options = { dataDir, today: fixture.asOf, now: Date.parse(fixture.now), clock: () => Date.parse(fixture.now), marketLoaders, fetchImpl, pdfText: (buf) => buf.toString() };
 try {
+  const pendingRows = historyRows({}, {}, '2026-12-01');
+  assert.equal(pendingRows.length, 1);
+  assert.equal(pendingRows[0].date, '2026-12-01');
+  assert.equal(pendingRows[0].pending, true);
+  assert.deepEqual(pendingRows[0].fuels.gasoline.actual, null);
+  const partialRows = historyRows({ '2026-12-01': { gasoline: -3, fuelSources: { gasoline: { kind: 'manual', source: 'Manual override', provisional: false } } } }, {}, '2026-12-01');
+  assert.equal(partialRows[0].pending, true);
+  assert.equal(partialRows[0].fuels.gasoline.actual, -3);
+  assert.equal(partialRows[0].fuels.diesel.actual, null);
+  const officialRows = historyRows({ '2026-12-01': { gasoline: -3, diesel: -3.1, kerosene: -3, source: 'DOE Oil Monitor', fuelSources: {} } }, {}, '2026-12-01');
+  assert.equal(officialRows[0].pending, false);
+  assert.equal(officialRows[0].fuels.kerosene.actual, -3);
   const previous = { '2026-11-10': { gasoline: { value: -4 }, snapshots: { 5: { at: '2026-11-09T08:00:00Z', gasoline: -4 } } }, '2026-11-17': { snapshots: { 1: { at: '2026-11-10T08:00:00Z', gasoline: -4 } } } };
   await save('forecast-log.json', previous);
   await runUpdate(options);
@@ -84,6 +96,22 @@ try {
   output = conflictingNewsOutput;
   await runUpdate(options);
   output = await read('forecast.json');
+  const november17Output = output;
+  await runUpdate({ ...options, today: '2026-12-03', now: Date.parse('2026-12-03T08:00:00Z'), clock: () => Date.parse('2026-12-03T08:00:00Z') });
+  const decemberOutput = await read('forecast.json');
+  const dec1 = decemberOutput.history.find((row) => row.date === '2026-12-01');
+  assert.equal(dec1.pending, true);
+  assert.equal(dec1.fuels.gasoline.actual, null);
+  assert.equal(dec1.fuels.diesel.actual, null);
+  assert.equal(dec1.fuels.kerosene.actual, null);
+  assert.equal(decemberOutput.latestActuals.date, '2026-12-01');
+  assert.deepEqual(decemberOutput.latestActuals.missing, ['gasoline', 'diesel', 'kerosene']);
+  publicPayload = november17Output;
+  await runUpdate(options);
+  output = await read('forecast.json');
+  /*
+  Restore the fixture's November 17 publication checkpoint before advancing official reports.
+  */
   publicPayload = output;
 
   reports['2026-11-10'] = { name: 'Oil Monitor 10 November 2026', text: fixture.promotion };

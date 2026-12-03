@@ -32,6 +32,22 @@ assert.match(elements['#benchmark'].innerHTML, /USD\/barrel/);
 assert.match(elements['#benchmark'].innerHTML, /https:\/\/doe.gov.ph\/report.pdf/);
 assert.doesNotMatch(elements['#board'].innerHTML, /3 of 4/);
 assert.doesNotMatch(elements['#live'].innerHTML, /Every row above/);
+elements = await render({
+  ...base,
+  history: [{
+    date: '2026-12-01',
+    pending: true,
+    source: 'Pending official actual',
+    fuels: {
+      gasoline: { forecast: 2.99, actual: null, source: 'Pending official actual' },
+      diesel: { forecast: 1.91, actual: null, source: 'Pending official actual' },
+      kerosene: { forecast: 1.46, actual: null, source: 'Pending official actual' },
+    },
+  }],
+});
+assert.match(elements['#history'].innerHTML, /December 1/);
+assert.match(elements['#history'].innerHTML, /Pending official actual/);
+assert.match(elements['#history'].innerHTML, />—<\/span>/);
 elements = await render({ ...base, benchmark: { checks: [{ date: '2026-10-27', source: 'javascript:alert(1)', status: 'report-window-mismatch', fuels: {} }] } });
 assert.doesNotMatch(elements['#banner'].innerHTML, /benchmark/i);
 assert.match(elements['#benchmark'].innerHTML, /trading dates/i);

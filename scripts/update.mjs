@@ -12,6 +12,34 @@ import { readUrl } from './http.mjs';
 export const PUBLIC_FORECAST_URL = 'https://dn-wsx.github.io/ph-fuel-price-watch/data/forecast.json';
 
 const MODEL_VERSION = 2; // bump when the maths changes: saved back-test rows are rebuilt, live forecasts are kept as history
+export function historyRows(actuals = {}, log = {}, latestTuesday = null) {
+  const dates = new Set(Object.keys(actuals));
+  if (latestTuesday) {
+    const latest = actuals[latestTuesday] ?? {};
+    if (FUELS.some((fuel) => !Number.isFinite(latest[fuel]))) dates.add(latestTuesday);
+  }
+  return [...dates].sort().reverse().slice(0, 26).map((date) => {
+    const entry = actuals[date] ?? {};
+    const pending = FUELS.some((fuel) => !Number.isFinite(entry[fuel]));
+    const fuels = Object.fromEntries(FUELS.map((fuel) => {
+      const actual = Number.isFinite(entry[fuel]) ? entry[fuel] : null;
+      const provenance = actual != null
+        ? sourceFor(entry, fuel)
+        : { source: 'Pending official actual', sourceUrl: null, items: [], provisional: false };
+      return [fuel, { actual, forecast: log[date]?.[fuel]?.value ?? null, ...provenance }];
+    }));
+    return {
+      date,
+      fuels,
+      backtest: log[date]?.backtest === true,
+      pending,
+      provisional: entry.provisional === true,
+      source: entry.source ?? (pending ? 'Pending official actual' : 'Recorded adjustment'),
+      sourceUrl: entry.sourceUrl ?? null,
+      items: entry.items ?? [],
+    };
+  });
+}
 export async function runUpdate({ dataDir = new URL('../data/', import.meta.url), clock = Date.now, now = clock(), today = manilaToday(now), marketLoaders = { yahoo, usdphp, opinet }, fetchImpl = fetch, pdfText, signal = AbortSignal.timeout(240_000) } = {}) {
   const D = dataDir;
   const timestamp = new Date(now).toISOString();
@@ -194,16 +222,8 @@ export async function runUpdate({ dataDir = new URL('../data/', import.meta.url)
   }, snapshotKey);
   await write('forecast-log.json', log);
 
-  const history = Object.keys(actuals).sort().reverse().slice(0, 26).map((date) => ({
-    date,
-    fuels: Object.fromEntries(FUELS.map((k) => [k, { actual: actuals[date][k] ?? null, forecast: log[date]?.[k]?.value ?? null, ...sourceFor(actuals[date], k) }])),
-    backtest: log[date]?.backtest === true,
-    provisional: actuals[date].provisional === true,
-    source: actuals[date].source ?? 'Recorded adjustment',
-    sourceUrl: actuals[date].sourceUrl ?? null,
-    items: actuals[date].items ?? [],
-  }));
   const latestTuesday = latestEffectiveTuesday(today);
+  const history = historyRows(actuals, log, latestTuesday);
   const latestEntry = actuals[latestTuesday] ?? {};
   const missingActuals = FUELS.filter((fuel) => !Number.isFinite(latestEntry[fuel]));
   const latestActuals = {

@@ -21,7 +21,9 @@ function historyTable(rows) {
   const cells = (r, k) => {
     const { forecast: f, actual: a, source, sourceUrl, items, provisional } = r.fuels[k], miss = f != null && a != null ? f - a : null;
     const url = safeUrl(sourceUrl ?? items?.[0]?.link);
-    const actual = `${url ? `<a href="${url}" title="${esc(source)}" rel="noopener">${signed(a)}</a>` : `<span title="${esc(source ?? r.source)}">${signed(a)}</span>`}${provisional ? '<sup title="Provisional actual">†</sup>' : ''}`;
+    const actual = r.pending && a == null
+      ? '<span class="muted" title="Pending official actual">—</span>'
+      : `${url ? `<a href="${url}" title="${esc(source)}" rel="noopener">${signed(a)}</a>` : `<span title="${esc(source ?? r.source)}">${signed(a)}</span>`}${provisional ? '<sup title="Provisional actual">†</sup>' : ''}`;
     return `<td class="num grp fc">${signed(f)}${r.backtest && f != null ? '<sup>*</sup>' : ''}</td>
       <td class="num act ${a < 0 ? 'down' : a > 0 ? 'up' : ''}">${actual}</td>
       <td class="num">${miss == null ? '<span class="muted">—</span>' : `<span class="miss ${grade(miss)}" title="Forecast was ₱${Math.abs(miss).toFixed(2)} ${miss > 0 ? 'higher' : 'lower'} than the actual">${signed(miss)}</span>`}</td>`;
@@ -30,7 +32,7 @@ function historyTable(rows) {
   const body = rows.map((r) => {
     const date = fmtDate(r.date, r.date.startsWith(year) ? { month: 'short', day: 'numeric' } : { month: 'short', day: 'numeric', year: 'numeric' });
     const url = safeUrl(r.sourceUrl ?? r.items?.[0]?.link);
-    return `<tr><td class="date" title="${esc(`${fmtDate(r.date)} · ${r.source ?? 'Recorded adjustment'}`)}">${url ? `<a href="${url}" rel="noopener">${date}</a>` : date}${r.provisional ? '<br><small class="muted">Provisional</small>' : ''}</td>${FUEL_KEYS.map((k) => cells(r, k)).join('')}</tr>`;
+    return `<tr><td class="date" title="${esc(`${fmtDate(r.date)} · ${r.source ?? 'Recorded adjustment'}`)}">${url ? `<a href="${url}" rel="noopener">${date}</a>` : date}${r.pending ? '<br><small class="muted">Pending official actual</small>' : r.provisional ? '<br><small class="muted">Provisional</small>' : ''}</td>${FUEL_KEYS.map((k) => cells(r, k)).join('')}</tr>`;
   }).join('');
   const foot = FUEL_KEYS.map((k) => {
     const both = rows.filter((r) => !(r.fuels[k].provisional ?? r.provisional)).map((r) => r.fuels[k]).filter((x) => x.forecast != null && x.actual != null);

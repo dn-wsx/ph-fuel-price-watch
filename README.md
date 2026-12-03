@@ -10,7 +10,7 @@ An estimate of next Tuesday's pump price change in the Philippines (gasoline, di
 - **Trading days.** "Based on 2 of 5 trading days" tells you how much of the week's Singapore trading has been seen so far.
 - **Confidence** (low, medium, high), based on how many days have been seen and how much history there is.
 - **News cross-check.** From about Thursday, news outlets publish their own estimates. They are listed beside ours for comparison and are not used in our number.
-- **Forecast vs. actual.** For each past Tuesday: our forecast, the announced adjustment, and the miss. Green is within ₱1, amber is ₱1 to ₱2.50, red is more. Rows marked with * were rebuilt afterwards from that week's finished data. Provisional actuals are clearly labelled and do not influence calibration or confirmed accuracy scores.
+- **Forecast vs. actual.** For each past Tuesday: our forecast, the announced adjustment, and the miss. A latest Tuesday with no confirmed source is shown as a pending official actual with no guessed value. Green is within ₱1, amber is ₱1 to ₱2.50, red is more. Rows marked with * were rebuilt afterwards from that week's finished data. Provisional actuals are clearly labelled and do not influence calibration or confirmed accuracy scores.
 - **How the live forecasts did.** Timestamped forecasts are kept without overwriting earlier runs. A later update checks which saved forecast is actually visible on the public page. Only forecasts observed there before Tuesday midnight PHT count toward live accuracy, once confirmed actuals arrive. Each fuel has its own sample count, average miss, bias, direction score and range coverage. Older snapshots without proof of publication are not counted.
 
 ## Why the price moves on Tuesdays
