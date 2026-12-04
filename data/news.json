@@ -59,8 +59,8 @@
       ]
     },
     "2026-12-01": {
-      "gasoline": -3.25,
-      "diesel": -3.5,
+      "gasoline": -3.12,
+      "diesel": -3.25,
       "items": [
         {
           "title": "Up to P3/liter diesel, gasoline rollback expected next week",
@@ -73,18 +73,6 @@
           "source": "ABS-CBN",
           "published": "2026-11-28T04:00:02.000Z",
           "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQUjNXeFhfX2lGMW5vZUFrNW9oZXlHb2hlSXY1bFEwaF9GdVIwS1lHTkduNnZoUmZya2JZYXlKSnhyXzRHbGNRaUY4WjBHcTAwN2d4NkV5ME1LVGNTTUR6Q21fNnFwS0I4blVoRkU0cW5xYmJSNXFpem5BUl9tYkNOYldxNUlXb29MQkZkbk0wZnpQWHdOOUJmcEZjWmJaN2UtaHc5WDQ4RUZwRV8zQnhEUFkyTHB4YkJTQ3RoSHBndXQ4YkE?oc=5"
-        },
-        {
-          "title": "Gasoline, diesel rollback of up to P3.50 seen next week",
-          "source": "Bilyonaryo Business",
-          "published": "2026-11-27T07:55:22.000Z",
-          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVGhwSEtaTnRodkFQTmJrVllFeUU2UTBRRmIxTkx5dnc5MnZMck1hZUhKalZjdmxiT0pSSW10SzNMZXZtMnB0cFJaN3AzVTdOYms2RmliUmE4UzVpN1J1cHJ6UU1HcVNCcUFGSGJndmRPc3BacFJmSDRsQ0hFZVktOGYxX19COG55WTZwU21aQ3k?oc=5"
-        },
-        {
-          "title": "Oil Price Rollback December 1, 2026 — Diesel, Gasoline May Drop P3 to P3.50 Per Liter Next Week",
-          "source": "PhilNews",
-          "published": "2026-11-27T04:03:27.000Z",
-          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOUXdFUWtZeDBpd0lpUG9ldmFMQVZuWlAzalhSZldaSzFRTklQVE5LUkk5WW43RWsxTXR5OWs1MjdzVnlGdXBwQldoTjlMOEtYWDhoQXRuUTRuaS1DQkFMWFFMVFgtMnJ5REhldi1RSlhPaUZhdlcwZ3RmdnNCRUF5ZWFyZWh3T3JWUF9ibzVmV0Z1RmZna3dYRWxYbzBNU21iMGlTZG8tQkdaZGc4cmsxTm1iMFltSmNlQ0RHTWlkTVg?oc=5"
         },
         {
           "title": "Gasoline, diesel rollback of up to P3.50/liter seen next week",
@@ -107,5 +95,5 @@
       ]
     }
   },
-  "updatedAt": "2026-12-04T01:04:58.052Z"
+  "updatedAt": "2026-12-04T11:03:08.346Z"
 }
