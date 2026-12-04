@@ -1,8 +1,8 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2026-12-03T03:53:09.250Z",
-  "asOf": "2026-12-03",
+  "generatedAt": "2026-12-04T01:04:58.052Z",
+  "asOf": "2026-12-04",
   "target": "2026-12-08",
   "window": {
     "current": [
@@ -19,44 +19,44 @@
   "rollAdjusted": false,
   "singaporeData": true,
   "basis": "singapore",
-  "singaporeThrough": "2026-12-02",
+  "singaporeThrough": "2026-12-03",
   "fuels": {
     "gasoline": {
-      "raw": 2.94,
-      "value": 2.99,
-      "low": 1.22,
-      "high": 4.77,
+      "raw": 3.14,
+      "value": 3.2,
+      "low": 1.58,
+      "high": 4.81,
       "direction": "increase",
       "withinError": false,
       "source": "singapore",
       "proxy": "MOPS92",
-      "daysOfData": 3,
+      "daysOfData": 4,
       "calibrationWeeks": 14,
       "scale": 1.017
     },
     "diesel": {
-      "raw": 1.93,
-      "value": 1.91,
-      "low": 0.39,
-      "high": 3.42,
+      "raw": 1.5,
+      "value": 1.48,
+      "low": 0.33,
+      "high": 2.63,
       "direction": "increase",
       "withinError": false,
       "source": "singapore",
       "proxy": "MOPSD",
-      "daysOfData": 3,
+      "daysOfData": 4,
       "calibrationWeeks": 14,
       "scale": 0.987
     },
     "kerosene": {
-      "raw": 1.47,
-      "value": 1.46,
-      "low": 0.13,
-      "high": 2.78,
+      "raw": 1.04,
+      "value": 1.03,
+      "low": 0.11,
+      "high": 1.95,
       "direction": "increase",
       "withinError": false,
       "source": "singapore",
       "proxy": "MOPSK",
-      "daysOfData": 3,
+      "daysOfData": 4,
       "calibrationWeeks": 14,
       "scale": 0.992
     }
@@ -1063,7 +1063,7 @@
   "actualsProblems": [],
   "newsNote": "",
   "benchmark": {
-    "checkedAt": "2026-12-03T03:53:09.250Z",
+    "checkedAt": "2026-12-04T01:04:58.052Z",
     "checks": [
       {
         "date": "2026-11-24",
@@ -1319,7 +1319,7 @@
     "complete": false
   },
   "publicationTiming": {
-    "observations": 16,
+    "observations": 17,
     "schedule": "Retained until several weeks of publication observations are available."
   },
   "newsStatus": {
@@ -1327,7 +1327,7 @@
     "status": "stale",
     "estimate": {
       "gasoline": -3.25,
-      "diesel": -3.25
+      "diesel": -3.5
     },
     "items": [
       {
@@ -1367,16 +1367,10 @@
         "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNUw0ZVlTTnZTTzIta0U5Y3M0Umc5MmRya0NYZl9FQW92dU5id1Bic0NFMVZrT1N5WHFSYjlnT0lmSElhSlQwU3BCQm5oSWJBWkZnNlVEY1VEVlQ2QVFfQURJakczOElFQjdZa080WWxzUFF5TEFINXE2YWl1SU11UF9IT2FGQnhvTzlBd0FzcF81ZjjSAZgBQVVfeXFMTloyWlA5NTF5dnJXLTBDbXhSbVFfRWk5MlRhNjVDVWlCYkJQNFpGbjZqam43SUpKV3BMcXhudU9paUE2YUhoX1phblU1SUswYVVqLV9TWlJPZ1RZTmQzbnVBUVItaEpBZlJmUTVNemZxR2l5QV9QME4zaEVyczU2UTNiN1JnOEtSQmFkNkdQVVgxdGg1WjlmQUQ?oc=5"
       },
       {
-        "title": "AT LEAST P3/LITER GAS, DIESEL CUTS SEEN NEXT WEEK  \n\nAnother round of fuel price rollbacks is expected next week, with diesel and gasoline prices likely to go down by P3 to P3.50 per liter. \n\nThis comes as oil prices remained relatively low amid expectations of a supply surplus, following increased crude loadings from Middle Eastern terminals outside the Strait of Hormuz. \n\nThis overshadowed concerns over shipping risks as attacks in the narrow waterway continued.\n\nThe projected price reductions may still increase or decrease, with one trading day remaining. | via Brix Lelis",
+        "title": "AT LEAST P3/LITER GAS, DIESEL CUTS SEEN NEXT WEEK Another round of fuel price rollbacks is expected next week, with diesel and gasoline prices likely to go down by P3 to P3.50 per liter. This comes as oil prices remained relatively low amid expectati",
         "source": "Facebook",
         "published": "2026-11-27T01:18:26.000Z",
         "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQbU51SnVzOFYyRUh1NGpfSFp2UlJiM0ZpanZWbm9hUUN6dU1lbEFwOGN2MC1DVEx6RmtEMHRveXF1ck1ZMkdkcVJVZk13Y216MThpTEZJb3VMWV95U1lYVWdLX2FiZjU0Tkk1ZExXeF9BNHotZTVDbFZKcU9HYWV6WTJkR20xeW83RGg3TWhvcWtHdWJVVUtHTDF4OEM4ZWhzbG1hSlZTUkh3bTRaSnBzN1FXVkE5T2NCejRUSnZjQlVmQUcwSTk5SzdnV2xvOFRENEVLUVRQMnJ3Q1Fj?oc=5"
-      },
-      {
-        "title": "TODAY’S HEADLINES (Tuesday, November 24, 2026) \nSubscribe to the paper: https://philstarsubscribe.com/\n\nMAP: Businesses must unite to rescue economy\nhttps://tinyurl.com/mrmnxa5w\n\nSandigan junks Rodante Marcoleta, Mike Defensor bail petitions\nhttps://tinyurl.com/5edfxpsv\n\nInflation, salaries, corruption top Pinoy concerns\nhttps://tinyurl.com/y4pdpu55\n\nSenate begins plenary debates on budget bill\nhttps://tinyurl.com/2ef7z6pe\n\nSC chief urges CA to swiftly resolve pending appeals\nhttps://tinyurl.com/yhrstrav\n\nForex exec in Martin Romualdez case eyed as state witness\nhttps://tinyurl.com/ywhrruke\n\nVP defense struggling to find credible witnesses – prosecution\nhttps://tinyurl.com/4tn2z9kk\n\nCOA chair hurdles CA confirmation\nhttps://tinyurl.com/2p9za6st\n\nSenate ethics body to tackle Bato dela Rosa’s ‘unsigned’ response\nhttps://tinyurl.com/38e5b3x4\n\nGasoline down by P3 per liter, diesel by P2.60\nhttps://tinyurl.com/uznch8k7\n\nMarcos gave ‘diplomatic’ response to Trump’s single-supplier proposal\nh",
-        "source": "Facebook",
-        "published": "2026-11-23T23:23:04.000Z",
-        "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNM2I5ZHVIai1UamxWX1BaYm9QQnRGN2wtMDlJNkVjZng0WjRvM0Jzdm9LcjhRZW1CeFJGajV2Ni1DVjFlcGZIb3RvZ3l0dEY0emlBUTJSbXlGR2xCTjBNX25wRllBTk4xRmNYY0NTNEp2RTlsMERsbmRrVFF1V3lWYzJ5b1NqU1NCQTNXME1hZFA4NDRjNlllMkZXU3dLOUtrZFgzT0FQc1dOdVVhVmVBS0Y3dUR1dWNURHFxeDc3RkVkbXYyV0lDdGZNOF9vWlo1SzJnYzUyMWRwRms?oc=5"
       }
     ],
     "staleTarget": "2026-12-01",
@@ -1387,58 +1381,58 @@
     "mogas": {
       "label": "Singapore gasoline RON 92 (gasoline)",
       "unit": "USD/bbl",
-      "pct": 5.38,
-      "last": 98.28,
-      "lastDate": "2026-12-02",
-      "through": "2026-12-02"
+      "pct": 6.68,
+      "last": 99.23,
+      "lastDate": "2026-12-03",
+      "through": "2026-12-03"
     },
     "gasoil": {
       "label": "Singapore gasoil 0.001%S (diesel)",
       "unit": "USD/bbl",
-      "pct": 1.99,
-      "last": 141.95,
-      "lastDate": "2026-12-02",
-      "through": "2026-12-02"
+      "pct": 2.08,
+      "last": 139.3,
+      "lastDate": "2026-12-03",
+      "through": "2026-12-03"
     },
     "jet": {
       "label": "Singapore kerosene (kerosene)",
       "unit": "USD/bbl",
-      "pct": 1.26,
-      "last": 140.09,
-      "lastDate": "2026-12-02",
-      "through": "2026-12-02"
+      "pct": 1.34,
+      "last": 137.47,
+      "lastDate": "2026-12-03",
+      "through": "2026-12-03"
     },
     "brent": {
       "label": "Brent crude (context)",
       "unit": "USD/bbl",
-      "pct": 4.8,
-      "last": 95.33,
-      "lastDate": "2026-12-02",
-      "through": "2026-12-02"
+      "pct": 4.63,
+      "last": 90.24,
+      "lastDate": "2026-12-03",
+      "through": "2026-12-03"
     },
     "gasoline": {
       "label": "US RBOB gasoline futures (fallback only)",
       "unit": "USD/gal",
-      "pct": 3.31,
-      "last": 2.5749,
-      "lastDate": "2026-12-02",
-      "through": "2026-12-02"
+      "pct": 3.34,
+      "last": 2.5119,
+      "lastDate": "2026-12-03",
+      "through": "2026-12-03"
     },
     "diesel": {
       "label": "US ULSD futures (fallback only)",
       "unit": "USD/gal",
-      "pct": 1.24,
-      "last": 3.7633,
-      "lastDate": "2026-12-02",
-      "through": "2026-12-02"
+      "pct": 0.45,
+      "last": 3.5877,
+      "lastDate": "2026-12-03",
+      "through": "2026-12-03"
     },
     "fx": {
       "label": "USD/PHP",
       "unit": "PHP",
-      "pct": 0.15,
-      "last": 63.989,
-      "lastDate": "2026-12-02",
-      "through": "2026-12-02"
+      "pct": 0.25,
+      "last": 64.095,
+      "lastDate": "2026-12-03",
+      "through": "2026-12-03"
     }
   }
 }
