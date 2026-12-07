@@ -1,22 +1,5 @@
 {
   "estimates": {
-    "2026-11-10": {
-      "gasoline": -13.5,
-      "items": [
-        {
-          "title": "Pump price rollback: P13 for gas, P4 for diesel",
-          "source": "Philstar.com",
-          "published": "2026-11-07T08:00:00.000Z",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOWTBMS1g2WC10NHg5V1NNYUNYWnF5cHd1NXRubTM1eVlNbFV1aVQ2aEJXRW1nODVvZnFUaFk4b0tLOEVscFhfVHRtdzRkWVpQd0Z1U3dyek1vaGwtNEFFbkgxQmZEdkxVMmo3Nl95YWlMeXdhbWVRb1R4U0Y5QnFKYzF6ZjBReVAxZWFQcjhDamkwMGNQUUHSAZwBQVVfeXFMT2pwLXJYclpmU0hXQkFTeVAybmU1RldHd19GMEE4cF9qNE02UmVxZXkyRUNhSHRpd2tnUnhVOTlobjVoOW1pYkE2SmhIeGdDOElMbHdfRDhrWk5DbkU2czFjN1NnVW92bXNlTklURUctV24xZmMyakNZeW9vMFJoVHpXSUt6aEhyNWllaFREa2tUamc4YTVtNEQzODQ2?oc=5"
-        },
-        {
-          "title": "OIL PRICE WATCH: Gasoline may plunge by P14/L next week",
-          "source": "ABS-CBN",
-          "published": "2026-11-07T08:00:00.000Z",
-          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOckxkTzkxOXBIbFBPRzI3NUl6YzJnc0tFbXJXWlFzdm5IWXloUVRRTE9QLUNwMFpRQjR3NG83RnRqOHBESlI3ZWRWajdsXzdxblZCcURzUVNPRjNsbHIxYkFNWlh2bXdtTUhVT0pvbV9ZVzJuei1JVXJrUkJUNzVUcUdhakNzTm1RTXN2WFg5MDZBZ2d0RHloQ2cwMjBSZTZjUC0xd3pDQlZ5N2c?oc=5"
-        }
-      ]
-    },
     "2026-11-17": {
       "diesel": -5,
       "items": [
@@ -93,7 +76,24 @@
           "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQbU51SnVzOFYyRUh1NGpfSFp2UlJiM0ZpanZWbm9hUUN6dU1lbEFwOGN2MC1DVEx6RmtEMHRveXF1ck1ZMkdkcVJVZk13Y216MThpTEZJb3VMWV95U1lYVWdLX2FiZjU0Tkk1ZExXeF9BNHotZTVDbFZKcU9HYWV6WTJkR20xeW83RGg3TWhvcWtHdWJVVUtHTDF4OEM4ZWhzbG1hSlZTUkh3bTRaSnBzN1FXVkE5T2NCejRUSnZjQlVmQUcwSTk5SzdnV2xvOFRENEVLUVRQMnJ3Q1Fj?oc=5"
         }
       ]
+    },
+    "2026-12-08": {
+      "gasoline": 3.25,
+      "items": [
+        {
+          "title": "OIL PRICE WATCH: Gasoline prices may rise by up to P3/L",
+          "source": "ABS-CBN",
+          "published": "2026-12-05T22:31:40.000Z",
+          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTDRuZ1U5a3ZQLXV4LXRKQXNsdmFYME5WUUZFZmJTM0p5QW5JYTkwRl9lOUtwaXhiYzB4cDl3QnFCZktSYWEtZjRGZGtmdUVoaFlmRjFxZTNUNWpzSUx0Slo4eFNuSFYtakZ1LTZaSC1SckhCaVZhdFkxb095eUozMFIza1VCV2QxRVFYcC1EWlNhTXZRNnk1ZG1INHBlSHNUbmtnbzVlZw?oc=5"
+        },
+        {
+          "title": "Pump Prices Seen Rising Next Week — Gasoline May Jump By Up To P3.50 Per Liter, Diesel By Up To P2.50",
+          "source": "PhilNews",
+          "published": "2026-12-05T00:07:22.000Z",
+          "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNYXNPazhQc1VwakhoWF9lNVR0LXJua1dGd3hCV3EwdXlPa19pNW1HMExRa0xhTUttWW11ZmNVTzBua0lmUzctLWNTWFg5ZDFRSEFnZGJDWFNmVUFRbzVTdXcwR0pfZXlTUzN4ZlJhQ0VObThnTDFWb0lLUkFjM2pycUhpREE1dnFhYm9hVVNKUQ?oc=5"
+        }
+      ]
     }
   },
-  "updatedAt": "2026-12-05T07:44:59.508Z"
+  "updatedAt": "2026-12-07T03:27:00.532Z"
 }
