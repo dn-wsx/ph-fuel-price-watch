@@ -1,7 +1,7 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2026-12-08T07:40:24.549Z",
+  "generatedAt": "2026-12-08T10:56:25.763Z",
   "asOf": "2026-12-08",
   "target": "2026-12-15",
   "window": {
@@ -1064,7 +1064,7 @@
   "actualsProblems": [],
   "newsNote": "",
   "benchmark": {
-    "checkedAt": "2026-12-08T07:40:24.549Z",
+    "checkedAt": "2026-12-08T10:56:25.763Z",
     "checks": [
       {
         "date": "2026-11-24",
