@@ -1,74 +1,73 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2026-12-07T03:27:00.532Z",
-  "asOf": "2026-12-07",
-  "target": "2026-12-08",
+  "generatedAt": "2026-12-08T06:43:38.573Z",
+  "asOf": "2026-12-08",
+  "target": "2026-12-15",
   "window": {
     "current": [
-      "2026-11-30",
-      "2026-12-04"
+      "2026-12-07",
+      "2026-12-11"
     ],
     "previous": [
-      "2026-11-23",
-      "2026-11-27"
+      "2026-11-30",
+      "2026-12-04"
     ]
   },
-  "confidence": "high",
+  "confidence": "low",
   "rollWarning": false,
   "rollAdjusted": false,
   "singaporeData": true,
   "basis": "singapore",
-  "singaporeThrough": "2026-12-04",
+  "singaporeThrough": "2026-12-07",
   "fuels": {
     "gasoline": {
-      "raw": 2.82,
-      "value": 2.87,
-      "low": 1.29,
-      "high": 4.45,
-      "direction": "increase",
-      "withinError": false,
-      "source": "singapore",
-      "proxy": "MOPS92",
-      "daysOfData": 5,
-      "calibrationWeeks": 14,
-      "scale": 1.017,
-      "news": 3.25
-    },
-    "diesel": {
-      "raw": 0.91,
-      "value": 0.9,
-      "low": -0.15,
-      "high": 1.94,
+      "raw": 0.54,
+      "value": 0.55,
+      "low": -1.69,
+      "high": 2.79,
       "direction": "increase",
       "withinError": true,
       "source": "singapore",
+      "proxy": "MOPS92",
+      "daysOfData": 1,
+      "calibrationWeeks": 14,
+      "scale": 1.017
+    },
+    "diesel": {
+      "raw": -2.23,
+      "value": -2.2,
+      "low": -4.75,
+      "high": 0.34,
+      "direction": "decrease",
+      "withinError": true,
+      "source": "singapore",
       "proxy": "MOPSD",
-      "daysOfData": 5,
+      "daysOfData": 1,
       "calibrationWeeks": 14,
       "scale": 0.987
     },
     "kerosene": {
-      "raw": 0.51,
-      "value": 0.51,
-      "low": -0.28,
-      "high": 1.3,
-      "direction": "increase",
+      "raw": -2.24,
+      "value": -2.23,
+      "low": -4.64,
+      "high": 0.19,
+      "direction": "decrease",
       "withinError": true,
       "source": "singapore",
       "proxy": "MOPSK",
-      "daysOfData": 5,
+      "daysOfData": 1,
       "calibrationWeeks": 14,
       "scale": 0.992
     }
   },
   "history": [
     {
-      "date": "2026-12-01",
+      "date": "2026-12-08",
       "fuels": {
         "gasoline": {
           "actual": null,
-          "forecast": -3.01,
+          "forecast": 2.87,
           "source": "Pending official actual",
           "sourceUrl": null,
           "items": [],
@@ -76,7 +75,7 @@
         },
         "diesel": {
           "actual": null,
-          "forecast": -3.67,
+          "forecast": 0.9,
           "source": "Pending official actual",
           "sourceUrl": null,
           "items": [],
@@ -84,7 +83,7 @@
         },
         "kerosene": {
           "actual": null,
-          "forecast": -3.55,
+          "forecast": 0.51,
           "source": "Pending official actual",
           "sourceUrl": null,
           "items": [],
@@ -604,7 +603,8 @@
     "weeks": 2,
     "pending": [
       "2026-12-01",
-      "2026-12-08"
+      "2026-12-08",
+      "2026-12-15"
     ],
     "stages": [
       {
@@ -1064,7 +1064,7 @@
   "actualsProblems": [],
   "newsNote": "",
   "benchmark": {
-    "checkedAt": "2026-12-07T03:27:00.532Z",
+    "checkedAt": "2026-12-08T06:43:38.573Z",
     "checks": [
       {
         "date": "2026-11-24",
@@ -1311,7 +1311,7 @@
     ]
   },
   "latestActuals": {
-    "date": "2026-12-01",
+    "date": "2026-12-08",
     "missing": [
       "gasoline",
       "diesel",
@@ -1320,12 +1320,12 @@
     "complete": false
   },
   "publicationTiming": {
-    "observations": 18,
+    "observations": 19,
     "schedule": "Retained until several weeks of publication observations are available."
   },
   "newsStatus": {
-    "target": "2026-12-08",
-    "status": "current",
+    "target": "2026-12-15",
+    "status": "stale",
     "estimate": {
       "gasoline": 3.25
     },
@@ -1333,7 +1333,7 @@
       {
         "title": "OIL PRICE WATCH: Gasoline prices may rise by up to P3/L",
         "source": "ABS-CBN",
-        "published": "2026-12-05T22:31:40.000Z",
+        "published": "2026-12-05T03:38:03.000Z",
         "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTDRuZ1U5a3ZQLXV4LXRKQXNsdmFYME5WUUZFZmJTM0p5QW5JYTkwRl9lOUtwaXhiYzB4cDl3QnFCZktSYWEtZjRGZGtmdUVoaFlmRjFxZTNUNWpzSUx0Slo4eFNuSFYtakZ1LTZaSC1SckhCaVZhdFkxb095eUozMFIza1VCV2QxRVFYcC1EWlNhTXZRNnk1ZG1INHBlSHNUbmtnbzVlZw?oc=5"
       },
       {
@@ -1343,81 +1343,66 @@
         "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNYXNPazhQc1VwakhoWF9lNVR0LXJua1dGd3hCV3EwdXlPa19pNW1HMExRa0xhTUttWW11ZmNVTzBua0lmUzctLWNTWFg5ZDFRSEFnZGJDWFNmVUFRbzVTdXcwR0pfZXlTUzN4ZlJhQ0VObThnTDFWb0lLUkFjM2pycUhpREE1dnFhYm9hVVNKUQ?oc=5"
       }
     ],
+    "staleTarget": "2026-12-08",
     "error": null
   },
-  "news": {
-    "updatedAt": "2026-12-07T03:27:00.532Z",
-    "items": [
-      {
-        "title": "OIL PRICE WATCH: Gasoline prices may rise by up to P3/L",
-        "source": "ABS-CBN",
-        "published": "2026-12-05T22:31:40.000Z",
-        "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTDRuZ1U5a3ZQLXV4LXRKQXNsdmFYME5WUUZFZmJTM0p5QW5JYTkwRl9lOUtwaXhiYzB4cDl3QnFCZktSYWEtZjRGZGtmdUVoaFlmRjFxZTNUNWpzSUx0Slo4eFNuSFYtakZ1LTZaSC1SckhCaVZhdFkxb095eUozMFIza1VCV2QxRVFYcC1EWlNhTXZRNnk1ZG1INHBlSHNUbmtnbzVlZw?oc=5"
-      },
-      {
-        "title": "Pump Prices Seen Rising Next Week — Gasoline May Jump By Up To P3.50 Per Liter, Diesel By Up To P2.50",
-        "source": "PhilNews",
-        "published": "2026-12-05T00:07:22.000Z",
-        "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNYXNPazhQc1VwakhoWF9lNVR0LXJua1dGd3hCV3EwdXlPa19pNW1HMExRa0xhTUttWW11ZmNVTzBua0lmUzctLWNTWFg5ZDFRSEFnZGJDWFNmVUFRbzVTdXcwR0pfZXlTUzN4ZlJhQ0VObThnTDFWb0lLUkFjM2pycUhpREE1dnFhYm9hVVNKUQ?oc=5"
-      }
-    ]
-  },
+  "news": null,
   "market": {
     "mogas": {
       "label": "Singapore gasoline RON 92 (gasoline)",
       "unit": "USD/bbl",
-      "pct": 6.67,
-      "last": 95.69,
-      "lastDate": "2026-12-04",
-      "through": "2026-12-04"
+      "pct": 0.88,
+      "last": 96.58,
+      "lastDate": "2026-12-07",
+      "through": "2026-12-07"
     },
     "gasoil": {
       "label": "Singapore gasoil 0.001%S (diesel)",
       "unit": "USD/bbl",
-      "pct": 1.18,
-      "last": 132.81,
-      "lastDate": "2026-12-04",
-      "through": "2026-12-04"
+      "pct": -3.96,
+      "last": 132.27,
+      "lastDate": "2026-12-07",
+      "through": "2026-12-07"
     },
     "jet": {
       "label": "Singapore kerosene (kerosene)",
       "unit": "USD/bbl",
-      "pct": 0.54,
-      "last": 131.71,
-      "lastDate": "2026-12-04",
-      "through": "2026-12-04"
+      "pct": -4.02,
+      "last": 130.58,
+      "lastDate": "2026-12-07",
+      "through": "2026-12-07"
     },
     "brent": {
       "label": "Brent crude (context)",
       "unit": "USD/bbl",
-      "pct": 4.25,
-      "last": 91.63,
-      "lastDate": "2026-12-04",
-      "through": "2026-12-04"
+      "pct": -3.37,
+      "last": 89.89,
+      "lastDate": "2026-12-07",
+      "through": "2026-12-07"
     },
     "gasoline": {
       "label": "US RBOB gasoline futures (fallback only)",
       "unit": "USD/gal",
-      "pct": 2.98,
-      "last": 2.4644,
-      "lastDate": "2026-12-04",
-      "through": "2026-12-04"
+      "pct": -2.48,
+      "last": 2.4385,
+      "lastDate": "2026-12-07",
+      "through": "2026-12-07"
     },
     "diesel": {
       "label": "US ULSD futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -0.71,
-      "last": 3.46,
-      "lastDate": "2026-12-04",
-      "through": "2026-12-04"
+      "pct": -7.33,
+      "last": 3.3659,
+      "lastDate": "2026-12-07",
+      "through": "2026-12-07"
     },
     "fx": {
       "label": "USD/PHP",
       "unit": "PHP",
-      "pct": 0.31,
-      "last": 64.08,
-      "lastDate": "2026-12-04",
-      "through": "2026-12-04"
+      "pct": 0.37,
+      "last": 64.173,
+      "lastDate": "2026-12-07",
+      "through": "2026-12-07"
     }
   }
 }
