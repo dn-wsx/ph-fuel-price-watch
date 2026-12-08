@@ -1,8 +1,8 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2026-12-08T10:56:25.763Z",
-  "asOf": "2026-12-08",
+  "generatedAt": "2026-12-08T22:24:11.655Z",
+  "asOf": "2026-12-09",
   "target": "2026-12-15",
   "window": {
     "current": [
@@ -1064,7 +1064,7 @@
   "actualsProblems": [],
   "newsNote": "",
   "benchmark": {
-    "checkedAt": "2026-12-08T10:56:25.763Z",
+    "checkedAt": "2026-12-08T22:24:11.655Z",
     "checks": [
       {
         "date": "2026-11-24",
@@ -1375,34 +1375,34 @@
     "brent": {
       "label": "Brent crude (context)",
       "unit": "USD/bbl",
-      "pct": -3.37,
-      "last": 89.89,
-      "lastDate": "2026-12-07",
-      "through": "2026-12-07"
+      "pct": -2.92,
+      "last": 90.72,
+      "lastDate": "2026-12-08",
+      "through": "2026-12-08"
     },
     "gasoline": {
       "label": "US RBOB gasoline futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -2.48,
-      "last": 2.4385,
-      "lastDate": "2026-12-07",
-      "through": "2026-12-07"
+      "pct": -1.45,
+      "last": 2.4904,
+      "lastDate": "2026-12-08",
+      "through": "2026-12-08"
     },
     "diesel": {
       "label": "US ULSD futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -7.33,
-      "last": 3.3659,
-      "lastDate": "2026-12-07",
-      "through": "2026-12-07"
+      "pct": -6.89,
+      "last": 3.3976,
+      "lastDate": "2026-12-08",
+      "through": "2026-12-08"
     },
     "fx": {
       "label": "USD/PHP",
       "unit": "PHP",
-      "pct": 0.37,
-      "last": 64.173,
-      "lastDate": "2026-12-07",
-      "through": "2026-12-07"
+      "pct": 0.38,
+      "last": 64.19,
+      "lastDate": "2026-12-08",
+      "through": "2026-12-08"
     }
   }
 }
