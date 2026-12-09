@@ -25,6 +25,8 @@ let elements = await render({
   ] },
 });
 assert.match(elements['#history'].innerHTML, /provisional/i);
+assert.match(elements['#history'].innerHTML, /Provisional estimate/);
+assert.doesNotMatch(elements['#history'].innerHTML, /<sup/);
 assert.match(elements['#history'].innerHTML, /https:\/\/www.philstar.com\/fuel/);
 assert.doesNotMatch(elements['#history'].innerHTML, /<unsafe>/);
 assert.match(elements['#benchmark'].innerHTML, /2\.80/);
@@ -64,6 +66,7 @@ elements = await render({
 });
 assert.match(elements['#history'].innerHTML, /₱2\.40–₱3\.90 rollback/);
 assert.match(elements['#history'].innerHTML, /Provisional range/);
+assert.doesNotMatch(elements['#history'].innerHTML, /<sup/);
 elements = await render({
   ...base,
   sourceHealth: {
@@ -86,6 +89,7 @@ assert.doesNotMatch(elements['#benchmark'].innerHTML, /href="javascript/);
 elements = await render(base);
 assert.match(elements['#benchmark'].innerHTML, /not available|not yet/i);
 for (const host of ['opinet.co.kr', 'doe.gov.ph', 'frankfurter.dev', 'finance.yahoo.com', 'news.google.com']) assert.ok(index.includes(host), `source link: ${host}`);
+assert.match(index, /assets\/app\.js\?v=\d+/);
 elements = await render({
   ...base, liveTrack: { weeks: 1, pending: [], stages: [{ key: '2', metrics: {
     gasoline: { n: 1, mae: 0.5, bias: -0.5, directionCorrect: 1, covered: 1, intervalN: 1 },
