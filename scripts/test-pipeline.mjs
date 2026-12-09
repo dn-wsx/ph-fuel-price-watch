@@ -84,8 +84,9 @@ try {
   assert.equal(output.liveTrack.weeks, 0);
   assert.equal(output.accuracy.gasoline.weeks, 1);
   assert.equal(output.publicationTiming.observations, 0);
-  assert.equal(output.latestActuals.complete, true);
+  assert.equal(output.latestActuals.complete, false);
   assert.deepEqual(output.latestActuals.missing, []);
+  assert.deepEqual(output.latestActuals.estimated, ['gasoline', 'diesel', 'kerosene']);
   assert.equal(output.newsStatus.status, 'current');
   assert.equal(output.newsStatus.target, '2026-11-17');
   const independentModel = structuredClone({ fuels: output.fuels, accuracy: output.accuracy, walkForward: output.walkForward });

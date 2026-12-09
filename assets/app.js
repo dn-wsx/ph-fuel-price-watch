@@ -14,16 +14,48 @@ const signed = (v) => (v == null ? '—' : `${v > 0 ? '+' : v < 0 ? '−' : ''}$
 const FUEL_KEYS = Object.keys(NAMES);
 const avg = (a) => a.reduce((s, x) => s + x, 0) / a.length;
 
+function rangeText(range) {
+  if (!range || !Number.isFinite(range.low) || !Number.isFinite(range.high)) return null;
+  const low = range.low, high = range.high;
+  if (low < 0 && high < 0) return `₱${Math.abs(high).toFixed(2)}–₱${Math.abs(low).toFixed(2)} rollback`;
+  if (low > 0 && high > 0) return `₱${low.toFixed(2)}–₱${high.toFixed(2)} hike`;
+  return `${signed(low)} to ${signed(high)}`;
+}
+
+function sourceHealthTable(sourceHealth = {}) {
+  const sections = {
+    market: 'Market prices',
+    fx: 'USD/PHP',
+    news: 'News estimates',
+    actual: 'Actual adjustments',
+    benchmark: 'Benchmark checks',
+  };
+  const labels = { ok: 'OK', unavailable: 'Unavailable', cache: 'Using cache', 'not-needed': 'Not needed' };
+  const groups = Object.entries(sections).map(([key, label]) => {
+    const sources = sourceHealth[key];
+    if (!sources?.length) return '';
+    return `<li><strong>${esc(label)}:</strong> ${sources.map((source) => {
+      const status = labels[source.status] ?? esc(source.status ?? 'Unknown');
+      const url = safeUrl(source.url);
+      const name = url ? `<a href="${url}" rel="noopener">${esc(source.name)}</a>` : esc(source.name);
+      return `${name} (${esc(source.role)}: ${esc(status)})`;
+    }).join(' · ')}</li>`;
+  }).filter(Boolean).join('');
+  return groups ? `<ul>${groups}</ul>` : '<p class="note">Source health is not available yet.</p>';
+}
+
 // One block of three cells per fuel: what we forecast, what the DOE announced, and how far off we were.
 function historyTable(rows) {
   const head = `<thead><tr><th rowspan="2" class="date">Tuesday</th>${FUEL_KEYS.map((k) => `<th colspan="3" class="grp">${NAMES[k]}</th>`).join('')}</tr>
     <tr>${FUEL_KEYS.map(() => '<th class="num grp">Forecast</th><th class="num">Actual</th><th class="num">Miss</th>').join('')}</tr></thead>`;
   const cells = (r, k) => {
-    const { forecast: f, actual: a, source, sourceUrl, items, provisional } = r.fuels[k], miss = f != null && a != null ? f - a : null;
+    const { forecast: f, actual: a, range, source, sourceUrl, items, provisional } = r.fuels[k], miss = f != null && a != null ? f - a : null;
     const url = safeUrl(sourceUrl ?? items?.[0]?.link);
-    const actual = r.pending && a == null
-      ? '<span class="muted" title="Pending official actual">—</span>'
-      : `${url ? `<a href="${url}" title="${esc(source)}" rel="noopener">${signed(a)}</a>` : `<span title="${esc(source ?? r.source)}">${signed(a)}</span>`}${provisional ? '<sup title="Provisional actual">†</sup>' : ''}`;
+    const actual = range
+      ? `${url ? `<a href="${url}" title="${esc(source)}" rel="noopener">${esc(rangeText(range))}</a>` : `<span title="${esc(source ?? r.source)}">${esc(rangeText(range))}</span>`}<small class="muted"> Provisional range</small>`
+      : r.pending && a == null
+        ? '<span class="muted" title="Pending official actual">—</span>'
+        : `${url ? `<a href="${url}" title="${esc(source)}" rel="noopener">${signed(a)}</a>` : `<span title="${esc(source ?? r.source)}">${signed(a)}</span>`}${provisional ? '<sup title="Provisional actual">†</sup>' : ''}`;
     return `<td class="num grp fc">${signed(f)}${r.backtest && f != null ? '<sup>*</sup>' : ''}</td>
       <td class="num act ${a < 0 ? 'down' : a > 0 ? 'up' : ''}">${actual}</td>
       <td class="num">${miss == null ? '<span class="muted">—</span>' : `<span class="miss ${grade(miss)}" title="Forecast was ₱${Math.abs(miss).toFixed(2)} ${miss > 0 ? 'higher' : 'lower'} than the actual">${signed(miss)}</span>`}</td>`;
@@ -130,6 +162,7 @@ function render(d) {
   if (d.newsNote) src.push(`<li>${esc(d.newsNote)}</li>`);
   if (d.errors?.length) src.push(`<li><details><summary>Data refresh notes (cached prices may be in use)</summary><ul>${d.errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></details></li>`);
   $('#sources').innerHTML = `<ul>${src.join('')}</ul>`;
+  if ($('#sourceHealth')) $('#sourceHealth').innerHTML = sourceHealthTable(d.sourceHealth);
 
   const acc = Object.entries(d.accuracy ?? {}).filter(([, a]) => a.weeks);
   $('#accuracy').textContent = acc.length ? `Rebuilt from finished data, against confirmed actuals: ${acc.map(([k, a]) => `${NAMES[k].toLowerCase()} ${php(a.mae, true)} average miss across ${a.weeks} weeks (worst ${php(a.worst, true)})`).join('; ')} per liter. This is retrospective, not live forecast accuracy.` : '';
@@ -137,7 +170,15 @@ function render(d) {
   const pendingNote = pending.length
     ? `<p class="note"><strong>Actual pending:</strong> ${fmtDate(d.latestActuals.date)} — ${pending.map((fuel) => esc(NAMES[fuel])).join(', ')} ${pending.length === 1 ? 'is' : 'are'} still awaiting a confirmed or corroborated adjustment.</p>`
     : '';
-  $('#actualsStatus').innerHTML = `${pendingNote}${d.actualsProblems?.length ? `<details><summary>Actual-adjustment source notes</summary><ul>${d.actualsProblems.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></details>` : ''}`;
+  const ranged = d.latestActuals?.ranged ?? [];
+  const rangedNote = ranged.length
+    ? `<p class="note"><strong>Provisional range:</strong> ${fmtDate(d.latestActuals.date)} — ${ranged.map((fuel) => esc(NAMES[fuel])).join(', ')} is not yet an exact confirmed or manually entered adjustment.</p>`
+    : '';
+  const estimated = d.latestActuals?.estimated ?? [];
+  const estimatedNote = estimated.length
+    ? `<p class="note"><strong>Provisional estimate:</strong> ${fmtDate(d.latestActuals.date)} — ${estimated.map((fuel) => esc(NAMES[fuel])).join(', ')} uses a DOE-permitted or company announcement and is excluded from confirmed accuracy until an exact DOE or manual value arrives.</p>`
+    : '';
+  $('#actualsStatus').innerHTML = `${pendingNote}${rangedNote}${estimatedNote}${d.actualsProblems?.length ? `<details><summary>Actual-adjustment source notes</summary><ul>${d.actualsProblems.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></details>` : ''}`;
 
   const rows = d.history ?? [];
   $('#history').innerHTML = rows.length ? historyTable(rows) : '<tbody><tr><td>No actual adjustments yet. They are read from the DOE\'s weekly Oil Monitor automatically.</td></tr></tbody>';

@@ -48,6 +48,37 @@ elements = await render({
 assert.match(elements['#history'].innerHTML, /December 1/);
 assert.match(elements['#history'].innerHTML, /Pending official actual/);
 assert.match(elements['#history'].innerHTML, />—<\/span>/);
+elements = await render({
+  ...base,
+  history: [{
+    date: '2026-12-01',
+    pending: false,
+    provisional: true,
+    source: 'Corroborated public range',
+    fuels: {
+      gasoline: { forecast: 2.99, actual: null, range: { low: -3.9, high: -2.4 }, source: 'Corroborated public range', provisional: true },
+      diesel: { forecast: 1.91, actual: null, source: 'Pending official actual' },
+      kerosene: { forecast: 1.46, actual: null, source: 'Pending official actual' },
+    },
+  }],
+});
+assert.match(elements['#history'].innerHTML, /₱2\.40–₱3\.90 rollback/);
+assert.match(elements['#history'].innerHTML, /Provisional range/);
+elements = await render({
+  ...base,
+  sourceHealth: {
+    fx: [
+      { name: 'Frankfurter', role: 'main', status: 'unavailable' },
+      { name: 'BSP', role: 'fallback', status: 'ok' },
+    ],
+    news: [
+      { name: 'Google News', role: 'main', status: 'unavailable' },
+      { name: 'GMA Network', role: 'fallback', status: 'ok' },
+    ],
+  },
+});
+assert.match(elements['#sourceHealth'].innerHTML, /Frankfurter/);
+assert.match(elements['#sourceHealth'].innerHTML, /BSP/);
 elements = await render({ ...base, benchmark: { checks: [{ date: '2026-10-27', source: 'javascript:alert(1)', status: 'report-window-mismatch', fuels: {} }] } });
 assert.doesNotMatch(elements['#banner'].innerHTML, /benchmark/i);
 assert.match(elements['#benchmark'].innerHTML, /trading dates/i);
@@ -76,6 +107,12 @@ elements = await render({
   latestActuals: { date: '2026-11-17', missing: [], complete: true },
 });
 assert.doesNotMatch(elements['#actualsStatus'].innerHTML, /still pending/i);
+elements = await render({
+  ...base,
+  latestActuals: { date: '2026-12-08', missing: [], ranged: [], estimated: ['gasoline', 'diesel', 'kerosene'], complete: false },
+});
+assert.match(elements['#actualsStatus'].innerHTML, /Provisional estimate/);
+assert.match(elements['#actualsStatus'].innerHTML, /excluded from confirmed accuracy/);
 elements = await render({
   ...base,
   newsStatus: { target: '2026-11-17', status: 'pending', estimate: null, items: [] },

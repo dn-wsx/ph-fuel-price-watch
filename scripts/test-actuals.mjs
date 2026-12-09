@@ -24,6 +24,24 @@ assert.equal(sourceFor({ gasoline: 1 }, 'gasoline').kind, 'manual');
 assert.equal(confirmed({ gasoline: 1, provisional: true }, 'gasoline'), false);
 assert.equal(confirmed({ gasoline: 1, diesel: 2, fuelSources: { gasoline: news, diesel: official } }, 'diesel'), true);
 
+const ranged = mergeActual({}, {
+  gasoline: [-3.9, -2.4],
+  diesel: [-3.1, -1.6],
+  kerosene: [-3, -1.5],
+}, news);
+assert.deepEqual(ranged.ranges.gasoline, { low: -3.9, high: -2.4 });
+assert.equal(Number.isFinite(ranged.gasoline), false);
+assert.equal(confirmed(ranged, 'gasoline'), false);
+const rangedReplacement = mergeActual(ranged, { gasoline: -3.1, diesel: -2.4 }, notice);
+assert.equal(rangedReplacement.gasoline, -3.1);
+assert.equal(rangedReplacement.diesel, -2.4);
+assert.equal(rangedReplacement.ranges.gasoline, undefined);
+assert.equal(rangedReplacement.ranges.diesel, undefined);
+assert.equal(rangedReplacement.ranges.kerosene.low, -3);
+assert.equal(sourceFor(rangedReplacement, 'gasoline').kind, 'notice');
+const exactNews = mergeActual({}, { gasoline: -3 }, news);
+assert.equal(mergeActual(exactNews, { gasoline: [-4, -2] }, news).gasoline, -3);
+
 const actuals = {};
 const ytd = {};
 const benchmarks = {};

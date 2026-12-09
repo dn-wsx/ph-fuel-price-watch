@@ -87,7 +87,20 @@ assert.equal(news.supportedPublisher('https://www.gmanetwork.com/news/money/comp
 assert.equal(news.supportedPublisher('https://business.inquirer.net/622578/diesel-gasoline-prices-down-anew'), 'inquirer.net');
 assert.equal(news.supportedPublisher('https://www.manilatimes.net/2026/11/24/news/national/fuel/story'), 'manilatimes.net');
 assert.equal(news.supportedPublisher('https://www.philstar.com/headlines/2026/11/24/story'), 'philstar.com');
+assert.equal(news.supportedPublisher('https://www.rappler.com/business/fuel-prices-december-2026'), 'rappler.com');
+assert.equal(news.supportedPublisher('https://www.topgear.com.ph/news/motoring-news/fuel-price-update-december-8-2026'), 'topgear.com.ph');
 assert.equal(news.supportedPublisher('https://news.google.com/rss/articles/opaque'), null);
+assert.equal(news.ESTIMATE_SOURCE_FEEDS.length, 5);
+assert.deepEqual(news.ESTIMATE_SOURCE_FEEDS.map((source) => source.name), ['Google News', 'GMA Network', 'Inquirer', 'Philstar', 'Rappler']);
+assert.doesNotMatch(decodeURIComponent(news.ANNOUNCEMENTS_URL), /P2\.90|P1\.30|P2\.40|December 8/i);
+assert.doesNotMatch(decodeURIComponent(news.RANGE_ANNOUNCEMENTS_URL), /P2\.40|P1\.60|P1\.50|December 1/i);
+assert.ok(news.ARTICLE_FEEDS.some((source) => source.publisher === 'gmanetwork.com'));
+assert.ok(news.ARTICLE_FEEDS.some((source) => source.publisher === 'philstar.com'));
+assert.ok(news.ARTICLE_FEEDS.some((source) => source.publisher === 'rappler.com'));
+assert.deepEqual(news.parsePublicRangeText(
+  'Fuel prices will drop on Tuesday, December 1. Gasoline by P2.40 to P3.90 per liter, diesel by P1.60 to P3.10 per liter, and kerosene by P1.50 to P3.00 per liter.',
+  '2026-12-01',
+), { gasoline: [-3.9, -2.4], diesel: [-3.1, -1.6], kerosene: [-3, -1.5] });
 assert.equal(news.supportedPublisher('javascript:alert(1)'), null);
 assert.equal(await news.resolveArticleUrl('https://news.google.com/rss/articles/opaque', async () => new Response(''), 'gmanetwork.com'), null);
 assert.equal(await news.resolveArticleUrl('javascript:alert(1)', async () => new Response(''), 'gmanetwork.com'), null);
@@ -113,11 +126,30 @@ const discovered = await news.fetchAnnouncementArticles({
   today: '2026-11-24',
   fetchImpl: async (url, init) => {
     if (url === news.ARTICLE_FEEDS.find((x) => x.publisher === 'inquirer.net').url) return new Response(`<rss><channel><item><title>Fuel prices down anew</title><link>https://business.inquirer.net/622578/diesel-gasoline-prices-down-anew</link><pubDate>Tue, 24 Nov 2026 02:15:00 GMT</pubDate><description>Motorists will enjoy another round of fuel price rollbacks on Tuesday. Gasoline and diesel prices will decrease by P3 and P2.60 per liter, respectively. Kerosene prices will also be reduced by P1.60.</description></item></channel></rss>`);
+    if (url.includes('gmanetwork.com') || url.includes('philstar.com') || url.includes('rappler.com')) return new Response('<rss><channel></channel></rss>');
     throw new Error(`Unexpected fixture request: ${url}`);
   },
 });
 assert.equal(discovered.items.length, 1);
 assert.deepEqual(discovered.problems, []);
+const retrospectiveDiscovery = await news.fetchAnnouncementArticles({
+  today: '2026-12-08',
+  fetchImpl: async (url) => {
+    if (url.includes('rappler.com/business/feed')) return new Response(`<rss><channel><item><title>Fuel prices rise December 8</title><link>https://www.rappler.com/business/fuel-prices-adjustments-december-8-2026/</link><pubDate>Tue, 08 Dec 2026 04:00:00 GMT</pubDate><description>DOE fuel adjustment</description></item></channel></rss>`);
+    if (url.includes('fuel-prices-adjustments-december-8-2026')) return new Response('The Department of Energy announced permitted price adjustments for Tuesday, December 8. Gasoline increase P2.90, diesel increase P1.30, and kerosene increase P0.65.');
+    return new Response('<rss><channel></channel></rss>');
+  },
+});
+assert.equal(retrospectiveDiscovery.items.find((item) => item.target === '2026-12-08').allowSingleEstimate, true);
+const newsDiscovery = await news.fetchNewsSources(async (url) => {
+  if (url.includes('gmanetwork.com')) return new Response(gmaFeed);
+  if (url.includes('inquirer.net') || url.includes('philstar.com') || url.includes('rappler.com')) return new Response('<rss><channel></channel></rss>');
+  throw new Response('Google News unavailable', { status: 503 });
+});
+assert.equal(newsDiscovery.sources.length, 5);
+assert.equal(newsDiscovery.sources.find((source) => source.name === 'Google News').status, 'unavailable');
+assert.equal(newsDiscovery.sources.find((source) => source.name === 'GMA Network').status, 'ok');
+assert.ok(newsDiscovery.items.some((item) => item.source === 'GMA Network'));
 const articleItem = (publisher, values, date = '2026-11-24') => ({
   publisher,
   sourceUrl: `https://${publisher}/article`,
@@ -136,6 +168,54 @@ assert.equal(articleActuals['2026-11-24'].diesel, -2.6);
 assert.equal(articleActuals['2026-11-24'].kerosene, -1.6);
 assert.equal(articleActuals['2026-11-24'].provisional, true);
 assert.equal(articleActuals['2026-11-24'].items.length, 2);
+const rangeArticleActuals = news.announcementsFromArticles([
+  articleItem('gmanetwork.com', { gasoline: [-3.9, -2.4], diesel: [-3.1, -1.6], kerosene: [-3, -1.5] }, '2026-12-01'),
+  articleItem('inquirer.net', { gasoline: [-3.9, -2.4], diesel: [-3.1, -1.6], kerosene: [-3, -1.5] }, '2026-12-01'),
+], '2026-12-01');
+assert.deepEqual(rangeArticleActuals['2026-12-01'].gasoline, [-3.9, -2.4]);
+assert.equal(rangeArticleActuals['2026-12-01'].provisional, true);
+const knownRangeItem = {
+  ...articleItem('rappler.com', { gasoline: [-3.9, -2.4], diesel: [-3.1, -1.6], kerosene: [-3, -1.5] }, '2026-12-01'),
+  allowSingleRange: true,
+  target: '2026-12-01',
+};
+const knownRange = news.announcementsFromArticles([knownRangeItem], '2026-12-10');
+assert.deepEqual(knownRange['2026-12-01'].diesel, [-3.1, -1.6]);
+assert.equal(knownRange['2026-12-01'].source, 'DOE permitted public range (Rappler)');
+assert.deepEqual(news.parseRetrospectiveEstimateText(
+  'The Department of Energy announced permitted price adjustments for December 8. Gasoline maximum price increase of P2.90 per liter, diesel increase of P1.30 per liter, and kerosene increase of P0.65 per liter.',
+  '2026-12-08',
+), { gasoline: 2.9, diesel: 1.3, kerosene: 0.65 });
+const knownEstimateItem = {
+  ...articleItem('rappler.com', { gasoline: 2.9, diesel: 1.3, kerosene: 0.65 }, '2026-12-08'),
+  allowSingleEstimate: true,
+  target: '2026-12-08',
+};
+const knownEstimate = news.announcementsFromArticles([knownEstimateItem], '2026-12-10');
+assert.equal(knownEstimate['2026-12-08'].gasoline, 2.9);
+assert.equal(knownEstimate['2026-12-08'].source, 'DOE permitted retrospective estimate (Rappler)');
+const dec8 = news.announcementsFromNews([
+  item('PH fuel price update: P2.90/L increase for gas, P1.30/L for diesel effective December 8 - Top Gear Philippines', 'https://www.topgear.com.ph', '2026-12-07T05:00:00Z'),
+  item('Fuel prices go up starting Tuesday, December 8, gasoline P2.90/L and diesel P1.30/L - GMA Network', 'https://www.gmanetwork.com', '2026-12-07T05:00:00Z'),
+], '2026-12-08');
+assert.equal(dec8['2026-12-08'].gasoline, 2.9);
+assert.equal(dec8['2026-12-08'].diesel, 1.3);
+const partialDec8 = news.announcementsFromNews([
+  item('PH fuel price update: P2.90/L increase for gas, P1.30/L for diesel effective December 8 - Top Gear Philippines', 'https://www.topgear.com.ph', '2026-12-07T05:00:00Z'),
+  item('Gasoline prices to go up nearly P3, diesel by P1.30 on December 8 - ABS-CBN', 'https://www.abs-cbn.com', '2026-12-07T05:00:00Z'),
+], '2026-12-08');
+assert.equal(partialDec8['2026-12-08'].diesel, 1.3);
+assert.equal(partialDec8['2026-12-08'].gasoline, undefined);
+const dec1Ranges = news.announcementsFromNews([
+  item('Gasoline P2.40-P3.90, diesel P1.60-P3.10, kerosene P1.50-P3.00 rollback on Tuesday', 'https://www.gmanetwork.com', '2026-11-30T05:00:00Z'),
+  item('Gasoline P2.40-P3.90, diesel P1.60-P3.10, kerosene P1.50-P3.00 rollback on Tuesday', 'https://www.inquirer.net', '2026-11-30T05:00:00Z'),
+], '2026-12-01');
+assert.deepEqual(dec1Ranges['2026-12-01'].gasoline, [-3.9, -2.4]);
+const googleDec1Ranges = news.rangeAnnouncementsFromNews([
+  item('Gasoline P2.40-P3.90, diesel P1.60-P3.10, kerosene P1.50-P3.00 rollback on Tuesday', 'https://www.gmanetwork.com', '2026-11-28T05:00:00Z'),
+  item('Gasoline P2.40-P3.90, diesel P1.60-P3.10, kerosene P1.50-P3.00 rollback on Tuesday', 'https://www.inquirer.net', '2026-11-28T05:00:00Z'),
+], '2026-12-01');
+assert.deepEqual(googleDec1Ranges['2026-12-01'].diesel, [-3.1, -1.6]);
 assert.deepEqual(news.announcementsFromArticles([
   articleItem('gmanetwork.com', { gasoline: -3 }),
   articleItem('gmanetwork.com', { gasoline: -3 }),

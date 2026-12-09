@@ -32,6 +32,7 @@
       <h2 id="h-src">News cross-check</h2>
       <div id="sources"></div>
       <p class="note">Oil companies and news outlets publish their own estimates. They are shown for comparison and never change the number or range above. The section labels current, pending, stale or unavailable data.</p>
+      <details><summary>Source status and fallbacks</summary><div id="sourceHealth"></div></details>
     </section>
 
     <section aria-labelledby="h-hist">
@@ -40,7 +41,7 @@
       <p class="note legend"><span>All figures are pesos per liter. <strong>Forecast</strong>: our estimate. <strong>Actual</strong>: the announced adjustment (green rollback, red hike). <strong>Miss</strong> = forecast − actual:</span>
         <span class="miss good">within ₱1</span><span class="miss ok">₱1 to ₱2.50</span><span class="miss bad">over ₱2.50</span>
         <span>A plus means the forecast was too high (too little rollback or too big a hike).</span></p>
-      <p class="note">Pending official actual rows show no guessed value until a DOE report or supported source supplies the adjustment. † Provisional actuals await Oil Monitor confirmation and are excluded from average misses and calibration. Follow a linked actual for that fuel's source. Manually entered corrections are protected.</p>
+      <p class="note">Pending official actual rows show no value until a DOE report or supported source supplies it. † Provisional exact announcements, retrospective estimates and public ranges await Oil Monitor confirmation and are excluded from average misses and calibration. Follow a linked actual for that fuel's source. Manually entered corrections are protected.</p>
       <div id="actualsStatus"></div>
       <p id="accuracy" class="note"></p>
       <h3 id="h-live">How the live forecasts did</h3>
@@ -55,9 +56,13 @@
         <a href="https://doe.gov.ph/data-and-prices/liquid-fuels/oil-monitor" rel="noopener">DOE Oil Monitor</a> ·
         <a href="https://doe.gov.ph/data-and-prices/liquid-fuels/retail-pump-prices/price-adjustments" rel="noopener">DOE company filings</a> ·
         <a href="https://frankfurter.dev/" rel="noopener">Frankfurter (FX)</a> ·
+        <a href="https://www.bsp.gov.ph/SitePages/Statistics/ExchangeRate.aspx" rel="noopener">BSP (FX fallback)</a> ·
         <a href="https://finance.yahoo.com/markets/commodities/" rel="noopener">Yahoo Finance (fallback futures)</a> ·
         <a href="https://news.google.com/search?q=Philippines%20fuel%20price%20adjustment" rel="noopener">Google News (headlines)</a> ·
-        <a href="https://business.inquirer.net/" rel="noopener">Inquirer (article fallback)</a>.
+        <a href="https://www.gmanetwork.com/news/rss/money/feed.xml" rel="noopener">GMA</a> ·
+        <a href="https://business.inquirer.net/" rel="noopener">Inquirer</a> ·
+        <a href="https://www.philstar.com/rss/headlines" rel="noopener">Philstar</a> ·
+        <a href="https://www.rappler.com/business/feed/" rel="noopener">Rappler</a>.
       </p>
     </footer>
   </main>

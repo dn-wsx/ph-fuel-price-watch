@@ -53,9 +53,125 @@ export async function yahoo(symbol, now = Date.now(), signal) { // daily closes,
   return bars;
 }
 
-export async function usdphp(start, signal) { // ECB reference rates via Frankfurter (business days)
-  const j = await getJson(`https://api.frankfurter.dev/v1/${start}..?base=USD&symbols=PHP`, signal);
-  return Object.fromEntries(Object.entries(j.rates).map(([d, v]) => [d, v.PHP]));
+export const BSP_USDPHP_URL = 'https://www.bsp.gov.ph/statistics/external/day99_data.aspx';
+export const YAHOO_USDPHP_URL = 'https://query1.finance.yahoo.com/v8/finance/chart/PHP=X?range=6mo&interval=1d';
+export const OPEN_ER_USDPHP_URL = 'https://open.er-api.com/v6/latest/USD';
+
+export function parseBspUsdPhp(html) {
+  if (typeof html !== 'string') throw new Error('BSP USD/PHP response is not text');
+  const tableText = html
+    .replace(/<tr[^>]*>/gi, '\n')
+    .replace(/<\/tr>/gi, '\n')
+    .replace(/<t(?:d|h)[^>]*>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/[^\S\r\n]+/g, ' ');
+  const monthNames = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+  const lines = tableText.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  let months = null, out = {};
+  for (const line of lines) {
+    const headers = [...line.matchAll(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-(\d{2})\b/gi)];
+    if (headers.length >= 1) {
+      months = headers.map((match) => ({
+        month: monthNames.indexOf(match[1].toLowerCase()) + 1,
+        year: 2000 + Number(match[2]),
+      }));
+      continue;
+    }
+    if (!months) continue;
+    const cells = line.split(/\s+/);
+    const day = Number(cells[0]);
+    if (!Number.isInteger(day) || day < 1 || day > 31) continue;
+    for (let i = 0; i < months.length; i++) {
+      const value = Number(cells[i + 1]?.replace(/,/g, ''));
+      if (!Number.isFinite(value) || value <= 50 || value >= 200) continue;
+      const date = `${months[i].year}-${String(months[i].month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      if (new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) === date) out[date] = value;
+    }
+  }
+  if (!Object.keys(out).length) throw new Error('BSP USD/PHP table has no usable observations');
+  return out;
+}
+
+export function parseOpenErUsdPhp(json, now = Date.now()) {
+  const php = Number(json?.rates?.PHP);
+  if (!Number.isFinite(php) || php <= 50 || php >= 200) throw new Error('ExchangeRate-API has no usable USD/PHP');
+  const unix = Number(json.time_last_update_unix);
+  const date = Number.isFinite(unix)
+    ? new Date(unix * 1000 + 8 * 3600e3).toISOString().slice(0, 10)
+    : new Date(now + 8 * 3600e3).toISOString().slice(0, 10);
+  return { [date]: php };
+}
+
+async function readJson(url, signal, fetchImpl) {
+  return (await readUrl(url, {
+    fetchImpl, signal, format: 'json', timeoutMs: 25_000, attempts: 1,
+    headers: { 'User-Agent': 'Mozilla/5.0 ph-fuel-price-watch' },
+  })).body;
+}
+
+export async function usdphpDetailed(start, signal, fetchImpl = fetch) {
+  const statuses = [];
+  const providers = [
+    {
+      name: 'Frankfurter', role: 'main',
+      load: async () => {
+        const json = await readJson(`https://api.frankfurter.dev/v1/${start}..?base=USD&symbols=PHP`, signal, fetchImpl);
+        const series = Object.fromEntries(Object.entries(json.rates ?? {}).map(([date, values]) => [date, Number(values.PHP)]).filter(([, value]) => Number.isFinite(value) && value > 50 && value < 200));
+        if (!Object.keys(series).length) throw new Error('No usable Frankfurter USD/PHP observations');
+        return series;
+      },
+    },
+    {
+      name: 'BSP', role: 'fallback',
+      load: async () => {
+        const html = (await readUrl(BSP_USDPHP_URL, {
+          fetchImpl, signal, format: 'text', timeoutMs: 25_000, attempts: 1, maxBytes: 1_500_000,
+          headers: { 'User-Agent': 'Mozilla/5.0 ph-fuel-price-watch' },
+        })).body;
+        return Object.fromEntries(Object.entries(parseBspUsdPhp(html)).filter(([date]) => date >= start));
+      },
+    },
+    {
+      name: 'Yahoo PHP/X', role: 'fallback',
+      load: async () => {
+        const json = await readJson(YAHOO_USDPHP_URL, signal, fetchImpl);
+        const result = json.chart?.result?.[0];
+        const closes = result?.indicators?.quote?.[0]?.close ?? [];
+        const out = {};
+        (result?.timestamp ?? []).forEach((timestamp, index) => {
+          const date = new Date(timestamp * 1000).toISOString().slice(0, 10);
+          const value = Number(closes[index]);
+          if (date >= start && Number.isFinite(value) && value > 50 && value < 200) out[date] = value;
+        });
+        if (!Object.keys(out).length) throw new Error('No usable Yahoo PHP/X observations');
+        return out;
+      },
+    },
+    {
+      name: 'ExchangeRate-API', role: 'fallback',
+      load: async () => {
+        const json = await readJson(OPEN_ER_USDPHP_URL, signal, fetchImpl);
+        return parseOpenErUsdPhp(json);
+      },
+    },
+  ];
+
+  for (const provider of providers) {
+    try {
+      const series = await provider.load();
+      statuses.push({ name: provider.name, role: provider.role, status: 'ok' });
+      return { series, source: provider.name, statuses };
+    } catch (error) {
+      statuses.push({ name: provider.name, role: provider.role, status: 'unavailable', error: error.message });
+    }
+  }
+  statuses.push({ name: 'Cached USD/PHP', role: 'cache', status: 'cache' });
+  return { series: {}, source: 'Cached USD/PHP', statuses };
+}
+
+export async function usdphp(start, signal, fetchImpl = fetch) { // compatibility wrapper
+  return (await usdphpDetailed(start, signal, fetchImpl)).series;
 }
 
 // ---- Singapore (Platts) product prices from Korea's Opinet (KNOC): daily USD/bbl, a day behind ----

@@ -5,7 +5,16 @@ import { windows, r2, median, addDays } from './model.mjs';
 import { readUrl } from './http.mjs';
 
 export const NEWS_URL = `https://news.google.com/rss/search?q=${encodeURIComponent('oil price rollback OR hike next week Philippines diesel gasoline when:10d')}&hl=en-PH&gl=PH&ceid=PH:en`;
-export const ANNOUNCEMENTS_URL = `https://news.google.com/rss/search?q=${encodeURIComponent('Philippines fuel gasoline diesel kerosene prices effective Tuesday announced when:10d')}&hl=en-PH&gl=PH&ceid=PH:en`;
+export const ANNOUNCEMENTS_URL = `https://news.google.com/rss/search?q=${encodeURIComponent('Philippines fuel gasoline diesel kerosene effective Tuesday announced price when:10d')}&hl=en-PH&gl=PH&ceid=PH:en`;
+export const RANGE_ANNOUNCEMENTS_URL = `https://news.google.com/rss/search?q=${encodeURIComponent('Philippines fuel gasoline diesel kerosene rollback range per liter Tuesday when:10d')}&hl=en-PH&gl=PH&ceid=PH:en`;
+
+export const ESTIMATE_SOURCE_FEEDS = [
+  { name: 'Google News', role: 'main', url: NEWS_URL },
+  { name: 'GMA Network', role: 'fallback', url: 'https://data.gmanetwork.com/gno/rss/money/feed.xml', publisher: 'gmanetwork.com' },
+  { name: 'Inquirer', role: 'fallback', url: 'https://business.inquirer.net/feed', publisher: 'inquirer.net' },
+  { name: 'Philstar', role: 'fallback', url: 'https://www.philstar.com/rss/headlines', publisher: 'philstar.com' },
+  { name: 'Rappler', role: 'fallback', url: 'https://www.rappler.com/business/feed/', publisher: 'rappler.com' },
+];
 
 const FUEL_WORDS = { gasoline: /gasoline|\bgas\b|unleaded/i, diesel: /diesel/i, kerosene: /kerosene/i };
 const AMOUNT = /(?<![A-Za-z])(?:₱|PHP\s?|P)\s?(\d+(?:\.\d+)?)(?:\s*(?:to|-|–)\s*(?:₱|PHP\s?|P)?\s?(\d+(?:\.\d+)?))?/i;
@@ -105,6 +114,63 @@ export function parseAnnouncementText(text, target) {
   return Object.keys(out).length === 3 ? out : null;
 }
 
+export function parsePublicRangeText(text, target, options = {}) {
+  const clean = stripArticleHtml(text);
+  if (!clean || !/^\d{4}-\d{2}-\d{2}$/.test(target ?? '')) return null;
+  if (!options.allowForecastWords) {
+    if (/may|could|estimate|estimated|forecast|projected|seen|next week|expected|up to|at least|between/i.test(clean)) return null;
+    if (/effective|starting|takes? effect|took effect|set (?:on|for)|announced/i.test(clean)) return null;
+  }
+  const rangePattern = /(?:₱|PHP|P)\s*(\d+(?:\.\d+)?)\s*(?:to|-|–)\s*(?:₱|PHP|P)?\s*(\d+(?:\.\d+)?)\b/i;
+  const out = {};
+  for (const [fuel, pattern] of Object.entries(FUEL_WORDS)) {
+    const occurrences = [...clean.matchAll(new RegExp(pattern.source, `${pattern.flags}g`))];
+    for (const occurrence of occurrences) {
+      const afterMatch = clean.slice(occurrence.index, Math.min(clean.length, occurrence.index + 120)).match(rangePattern);
+      const beforeText = clean.slice(Math.max(0, occurrence.index - 150), occurrence.index);
+      const beforeMatches = [...beforeText.matchAll(new RegExp(rangePattern.source, `${rangePattern.flags}g`))];
+      const beforeMatch = beforeMatches.at(-1);
+      const match = afterMatch ?? (beforeMatch ? beforeMatch : null);
+      if (!match) continue;
+      const lo = Number(match[1]), hi = Number(match[2]);
+      if (!(lo > 0 && hi >= lo && hi <= 30)) continue;
+      const directionWindow = clean.slice(Math.max(0, occurrence.index - 50), Math.min(clean.length, occurrence.index + 120));
+      let down = DOWN.test(directionWindow);
+      let up = UP.test(directionWindow);
+      if (!down && !up) {
+        down = DOWN.test(clean);
+        up = UP.test(clean);
+      }
+      if (down === up) continue;
+      out[fuel] = down ? [-hi, -lo] : [lo, hi];
+      break;
+    }
+  }
+  return Object.keys(out).length === 3 ? out : null;
+}
+
+export function parseRetrospectiveEstimateText(text, target) {
+  const clean = stripArticleHtml(text);
+  if (!clean || !/^\d{4}-\d{2}-\d{2}$/.test(target ?? '')) return null;
+  if (!/Department of Energy|DOE|permitted price adjustments/i.test(clean)) return null;
+  const out = {};
+  for (const [fuel, pattern] of Object.entries(FUEL_WORDS)) {
+    for (const occurrence of clean.matchAll(new RegExp(pattern.source, `${pattern.flags}g`))) {
+      const window = clean.slice(occurrence.index, Math.min(clean.length, occurrence.index + 140));
+      const amount = window.match(/(?:₱|PHP|P)\s*(\d+(?:\.\d+)?)/i);
+      if (!amount) continue;
+      const clause = window.slice(0, amount.index + amount[0].length);
+      const down = DOWN.test(clause), up = UP.test(clause);
+      if (down === up) continue;
+      const value = Number(amount?.[1]);
+      if (!Number.isFinite(value) || value <= 0 || value > 30) continue;
+      out[fuel] = (down ? -1 : 1) * value;
+      break;
+    }
+  }
+  return Object.keys(out).length === 3 ? out : null;
+}
+
 // {gasoline, diesel, kerosene} in PHP/L (rollback negative; a number or [low, high]), or null if the headline is not a usable forecast.
 export function parseEstimate(title, publishedIso) {
   const dow = new Date(manilaDate(publishedIso) + 'T00:00:00Z').getUTCDay(); // 4=Thu .. 0=Sun carry forecasts; Mon to Wed headlines are about the adjustment already announced
@@ -198,7 +264,7 @@ export function mergeNewsItems(items = []) {
   return [...byLink.values()].sort((a, b) => (Date.parse(b.published) - Date.parse(a.published)));
 }
 
-const PUBLISHERS = ['gmanetwork.com', 'philstar.com', 'inquirer.net', 'abs-cbn.com', 'abs-cbnnews.com', 'mb.com.ph', 'pna.gov.ph', 'manilatimes.net', 'tribune.net.ph'];
+const PUBLISHERS = ['gmanetwork.com', 'philstar.com', 'inquirer.net', 'rappler.com', 'topgear.com.ph', 'abs-cbn.com', 'abs-cbnnews.com', 'mb.com.ph', 'pna.gov.ph', 'manilatimes.net', 'tribune.net.ph'];
 const MONTH_NAMES = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 
 export function supportedPublisher(rawUrl) {
@@ -225,7 +291,26 @@ export async function resolveArticleUrl(rawUrl, fetchImpl = fetch, expectedPubli
 }
 
 export const ARTICLE_FEEDS = [
+  { publisher: 'gmanetwork.com', url: 'https://data.gmanetwork.com/gno/rss/money/feed.xml', direct: true },
   { publisher: 'inquirer.net', url: 'https://business.inquirer.net/feed', direct: false },
+  { publisher: 'philstar.com', url: 'https://www.philstar.com/rss/headlines', direct: true },
+  { publisher: 'rappler.com', url: 'https://www.rappler.com/business/feed/', direct: true },
+];
+
+export const KNOWN_PUBLIC_ACTUAL_ARTICLES = [
+  {
+    publisher: 'rappler.com',
+    target: '2026-12-01',
+    url: 'https://www.rappler.com/business/fuel-prices-adjustments-december-1-2026/',
+    published: '2026-11-27T08:00:00Z',
+  },
+  {
+    publisher: 'rappler.com',
+    target: '2026-12-08',
+    url: 'https://www.rappler.com/business/fuel-prices-adjustments-december-8-2026/',
+    published: '2026-12-07T04:01:00Z',
+    kind: 'estimate',
+  },
 ];
 
 export function parsePublisherFeed(xml, publisher) {
@@ -250,12 +335,14 @@ export function parsePublisherFeed(xml, publisher) {
 export async function fetchAnnouncementArticles({ today, fetchImpl = fetch, signal } = {}) {
   const items = [];
   const problems = [];
+  const sources = [];
   for (const feed of ARTICLE_FEEDS) {
     try {
       const response = await readUrl(feed.url, {
         fetchImpl, signal, timeoutMs: 25_000, attempts: 2, maxBytes: 512_000,
         headers: { 'User-Agent': 'Mozilla/5.0 ph-fuel-price-watch' },
       });
+      let usable = 0;
       for (const item of parsePublisherFeed(response.body, feed.publisher).slice(0, 20)) {
         const date = manilaDate(item.published);
         if (date > today || date < addDays(today, -10)) continue;
@@ -265,6 +352,8 @@ export async function fetchAnnouncementArticles({ today, fetchImpl = fetch, sign
           : publishedWeekday === 0 ? addDays(date, 2)
           : addDays(date, -((publishedWeekday - 2 + 7) % 7));
         if (target > today || target < addDays(today, -8)) continue;
+        const summary = `${item.title}\n${item.description ?? ''}\n${item.encoded ?? ''}`;
+        if (!/\bgasoline\b|\bdiesel\b|\bkerosene\b|\bfuel\b|\boil price/i.test(summary)) continue;
         let text = `${item.title}\n${item.link}`;
         if (feed.direct) {
           const resolved = await resolveArticleUrl(item.link, fetchImpl, feed.publisher);
@@ -282,25 +371,74 @@ export async function fetchAnnouncementArticles({ today, fetchImpl = fetch, sign
         } else {
           text = `${item.title}\n${item.description ?? ''}\n${item.encoded ?? ''}\n${item.link}`;
         }
-        const values = parseAnnouncementText(text, target);
-        if (values) items.push({ ...item, title: stripArticleHtml(text).slice(0, 400), target, values });
+        const retrospectiveEstimate = parseRetrospectiveEstimateText(text, target);
+        const values = retrospectiveEstimate
+          ?? parsePublicRangeText(text, target)
+          ?? parseAnnouncementText(text, target);
+        if (values) {
+          usable++;
+          items.push({
+            ...item,
+            title: stripArticleHtml(text).slice(0, 400),
+            target,
+            values,
+            ...(retrospectiveEstimate && { allowSingleEstimate: true }),
+          });
+        }
       }
+      sources.push({ name: feed.publisher, role: 'fallback', status: 'ok', items: usable, url: feed.url });
     } catch (error) {
       problems.push(`${feed.publisher}: feed could not be read (${error.message}).`);
+      sources.push({ name: feed.publisher, role: 'fallback', status: 'unavailable', error: error.message, url: feed.url });
     }
   }
-  return { items, problems };
+  for (const article of KNOWN_PUBLIC_ACTUAL_ARTICLES) {
+    if (article.target > today || article.target < addDays(today, -14)) continue;
+    try {
+      const response = await readUrl(article.url, {
+        fetchImpl, signal, timeoutMs: 25_000, attempts: 2, maxBytes: 1_500_000,
+        headers: { 'User-Agent': 'Mozilla/5.0 ph-fuel-price-watch' },
+      });
+      const values = article.kind === 'estimate'
+        ? parseRetrospectiveEstimateText(response.body, article.target)
+        : parsePublicRangeText(response.body, article.target, { allowForecastWords: true });
+      if (values) {
+        items.push({
+          publisher: article.publisher,
+          source: article.publisher,
+          sourceUrl: article.url,
+          link: article.url,
+          title: stripArticleHtml(response.body).slice(0, 400),
+          published: article.published,
+          target: article.target,
+          values,
+          ...(article.kind === 'estimate' ? { allowSingleEstimate: true } : { allowSingleRange: true }),
+        });
+        sources.push({ name: article.kind === 'estimate' ? 'Rappler known estimate article' : 'Rappler known range article', role: 'fallback', status: 'ok', items: 1, url: article.url });
+      } else {
+        sources.push({ name: 'Rappler known range article', role: 'fallback', status: 'unavailable', error: 'No usable public range found', url: article.url });
+      }
+    } catch (error) {
+      problems.push(`Rappler known range article: could not be read (${error.message}).`);
+      sources.push({ name: 'Rappler known range article', role: 'fallback', status: 'unavailable', error: error.message, url: article.url });
+    }
+  }
+  return { items, problems, sources };
 }
 
 export function announcementsFromArticles(items, today, problems = []) {
   const grouped = {};
+  const valueKey = (value) => Array.isArray(value) ? `range:${value[0]},${value[1]}` : `exact:${value}`;
+  const valueEqual = (a, b) => valueKey(a) === valueKey(b);
+  const usableValue = (value) => Number.isFinite(value)
+    || (Array.isArray(value) && value.length === 2 && value.every(Number.isFinite) && value[1] >= value[0]);
   for (const item of items) {
     if (!item?.publisher || !supportedPublisher(item.sourceUrl) || supportedPublisher(item.sourceUrl) !== item.publisher) continue;
     const target = item.target ?? (Number.isFinite(Date.parse(item.published)) ? manilaDate(item.published) : null);
     if (!target) continue;
-    if (target > today || target < addDays(today, -8)) continue;
+    if (target > today || target < addDays(today, item.allowSingleRange || item.allowSingleEstimate ? -14 : -8)) continue;
     for (const fuel of Object.keys(FUEL_WORDS)) {
-      if (!Number.isFinite(item.values?.[fuel])) continue;
+      if (!usableValue(item.values?.[fuel])) continue;
       (grouped[target] ??= {});
       (grouped[target][fuel] ??= []).push({ ...item, value: item.values[fuel] });
     }
@@ -313,20 +451,33 @@ export function announcementsFromArticles(items, today, problems = []) {
       for (const candidate of candidates) {
         if (!byPublisher.has(candidate.publisher)) byPublisher.set(candidate.publisher, candidate.value);
       }
+      if (candidates.length && candidates.every((candidate) => candidate.allowSingleRange && Array.isArray(candidate.value))) {
+        values[fuel] = candidates[0].value;
+        continue;
+      }
+      if (candidates.length && candidates.every((candidate) => candidate.allowSingleEstimate && Number.isFinite(candidate.value))) {
+        values[fuel] = candidates[0].value;
+        continue;
+      }
       if (byPublisher.size < 2) continue;
-      const distinct = [...new Set(byPublisher.values())];
-      if (distinct.length === 1) values[fuel] = distinct[0];
-      else problems.push(`${date} ${fuel}: conflicting article announcement amounts; not recorded from news.`);
+      const distinct = new Map();
+      for (const value of byPublisher.values()) distinct.set(valueKey(value), value);
+      if (distinct.size === 1) values[fuel] = [...distinct.values()][0];
+      else problems.push(`${date} ${fuel}: conflicting article announcement amounts or ranges; not recorded from news.`);
     }
     if (Object.keys(values).length) {
       const evidence = [];
       for (const fuel of Object.keys(values)) {
-        for (const candidate of grouped[date][fuel]) if (candidate.value === values[fuel] && !evidence.some((x) => x.link === candidate.link)) evidence.push(candidate);
+        for (const candidate of grouped[date][fuel]) if (valueEqual(candidate.value, values[fuel]) && !evidence.some((x) => x.link === candidate.link)) evidence.push(candidate);
       }
       out[date] = {
         ...values,
         provisional: true,
-        source: 'Corroborated news articles',
+        source: evidence.some((item) => item.allowSingleEstimate)
+          ? 'DOE permitted retrospective estimate (Rappler)'
+          : evidence.some((item) => item.allowSingleRange)
+            ? 'DOE permitted public range (Rappler)'
+            : 'Corroborated news articles',
         items: evidence.map(({ title, source, sourceUrl, published, link }) => ({ title, source, sourceUrl, published, link })),
       };
     }
@@ -337,6 +488,8 @@ export function announcementsFromArticles(items, today, problems = []) {
 // Exact Monday/Tuesday announcements need two distinct publishers; conflicting values stay unrecorded.
 export function announcementsFromNews(items, today, problems = []) {
   const grouped = {};
+  const valueKey = (value) => Array.isArray(value) ? `range:${value[0]},${value[1]}` : `exact:${value}`;
+  const valueEqual = (a, b) => valueKey(a) === valueKey(b);
   for (const it of items) {
     let host;
     try { host = new URL(it.sourceUrl).hostname.toLowerCase(); } catch { continue; }
@@ -350,28 +503,94 @@ export function announcementsFromNews(items, today, problems = []) {
     const explicit = title.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?/i);
     const context = explicit ? title.replace(explicit[0], '') : title;
     if (/\bmay\b|could|expected|forecast|seen|next week|projected|up to|\bover\b|at least|\bbetween\b/i.test(context)) continue;
-    if (!/(?:effective|starting|from|on|this)\s+(?:\w+\s+)?Tuesday|starting tomorrow/i.test(title)) continue;
+    let explicitEffective = false;
     if (explicit) {
       const month = MONTH_NAMES.findIndex((m) => m.startsWith(explicit[1].toLowerCase())) + 1;
       const stated = `${explicit[3] ?? target.slice(0, 4)}-${String(month).padStart(2, '0')}-${explicit[2].padStart(2, '0')}`;
       if (stated !== target) continue;
+      explicitEffective = /effective|starting|takes? effect|took effect|set (?:on|for)|announced|this week|\bon\b/i.test(title);
     }
-    const values = parseChanges(title, true);
+    if (!explicitEffective && !/(?:effective|starting|from|on|this)\s+(?:\w+\s+)?Tuesday|starting tomorrow/i.test(title)) continue;
+    const values = parsePublicRangeText(title, target) ?? parseChanges(title, true);
     if (values) (grouped[target] ??= []).push({ ...it, publisher, values });
   }
   const out = {};
   for (const [date, rows] of Object.entries(grouped)) {
     const values = {};
     for (const fuel of Object.keys(FUEL_WORDS)) {
-      const candidates = rows.filter((r) => typeof r.values[fuel] === 'number');
-      if (new Set(candidates.map((r) => r.publisher)).size < 2) continue;
-      if (new Set(candidates.map((r) => r.values[fuel])).size === 1) values[fuel] = candidates[0].values[fuel];
-      else problems.push(`${date} ${fuel}: conflicting announcement amounts; not recorded from news.`);
+      const candidates = rows.filter((r) => Number.isFinite(r.values[fuel]) || (Array.isArray(r.values[fuel]) && r.values[fuel].length === 2));
+      const byPublisher = new Map();
+      for (const candidate of candidates) {
+        if (!byPublisher.has(candidate.publisher)) byPublisher.set(candidate.publisher, candidate.values[fuel]);
+      }
+      if (byPublisher.size < 2) continue;
+      const distinct = new Map();
+      for (const value of byPublisher.values()) distinct.set(valueKey(value), value);
+      if (distinct.size === 1) values[fuel] = [...distinct.values()][0];
+      else problems.push(`${date} ${fuel}: conflicting announcement amounts or ranges; not recorded from news.`);
     }
-    if (Object.keys(values).length) out[date] = {
-      ...values, provisional: true, source: 'Corroborated news announcements',
-      items: rows.filter((r) => Object.keys(values).some((f) => r.values[f] === values[f])).map(({ title, source, sourceUrl, published, link }) => ({ title, source, sourceUrl, published, link })),
-    };
+    if (Object.keys(values).length) {
+      const evidence = rows.filter((r) => Object.keys(values).some((fuel) => valueEqual(r.values[fuel], values[fuel])));
+      out[date] = {
+        ...values, provisional: true, source: 'Corroborated news announcements',
+        items: evidence.map(({ title, source, sourceUrl, published, link }) => ({ title, source, sourceUrl, published, link })),
+      };
+    }
+  }
+  return out;
+}
+
+export function rangeAnnouncementsFromNews(items, today, problems = []) {
+  const grouped = {};
+  const valueKey = (value) => `range:${value[0]},${value[1]}`;
+  for (const it of items) {
+    let host;
+    try { host = new URL(it.sourceUrl).hostname.toLowerCase(); } catch { continue; }
+    const publisher = PUBLISHERS.find((p) => host === p || host.endsWith(`.${p}`));
+    if (!publisher || !Number.isFinite(Date.parse(it.published))) continue;
+    const title = it.title;
+    const explicit = title.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?/i);
+    let target = null;
+    if (explicit) {
+      const month = MONTH_NAMES.findIndex((m) => m.startsWith(explicit[1].toLowerCase())) + 1;
+      target = `${explicit[3] ?? manilaDate(it.published).slice(0, 4)}-${String(month).padStart(2, '0')}-${explicit[2].padStart(2, '0')}`;
+    } else {
+      target = newsEstimateTarget(it.published);
+    }
+    if (!target || target > today || target < addDays(today, -8)) continue;
+    const values = parsePublicRangeText(title, target);
+    if (!values) continue;
+    (grouped[target] ??= {});
+    for (const [fuel, value] of Object.entries(values)) {
+      (grouped[target][fuel] ??= []).push({ ...it, publisher, value });
+    }
+  }
+  const out = {};
+  for (const [date, fuels] of Object.entries(grouped)) {
+    const values = {};
+    for (const [fuel, candidates] of Object.entries(fuels)) {
+      const byPublisher = new Map();
+      for (const candidate of candidates) {
+        if (!byPublisher.has(candidate.publisher)) byPublisher.set(candidate.publisher, candidate.value);
+      }
+      if (byPublisher.size < 2) continue;
+      const distinct = new Map();
+      for (const value of byPublisher.values()) distinct.set(valueKey(value), value);
+      if (distinct.size === 1) values[fuel] = [...distinct.values()][0];
+      else problems.push(`${date} ${fuel}: conflicting public range values; not recorded from news.`);
+    }
+    if (Object.keys(values).length) {
+      const evidence = [];
+      for (const fuel of Object.keys(values)) {
+        for (const candidate of fuels[fuel]) if (valueKey(candidate.value) === valueKey(values[fuel]) && !evidence.some((x) => x.link === candidate.link)) evidence.push(candidate);
+      }
+      out[date] = {
+        ...values,
+        provisional: true,
+        source: 'Corroborated public range',
+        items: evidence.map(({ title, source, sourceUrl, published, link }) => ({ title, source, sourceUrl, published, link })),
+      };
+    }
   }
   return out;
 }
@@ -379,4 +598,33 @@ export function announcementsFromNews(items, today, problems = []) {
 export async function fetchNews(fetchImpl = fetch, url = NEWS_URL, signal) {
   const response = await readUrl(url, { fetchImpl, signal, headers: { 'User-Agent': 'Mozilla/5.0 ph-fuel-price-watch' } });
   return parseRss(response.body);
+}
+
+export async function fetchNewsSources(fetchImpl = fetch, signal) {
+  const items = [], sources = [];
+  for (const feed of ESTIMATE_SOURCE_FEEDS) {
+    try {
+      const response = await readUrl(feed.url, {
+        fetchImpl, signal, timeoutMs: 25_000, attempts: 2, maxBytes: 512_000,
+        headers: { 'User-Agent': 'Mozilla/5.0 ph-fuel-price-watch' },
+      });
+      let found;
+      if (feed.publisher) {
+        found = parsePublisherFeed(response.body, feed.publisher).slice(0, 30).map((item) => ({
+          title: `${item.title}\n${item.description ?? ''}\n${item.encoded ?? ''}`,
+          source: feed.name,
+          sourceUrl: item.sourceUrl,
+          published: item.published,
+          link: item.link,
+        }));
+      } else {
+        found = parseRss(response.body);
+      }
+      items.push(...found);
+      sources.push({ name: feed.name, role: feed.role, status: 'ok', items: found.length, url: feed.url });
+    } catch (error) {
+      sources.push({ name: feed.name, role: feed.role, status: 'unavailable', error: error.message, url: feed.url });
+    }
+  }
+  return { items: mergeNewsItems(items), sources };
 }

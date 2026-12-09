@@ -2,12 +2,13 @@
 import fs from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { CONFIG, FUELS, rootOf, frontContract, windows, manilaToday, latestEffectiveTuesday, addDays, r2, fuelChange, seriesFor, avgChange, calibrate, forecast, confidence, partialSd, basisOf } from './model.mjs';
-import { yahoo, usdphp, opinet } from './market.mjs';
+import { yahoo, usdphp, usdphpDetailed, opinet } from './market.mjs';
 import { recordFromDoe, recordFromNotices, benchmarkChecks } from './doe.mjs';
-import { estimatesFromNews, announcementsFromNews, fetchNews, ANNOUNCEMENTS_URL, fetchAnnouncementArticles, announcementsFromArticles, newsCrosscheckStatus } from './news.mjs';
+import { estimatesFromNews, announcementsFromNews, rangeAnnouncementsFromNews, fetchNews, fetchNewsSources, ANNOUNCEMENTS_URL, RANGE_ANNOUNCEMENTS_URL, fetchAnnouncementArticles, announcementsFromArticles, newsCrosscheckStatus } from './news.mjs';
 import { mergeActual, sourceFor, confirmed } from './actuals.mjs';
 import { appendRecord, observePublication, publishedTrack, walkForward } from './records.mjs';
 import { readUrl } from './http.mjs';
+import { SOURCE_CHAINS } from './sources.mjs';
 
 export const PUBLIC_FORECAST_URL = 'https://dn-wsx.github.io/ph-fuel-price-watch/data/forecast.json';
 
@@ -16,17 +17,20 @@ export function historyRows(actuals = {}, log = {}, latestTuesday = null) {
   const dates = new Set(Object.keys(actuals));
   if (latestTuesday) {
     const latest = actuals[latestTuesday] ?? {};
-    if (FUELS.some((fuel) => !Number.isFinite(latest[fuel]))) dates.add(latestTuesday);
+    if (FUELS.some((fuel) => !Number.isFinite(latest[fuel]) && !latest.ranges?.[fuel])) dates.add(latestTuesday);
   }
   return [...dates].sort().reverse().slice(0, 26).map((date) => {
     const entry = actuals[date] ?? {};
-    const pending = FUELS.some((fuel) => !Number.isFinite(entry[fuel]));
+    const pending = FUELS.some((fuel) => !Number.isFinite(entry[fuel]) && !entry.ranges?.[fuel]);
     const fuels = Object.fromEntries(FUELS.map((fuel) => {
       const actual = Number.isFinite(entry[fuel]) ? entry[fuel] : null;
+      const range = entry.ranges?.[fuel] ?? null;
       const provenance = actual != null
         ? sourceFor(entry, fuel)
+        : range
+        ? sourceFor(entry, fuel)
         : { source: 'Pending official actual', sourceUrl: null, items: [], provisional: false };
-      return [fuel, { actual, forecast: log[date]?.[fuel]?.value ?? null, ...provenance }];
+      return [fuel, { actual, ...(range && { range }), forecast: log[date]?.[fuel]?.value ?? null, ...provenance }];
     }));
     return {
       date,
@@ -40,7 +44,7 @@ export function historyRows(actuals = {}, log = {}, latestTuesday = null) {
     };
   });
 }
-export async function runUpdate({ dataDir = new URL('../data/', import.meta.url), clock = Date.now, now = clock(), today = manilaToday(now), marketLoaders = { yahoo, usdphp, opinet }, fetchImpl = fetch, pdfText, signal = AbortSignal.timeout(240_000) } = {}) {
+export async function runUpdate({ dataDir = new URL('../data/', import.meta.url), clock = Date.now, now = clock(), today = manilaToday(now), marketLoaders = { yahoo, usdphp, usdphpDetailed, opinet }, fetchImpl = fetch, pdfText, signal = AbortSignal.timeout(240_000) } = {}) {
   const D = dataDir;
   const timestamp = new Date(now).toISOString();
   const read = async (f, fallback) => {
@@ -55,17 +59,28 @@ export async function runUpdate({ dataDir = new URL('../data/', import.meta.url)
   const errors = [];
   const sources = {
     'RB=F': () => marketLoaders.yahoo('RB=F', now, signal), 'HO=F': () => marketLoaders.yahoo('HO=F', now, signal), 'BZ=F': () => marketLoaders.yahoo('BZ=F', now, signal),
-    'USDPHP': () => marketLoaders.usdphp(addDays(today, -190), signal),
+    'USDPHP': () => marketLoaders.usdphpDetailed
+      ? marketLoaders.usdphpDetailed(addDays(today, -190), signal, fetchImpl)
+      : marketLoaders.usdphp(addDays(today, -190), signal),
   };
   const refreshMarkets = Promise.all(Object.entries(sources).map(async ([key, load]) => {
     try {
       const fresh = await load();
-      if (!Object.keys(fresh).length || Object.values(fresh).some((v) => !Number.isFinite(v) || v <= 0)) throw new Error('No usable price observations returned');
-      market.series[key] = trim(fresh);
+      const detail = key === 'USDPHP' && fresh?.series ? fresh : null;
+      const series = detail?.series ?? fresh;
+      if (detail) {
+        market.usdphpSource = detail.source;
+        market.usdphpStatuses = detail.statuses;
+      } else if (key === 'USDPHP') {
+        market.usdphpSource = 'Configured USD/PHP loader';
+      }
+      if (!Object.keys(series).length || Object.values(series).some((v) => !Number.isFinite(v) || v <= 0)) throw new Error('No usable price observations returned');
+      market.series[key] = trim(series);
     }
     catch (e) { errors.push(`${key}: ${e.message}`); }
   }));
   // Singapore (Platts) prices, a day behind: Opinet's table, merged into what was saved so a bad fetch keeps the old days.
+  let opinetSourceStatus = 'ok';
   try {
     const sg = await marketLoaders.opinet(addDays(today, -150), today, signal);
     const known = new Set(Object.keys(market.series.MOPS92 ?? {}));
@@ -76,7 +91,10 @@ export async function runUpdate({ dataDir = new URL('../data/', import.meta.url)
       market.opinetSeen = trim(market.opinetSeen, 40);
     }
     market.opinetChecked = timestamp;
-  } catch (e) { errors.push(`Opinet: ${e.message}`); }
+  } catch (e) {
+    opinetSourceStatus = 'unavailable';
+    errors.push(`Opinet: ${e.message}`);
+  }
   await refreshMarkets;
   if (!market.series['USDPHP'] || !market.series['HO=F']) {
     throw new Error(`Missing required market data and no cache available: ${errors.join('; ')}`);
@@ -109,20 +127,29 @@ export async function runUpdate({ dataDir = new URL('../data/', import.meta.url)
   const newsCache = await read('news.json', { estimates: {} });
   const benchmarks = await read('benchmarks.json', {});
   const actualsProblems = [];
+  const actualSourceHealth = [];
 
   try {
     const announcements = announcementsFromNews(await fetchNews(fetchImpl, ANNOUNCEMENTS_URL, signal), today, actualsProblems);
+    actualSourceHealth.push({ name: 'Google News exact announcements', role: 'fallback', status: 'ok', url: ANNOUNCEMENTS_URL });
     for (const [date, entry] of Object.entries(announcements)) {
+      const have = actuals[date] ?? {};
+      actuals[date] = mergeActual(have, entry, { kind: 'news', source: entry.source, items: entry.items, provisional: true });
+    }
+    const rangeAnnouncements = rangeAnnouncementsFromNews(await fetchNews(fetchImpl, RANGE_ANNOUNCEMENTS_URL, signal), today, actualsProblems);
+    for (const [date, entry] of Object.entries(rangeAnnouncements)) {
       const have = actuals[date] ?? {};
       actuals[date] = mergeActual(have, entry, { kind: 'news', source: entry.source, items: entry.items, provisional: true });
     }
   } catch (e) {
     actualsProblems.push(`News announcements could not be read (${e.message}).`);
+    actualSourceHealth.push({ name: 'Google News exact announcements', role: 'fallback', status: 'unavailable', error: e.message, url: ANNOUNCEMENTS_URL });
     console.warn(actualsProblems.at(-1));
   }
 
   try {
     const articleDiscovery = await fetchAnnouncementArticles({ today, fetchImpl, signal });
+    actualSourceHealth.push(...(articleDiscovery.sources ?? []));
     actualsProblems.push(...articleDiscovery.problems);
     const articleAnnouncements = announcementsFromArticles(articleDiscovery.items, today, actualsProblems);
     for (const [date, entry] of Object.entries(articleAnnouncements)) {
@@ -131,6 +158,7 @@ export async function runUpdate({ dataDir = new URL('../data/', import.meta.url)
     }
   } catch (e) {
     actualsProblems.push(`News article announcements could not be read (${e.message}).`);
+    actualSourceHealth.push({ name: 'Publisher article feeds', role: 'fallback', status: 'unavailable', error: e.message });
     console.warn(actualsProblems.at(-1));
   }
 
@@ -145,12 +173,30 @@ export async function runUpdate({ dataDir = new URL('../data/', import.meta.url)
   ]) {
     try {
       const res = await run();
+      actualSourceHealth.push({
+        name: name === 'Oil Monitor' ? 'DOE Oil Monitor' : 'DOE Prior Notice',
+        role: name === 'Oil Monitor' ? 'main' : 'fallback',
+        status: 'ok',
+        url: name === 'Oil Monitor'
+          ? 'https://doe.gov.ph/data-and-prices/liquid-fuels/oil-monitor'
+          : 'https://doe.gov.ph/data-and-prices/liquid-fuels/retail-pump-prices/price-adjustments',
+      });
       if (res.added.length) console.log(`${name}: recorded ${res.added.join(', ')}`);
       if (res.problems.length) {
         actualsProblems.push(...res.problems.map((p) => `${name}: ${p}`));
         console.warn(`${name} notes:`, res.problems.join('; '));
       }
-    } catch (e) { failures.push(`${name}: ${e.message}`); actualsProblems.push(failures.at(-1)); console.warn(`${name} failed: ${e.message}`); }
+    } catch (e) {
+      failures.push(`${name}: ${e.message}`);
+      actualSourceHealth.push({
+        name: name === 'Oil Monitor' ? 'DOE Oil Monitor' : 'DOE Prior Notice',
+        role: name === 'Oil Monitor' ? 'main' : 'fallback',
+        status: 'unavailable',
+        error: e.message,
+      });
+      actualsProblems.push(failures.at(-1));
+      console.warn(`${name} failed: ${e.message}`);
+    }
   }
   await write('actuals.json', Object.fromEntries(Object.entries(actuals).sort()));
   await write('ytd.json', ytd);
@@ -162,10 +208,20 @@ export async function runUpdate({ dataDir = new URL('../data/', import.meta.url)
   //    cross-check and never change it (on Friday of the 10 Nov 2026 week the model said -12.2 for gasoline, the news -13).
   let newsNote = '';
   let newsRefreshError = null;
+  let newsSourceHealth = [];
   try {
-    const found = estimatesFromNews(await fetchNews(fetchImpl, undefined, signal));
+    const newsDiscovery = await fetchNewsSources(fetchImpl, signal);
+    newsSourceHealth = newsDiscovery.sources;
+    const found = estimatesFromNews(newsDiscovery.items);
     newsCache.estimates = Object.fromEntries(Object.entries({ ...newsCache.estimates, ...found }).sort().slice(-4));
+    newsCache.sourceHealth = newsSourceHealth;
     newsCache.updatedAt = timestamp;
+    const unavailable = newsSourceHealth.filter((source) => source.status === 'unavailable');
+    if (unavailable.length) newsNote = `Some news sources were unavailable: ${unavailable.map((source) => source.name).join(', ')}.`;
+    if (unavailable.length === newsSourceHealth.length) {
+      newsRefreshError = `News headlines could not be read (${unavailable.map((source) => source.error).filter(Boolean).join('; ')}).`;
+      newsNote = newsRefreshError;
+    }
   } catch (e) {
     newsNote = `News headlines could not be read (${e.message}).`;
     newsRefreshError = newsNote;
@@ -225,11 +281,15 @@ export async function runUpdate({ dataDir = new URL('../data/', import.meta.url)
   const latestTuesday = latestEffectiveTuesday(today);
   const history = historyRows(actuals, log, latestTuesday);
   const latestEntry = actuals[latestTuesday] ?? {};
-  const missingActuals = FUELS.filter((fuel) => !Number.isFinite(latestEntry[fuel]));
+  const missingActuals = FUELS.filter((fuel) => !Number.isFinite(latestEntry[fuel]) && !latestEntry.ranges?.[fuel]);
+  const rangedActuals = FUELS.filter((fuel) => latestEntry.ranges?.[fuel]);
+  const estimatedActuals = FUELS.filter((fuel) => Number.isFinite(latestEntry[fuel]) && !confirmed(latestEntry, fuel));
   const latestActuals = {
     date: latestTuesday,
     missing: missingActuals,
-    complete: missingActuals.length === 0,
+    ranged: rangedActuals,
+    estimated: estimatedActuals,
+    complete: missingActuals.length === 0 && rangedActuals.length === 0 && estimatedActuals.length === 0,
   };
 
   // How far the model alone (scale 1, no published estimate) was from the actual over the weeks that can be rebuilt.
@@ -241,6 +301,28 @@ export async function runUpdate({ dataDir = new URL('../data/', import.meta.url)
   // Latest price as quoted, but the week-on-week change uses the same contract on both sides, so the table matches the model.
   const through = (symbol) => Object.keys(S[symbol] ?? {}).filter((d) => d <= today).sort().at(-1) ?? null;
   const trend = (symbol) => ({ ...avgChange(S[symbol] ?? {}, win), pct: avgChange(seriesFor(symbol, S, win).prices, win).pct, through: through(symbol) });
+  const fxSourceHealth = market.usdphpStatuses?.length
+    ? market.usdphpStatuses
+    : SOURCE_CHAINS.fx.map((source, index) => ({
+        ...source,
+        status: market.series.USDPHP && index === 0 ? 'ok' : market.series.USDPHP && index < 4 ? 'not-needed' : 'cache',
+      }));
+  const yahooSourceStatus = errors.some((error) => /^(RB=F|HO=F|BZ=F):/.test(error)) ? 'unavailable' : 'ok';
+  const marketSourceHealth = [
+    { ...SOURCE_CHAINS.market[0], status: opinetSourceStatus },
+    { ...SOURCE_CHAINS.market[1], status: yahooSourceStatus },
+    { ...SOURCE_CHAINS.market[2], status: opinetSourceStatus === 'ok' || Object.keys(market.series.MOPS92 ?? {}).length ? 'not-needed' : 'cache' },
+  ];
+  const benchmarkSourceHealth = [
+    { ...SOURCE_CHAINS.benchmark[0], status: Object.keys(benchmarks).length ? 'ok' : 'unavailable' },
+    { ...SOURCE_CHAINS.benchmark[1], status: Object.keys(S.MOPS92 ?? {}).length ? 'ok' : 'cache' },
+    { ...SOURCE_CHAINS.benchmark[2], status: yahooSourceStatus },
+    { ...SOURCE_CHAINS.benchmark[3], status: fxSourceHealth.find((source) => source.status === 'ok')?.name ? 'ok' : 'cache' },
+    { ...SOURCE_CHAINS.benchmark[4], status: Object.keys(benchmarks).length ? 'not-needed' : 'cache' },
+  ];
+  const finalNewsSourceHealth = newsSourceHealth.length
+    ? newsSourceHealth
+    : SOURCE_CHAINS.news.map((source) => ({ ...source, status: 'unavailable' }));
   await write('forecast.json', {
     sample: false, model: MODEL_VERSION, generatedAt: timestamp, asOf: today, target: win.target, window: { current: win.cur, previous: win.prev },
     confidence: Object.keys(fuels).length && !unresolved ? confidence(minDays, calibratedWeeks, basis) : 'low',
@@ -252,6 +334,13 @@ export async function runUpdate({ dataDir = new URL('../data/', import.meta.url)
     latestActuals,
     publicationTiming: { observations: Object.values(market.opinetSeen ?? {}).filter((s) => s.after && Date.parse(s.by) > Date.parse(s.after)).length, schedule: 'Retained until several weeks of publication observations are available.' },
     newsStatus,
+    sourceHealth: {
+      market: marketSourceHealth,
+      fx: fxSourceHealth,
+      news: finalNewsSourceHealth,
+      actual: actualSourceHealth,
+      benchmark: benchmarkSourceHealth,
+    },
     news: newsStatus.status === 'current' ? { updatedAt: newsCache.updatedAt, items: newsStatus.items } : null,
     market: {
       mogas: { label: 'Singapore gasoline RON 92 (gasoline)', unit: 'USD/bbl', ...trend('MOPS92') },

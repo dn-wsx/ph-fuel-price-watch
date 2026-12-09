@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { CONFIG, addDays, windows, rawChange, calibrate, forecast, confidence, barDate, frontContract, spansRoll, seriesFor, fuelChange, partialSd, basisOf, liveTrack, latestEffectiveTuesday } from './model.mjs';
 import { listReports, parseYtd, recordFromDoe, parseNotice, recordFromNotices } from './doe.mjs';
-import { settledBars, intradayClose, latestSettleDate, parseOpinet } from './market.mjs';
+import { settledBars, intradayClose, latestSettleDate, parseOpinet, parseBspUsdPhp, usdphpDetailed } from './market.mjs';
 import { parseRss, parseEstimate, estimatesFromNews, newsEstimateTarget } from './news.mjs';
 import { healthProblems } from './health.mjs';
 
@@ -263,6 +263,27 @@ const opinetHtml = `<table><thead><tr><th>기간</th><th>휘발유<br />(95RON)<
 <tbody id="tbody2" style="display: none">${opRow('26년11월06일', ['111.50', '109.89', '158.55', '161.83', '159.84', '104.03', '99.47'])}${opRow('26년11월09일', ['-', '-', '-', '-', '-', '-', '-'])}${opRow('26년11월10일', ['102.89', '101.06', '145.98', '149.27', '147.28', '91.83', '92.01'])}</tbody></table>`;
 assert.deepEqual(parseOpinet(opinetHtml), { MOPS92: { '2026-11-06': 109.89, '2026-11-10': 101.06 }, MOPSD: { '2026-11-06': 161.83, '2026-11-10': 149.27 }, MOPSK: { '2026-11-06': 158.55, '2026-11-10': 145.98 } }); // USD table, not the KRW one; a Singapore holiday row is skipped
 assert.throws(() => parseOpinet('<html>maintenance</html>'), /Opinet/);
+
+const bspHtml = '<table><tr><td>Date</td><td>Dec-25</td><td>Jan-26</td><td>Feb-26</td></tr><tr><td>1</td><td>58.729</td><td>60.678</td><td>61.501</td></tr><tr><td>9</td><td>59.025</td><td>59.148</td><td>58.619</td></tr></table>';
+assert.deepEqual(parseBspUsdPhp(bspHtml), {
+  '2025-12-01': 58.729,
+  '2026-01-01': 60.678,
+  '2026-02-01': 61.501,
+  '2025-12-09': 59.025,
+  '2026-01-09': 59.148,
+  '2026-02-09': 58.619,
+});
+let fxCalls = [];
+const fxResult = await usdphpDetailed('2026-12-01', AbortSignal.timeout(5_000), async (url) => {
+  fxCalls.push(url);
+  if (url.includes('frankfurter')) throw new TypeError('Frankfurter unavailable');
+  if (url.includes('bsp.gov.ph')) return new Response('<table><tr><td>Date</td><td>Dec-26</td></tr><tr><td>1</td><td>64.058</td></tr><tr><td>9</td><td>64.161</td></tr>');
+  throw new Error('Unexpected fallback');
+});
+assert.equal(fxResult.source, 'BSP');
+assert.equal(fxResult.series['2026-12-09'], 64.161);
+assert.ok(fxCalls[0].includes('frankfurter'));
+assert.ok(fxCalls[1].includes('bsp.gov.ph'));
 
 // A Singapore holiday inside the week is not an unseen day: the week is averaged over the days that traded.
 const holiday = rawChange({ ...wk('2026-11-02', [2, 2, 2, 2, 2]), '2026-11-10': 2.1, '2026-11-11': 2.1, '2026-11-12': 2.1, '2026-11-13': 2.1 }, fx, w);
