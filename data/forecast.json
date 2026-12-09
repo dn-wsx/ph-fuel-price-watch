@@ -1,7 +1,7 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2026-12-09T19:46:11.055Z",
+  "generatedAt": "2026-12-09T19:53:56.601Z",
   "asOf": "2026-12-10",
   "target": "2026-12-15",
   "window": {
@@ -1175,7 +1175,7 @@
   "actualsProblems": [],
   "newsNote": "",
   "benchmark": {
-    "checkedAt": "2026-12-09T19:46:11.055Z",
+    "checkedAt": "2026-12-09T19:53:56.601Z",
     "checks": [
       {
         "date": "2026-11-24",
@@ -1492,7 +1492,7 @@
         "name": "Google News",
         "role": "main",
         "status": "ok",
-        "items": 53,
+        "items": 52,
         "url": "https://news.google.com/rss/search?q=oil%20price%20rollback%20OR%20hike%20next%20week%20Philippines%20diesel%20gasoline%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en"
       },
       {
@@ -1649,23 +1649,23 @@
       "label": "Brent crude (context)",
       "unit": "USD/bbl",
       "pct": -3.1,
-      "last": 87.8,
+      "last": 87.86,
       "lastDate": "2026-12-09",
       "through": "2026-12-09"
     },
     "gasoline": {
       "label": "US RBOB gasoline futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -1.17,
-      "last": 2.4868,
+      "pct": -1.18,
+      "last": 2.4874,
       "lastDate": "2026-12-09",
       "through": "2026-12-09"
     },
     "diesel": {
       "label": "US ULSD futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -6.94,
-      "last": 3.3696,
+      "pct": -6.91,
+      "last": 3.3723,
       "lastDate": "2026-12-09",
       "through": "2026-12-09"
     },
