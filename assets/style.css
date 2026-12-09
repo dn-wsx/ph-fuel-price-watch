@@ -34,7 +34,6 @@ h2 { font-size: 1.5rem; margin: 2.5rem 0 .75rem; font-weight: 600; }
 .tag { font-weight: 600; }
 .meta.src { margin-top: .15rem; }
 .muted { color: var(--muted); }
-.badge { display: inline-block; margin-left: .3rem; padding: .05rem .35rem; border: 1px solid currentColor; border-radius: 999px; font-size: .68rem; line-height: 1.25; vertical-align: middle; white-space: nowrap; }
 #sources ul { margin: 0; padding-left: 1.1rem; max-width: 68ch; }
 #sources li { margin-bottom: .4rem; }
 .note { color: var(--muted); font-size: .875rem; margin: .6rem 0 0; }

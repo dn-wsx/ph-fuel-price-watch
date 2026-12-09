@@ -16,10 +16,7 @@ const avg = (a) => a.reduce((s, x) => s + x, 0) / a.length;
 
 function rangeText(range) {
   if (!range || !Number.isFinite(range.low) || !Number.isFinite(range.high)) return null;
-  const low = range.low, high = range.high;
-  if (low < 0 && high < 0) return `₱${Math.abs(high).toFixed(2)}–₱${Math.abs(low).toFixed(2)} rollback`;
-  if (low > 0 && high > 0) return `₱${low.toFixed(2)}–₱${high.toFixed(2)} hike`;
-  return `${signed(low)} to ${signed(high)}`;
+  return `${signed(range.low)}–${signed(range.high)}`;
 }
 
 function sourceHealthTable(sourceHealth = {}) {
@@ -49,15 +46,14 @@ function historyTable(rows) {
   const head = `<thead><tr><th rowspan="2" class="date">Tuesday</th>${FUEL_KEYS.map((k) => `<th colspan="3" class="grp">${NAMES[k]}</th>`).join('')}</tr>
     <tr>${FUEL_KEYS.map(() => '<th class="num grp">Forecast</th><th class="num">Actual</th><th class="num">Miss</th>').join('')}</tr></thead>`;
   const cells = (r, k) => {
-    const { forecast: f, actual: a, range, source, sourceUrl, items, provisional } = r.fuels[k],
-      isProvisional = provisional ?? r.provisional,
+    const { forecast: f, actual: a, range, source, sourceUrl, items } = r.fuels[k],
       miss = f != null && a != null ? f - a : null;
     const url = safeUrl(sourceUrl ?? items?.[0]?.link);
     const actual = range
-      ? `${url ? `<a href="${url}" title="${esc(source)}" rel="noopener">${esc(rangeText(range))}</a>` : `<span title="${esc(source ?? r.source)}">${esc(rangeText(range))}</span>`}<span class="badge muted">Provisional range</span>`
+      ? (url ? `<a href="${url}" title="${esc(source)}" rel="noopener">${esc(rangeText(range))}</a>` : `<span title="${esc(source ?? r.source)}">${esc(rangeText(range))}</span>`)
       : r.pending && a == null
         ? '<span class="muted" title="Pending official actual">—</span>'
-        : `${url ? `<a href="${url}" title="${esc(source)}" rel="noopener">${signed(a)}</a>` : `<span title="${esc(source ?? r.source)}">${signed(a)}</span>`}${isProvisional ? '<span class="badge muted">Provisional estimate</span>' : ''}`;
+        : (url ? `<a href="${url}" title="${esc(source)}" rel="noopener">${signed(a)}</a>` : `<span title="${esc(source ?? r.source)}">${signed(a)}</span>`);
     return `<td class="num grp fc">${signed(f)}${r.backtest && f != null ? '<sup>*</sup>' : ''}</td>
       <td class="num act ${a < 0 ? 'down' : a > 0 ? 'up' : ''}">${actual}</td>
       <td class="num">${miss == null ? '<span class="muted">—</span>' : `<span class="miss ${grade(miss)}" title="Forecast was ₱${Math.abs(miss).toFixed(2)} ${miss > 0 ? 'higher' : 'lower'} than the actual">${signed(miss)}</span>`}</td>`;

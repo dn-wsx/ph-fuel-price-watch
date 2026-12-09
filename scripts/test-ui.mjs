@@ -25,7 +25,6 @@ let elements = await render({
   ] },
 });
 assert.match(elements['#history'].innerHTML, /provisional/i);
-assert.match(elements['#history'].innerHTML, /Provisional estimate/);
 assert.doesNotMatch(elements['#history'].innerHTML, /<sup/);
 assert.match(elements['#history'].innerHTML, /https:\/\/www.philstar.com\/fuel/);
 assert.doesNotMatch(elements['#history'].innerHTML, /<unsafe>/);
@@ -64,8 +63,8 @@ elements = await render({
     },
   }],
 });
-assert.match(elements['#history'].innerHTML, /₱2\.40–₱3\.90 rollback/);
-assert.match(elements['#history'].innerHTML, /Provisional range/);
+assert.match(elements['#history'].innerHTML, /−3\.90–−2\.40/);
+assert.doesNotMatch(elements['#history'].innerHTML, /rollback Provisional range|Provisional estimate|badge/);
 assert.doesNotMatch(elements['#history'].innerHTML, /<sup/);
 elements = await render({
   ...base,
