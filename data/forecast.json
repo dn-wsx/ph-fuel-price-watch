@@ -1,7 +1,7 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2026-12-08T22:24:11.655Z",
+  "generatedAt": "2026-12-09T06:44:20.693Z",
   "asOf": "2026-12-09",
   "target": "2026-12-15",
   "window": {
@@ -19,44 +19,44 @@
   "rollAdjusted": false,
   "singaporeData": true,
   "basis": "singapore",
-  "singaporeThrough": "2026-12-07",
+  "singaporeThrough": "2026-12-08",
   "fuels": {
     "gasoline": {
-      "raw": 0.54,
-      "value": 0.55,
-      "low": -1.69,
-      "high": 2.79,
+      "raw": 0.09,
+      "value": 0.09,
+      "low": -1.71,
+      "high": 1.89,
       "direction": "increase",
       "withinError": true,
       "source": "singapore",
       "proxy": "MOPS92",
-      "daysOfData": 1,
+      "daysOfData": 2,
       "calibrationWeeks": 14,
       "scale": 1.017
     },
     "diesel": {
-      "raw": -2.23,
-      "value": -2.2,
-      "low": -4.75,
-      "high": 0.34,
+      "raw": -3.94,
+      "value": -3.89,
+      "low": -5.59,
+      "high": -2.18,
       "direction": "decrease",
-      "withinError": true,
+      "withinError": false,
       "source": "singapore",
       "proxy": "MOPSD",
-      "daysOfData": 1,
+      "daysOfData": 2,
       "calibrationWeeks": 14,
       "scale": 0.987
     },
     "kerosene": {
-      "raw": -2.24,
-      "value": -2.23,
-      "low": -4.64,
-      "high": 0.19,
+      "raw": -3.97,
+      "value": -3.94,
+      "low": -5.47,
+      "high": -2.41,
       "direction": "decrease",
-      "withinError": true,
+      "withinError": false,
       "source": "singapore",
       "proxy": "MOPSK",
-      "daysOfData": 1,
+      "daysOfData": 2,
       "calibrationWeeks": 14,
       "scale": 0.992
     }
@@ -1064,7 +1064,7 @@
   "actualsProblems": [],
   "newsNote": "",
   "benchmark": {
-    "checkedAt": "2026-12-08T22:24:11.655Z",
+    "checkedAt": "2026-12-09T06:44:20.693Z",
     "checks": [
       {
         "date": "2026-11-24",
@@ -1320,7 +1320,7 @@
     "complete": false
   },
   "publicationTiming": {
-    "observations": 19,
+    "observations": 20,
     "schedule": "Retained until several weeks of publication observations are available."
   },
   "newsStatus": {
@@ -1351,48 +1351,48 @@
     "mogas": {
       "label": "Singapore gasoline RON 92 (gasoline)",
       "unit": "USD/bbl",
-      "pct": 0.88,
-      "last": 96.58,
-      "lastDate": "2026-12-07",
-      "through": "2026-12-07"
+      "pct": 0.22,
+      "last": 95.31,
+      "lastDate": "2026-12-08",
+      "through": "2026-12-08"
     },
     "gasoil": {
       "label": "Singapore gasoil 0.001%S (diesel)",
       "unit": "USD/bbl",
-      "pct": -3.96,
-      "last": 132.27,
-      "lastDate": "2026-12-07",
-      "through": "2026-12-07"
+      "pct": -5.68,
+      "last": 127.52,
+      "lastDate": "2026-12-08",
+      "through": "2026-12-08"
     },
     "jet": {
       "label": "Singapore kerosene (kerosene)",
       "unit": "USD/bbl",
-      "pct": -4.02,
-      "last": 130.58,
-      "lastDate": "2026-12-07",
-      "through": "2026-12-07"
+      "pct": -5.78,
+      "last": 125.77,
+      "lastDate": "2026-12-08",
+      "through": "2026-12-08"
     },
     "brent": {
       "label": "Brent crude (context)",
       "unit": "USD/bbl",
-      "pct": -2.92,
-      "last": 90.72,
+      "pct": -2.91,
+      "last": 90.75,
       "lastDate": "2026-12-08",
       "through": "2026-12-08"
     },
     "gasoline": {
       "label": "US RBOB gasoline futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -1.45,
-      "last": 2.4904,
+      "pct": -1.5,
+      "last": 2.4876,
       "lastDate": "2026-12-08",
       "through": "2026-12-08"
     },
     "diesel": {
       "label": "US ULSD futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -6.89,
-      "last": 3.3976,
+      "pct": -6.8,
+      "last": 3.4046,
       "lastDate": "2026-12-08",
       "through": "2026-12-08"
     },
