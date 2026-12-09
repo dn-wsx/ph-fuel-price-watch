@@ -1,7 +1,7 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2026-12-09T19:58:55.538Z",
+  "generatedAt": "2026-12-09T20:13:39.891Z",
   "asOf": "2026-12-10",
   "target": "2026-12-15",
   "window": {
@@ -133,11 +133,7 @@
       "date": "2026-12-01",
       "fuels": {
         "gasoline": {
-          "actual": null,
-          "range": {
-            "low": -3.9,
-            "high": -2.4
-          },
+          "actual": -3.01,
           "forecast": -3.01,
           "kind": "news",
           "source": "DOE permitted public range (Rappler)",
@@ -153,11 +149,7 @@
           "provisional": true
         },
         "diesel": {
-          "actual": null,
-          "range": {
-            "low": -3.1,
-            "high": -1.6
-          },
+          "actual": -3.1,
           "forecast": -3.67,
           "kind": "news",
           "source": "DOE permitted public range (Rappler)",
@@ -173,11 +165,7 @@
           "provisional": true
         },
         "kerosene": {
-          "actual": null,
-          "range": {
-            "low": -3,
-            "high": -1.5
-          },
+          "actual": -3,
           "forecast": -3.55,
           "kind": "news",
           "source": "DOE permitted public range (Rappler)",
@@ -1175,7 +1163,7 @@
   "actualsProblems": [],
   "newsNote": "",
   "benchmark": {
-    "checkedAt": "2026-12-09T19:58:55.538Z",
+    "checkedAt": "2026-12-09T20:13:39.891Z",
     "checks": [
       {
         "date": "2026-11-24",
@@ -1648,24 +1636,24 @@
     "brent": {
       "label": "Brent crude (context)",
       "unit": "USD/bbl",
-      "pct": -3.12,
-      "last": 87.79,
+      "pct": -3.14,
+      "last": 87.76,
       "lastDate": "2026-12-09",
       "through": "2026-12-09"
     },
     "gasoline": {
       "label": "US RBOB gasoline futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -1.2,
-      "last": 2.4854,
+      "pct": -1.24,
+      "last": 2.4829,
       "lastDate": "2026-12-09",
       "through": "2026-12-09"
     },
     "diesel": {
       "label": "US ULSD futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -6.91,
-      "last": 3.3726,
+      "pct": -6.93,
+      "last": 3.371,
       "lastDate": "2026-12-09",
       "through": "2026-12-09"
     },

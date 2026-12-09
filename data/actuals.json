@@ -450,7 +450,10 @@
         "link": "https://www.rappler.com/business/fuel-prices-adjustments-december-1-2026/"
       }
     ],
-    "provisional": true
+    "provisional": true,
+    "gasoline": -3.01,
+    "diesel": -3.1,
+    "kerosene": -3
   },
   "2026-12-08": {
     "fuelSources": {
