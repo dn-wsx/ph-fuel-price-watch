@@ -25,6 +25,23 @@ const validRange = (value) => Array.isArray(value) && value.length === 2
 const validRangeObject = (value) => value && Number.isFinite(value.low)
   && Number.isFinite(value.high) && value.high >= value.low;
 
+export function estimateFromRange(range, forecast) {
+  if (!validRangeObject(range)) return null;
+  if (!Number.isFinite(forecast)) return (range.low + range.high) / 2;
+  return Math.min(range.high, Math.max(range.low, forecast));
+}
+
+export function applyRangeEstimates(actuals, forecastLog) {
+  for (const [date, entry] of Object.entries(actuals)) {
+    for (const fuel of FUELS) {
+      if (Number.isFinite(entry[fuel]) || !validRangeObject(entry.ranges?.[fuel])) continue;
+      const estimate = estimateFromRange(entry.ranges[fuel], forecastLog[date]?.[fuel]?.value);
+      if (Number.isFinite(estimate)) entry[fuel] = estimate;
+    }
+  }
+  return actuals;
+}
+
 export function mergeActual(existing = {}, values, provenance) {
   const entry = { ...existing, fuelSources: { ...existing.fuelSources }, ranges: { ...existing.ranges } };
   for (const fuel of FUELS) {

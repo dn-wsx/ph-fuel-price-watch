@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mergeActual, sourceFor, confirmed } from './actuals.mjs';
+import { mergeActual, sourceFor, confirmed, estimateFromRange } from './actuals.mjs';
 import { recordFromDoe, recordFromNotices } from './doe.mjs';
 
 const news = { kind: 'news', source: 'News announcements', provisional: true, items: [{ link: 'https://news.example/gas' }] };
@@ -39,6 +39,10 @@ assert.equal(rangedReplacement.ranges.gasoline, undefined);
 assert.equal(rangedReplacement.ranges.diesel, undefined);
 assert.equal(rangedReplacement.ranges.kerosene.low, -3);
 assert.equal(sourceFor(rangedReplacement, 'gasoline').kind, 'notice');
+assert.equal(estimateFromRange({ low: -3.9, high: -2.4 }, -3.01), -3.01);
+assert.equal(estimateFromRange({ low: -3.1, high: -1.6 }, -3.67), -3.1);
+assert.equal(estimateFromRange({ low: -3, high: -1.5 }, -3.55), -3);
+assert.equal(estimateFromRange({ low: -3.9, high: -2.4 }, null), -3.15);
 const exactNews = mergeActual({}, { gasoline: -3 }, news);
 assert.equal(mergeActual(exactNews, { gasoline: [-4, -2] }, news).gasoline, -3);
 

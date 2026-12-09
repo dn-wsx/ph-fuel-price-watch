@@ -14,11 +14,6 @@ const signed = (v) => (v == null ? '—' : `${v > 0 ? '+' : v < 0 ? '−' : ''}$
 const FUEL_KEYS = Object.keys(NAMES);
 const avg = (a) => a.reduce((s, x) => s + x, 0) / a.length;
 
-function rangeText(range) {
-  if (!range || !Number.isFinite(range.low) || !Number.isFinite(range.high)) return null;
-  return `${signed(range.low)}–${signed(range.high)}`;
-}
-
 function sourceHealthTable(sourceHealth = {}) {
   const sections = {
     market: 'Market prices',
@@ -46,14 +41,14 @@ function historyTable(rows) {
   const head = `<thead><tr><th rowspan="2" class="date">Tuesday</th>${FUEL_KEYS.map((k) => `<th colspan="3" class="grp">${NAMES[k]}</th>`).join('')}</tr>
     <tr>${FUEL_KEYS.map(() => '<th class="num grp">Forecast</th><th class="num">Actual</th><th class="num">Miss</th>').join('')}</tr></thead>`;
   const cells = (r, k) => {
-    const { forecast: f, actual: a, range, source, sourceUrl, items } = r.fuels[k],
-      miss = f != null && a != null ? f - a : null;
+    const { forecast: f, actual: a, source, sourceUrl, items, provisional } = r.fuels[k],
+      miss = f != null && a != null && !(provisional ?? r.provisional) ? f - a : null;
     const url = safeUrl(sourceUrl ?? items?.[0]?.link);
-    const actual = range
-      ? (url ? `<a href="${url}" title="${esc(source)}" rel="noopener">${esc(rangeText(range))}</a>` : `<span title="${esc(source ?? r.source)}">${esc(rangeText(range))}</span>`)
-      : r.pending && a == null
+    const actual = r.pending && a == null
         ? '<span class="muted" title="Pending official actual">—</span>'
-        : (url ? `<a href="${url}" title="${esc(source)}" rel="noopener">${signed(a)}</a>` : `<span title="${esc(source ?? r.source)}">${signed(a)}</span>`);
+        : a != null
+          ? (url ? `<a href="${url}" title="${esc(source)}" rel="noopener">${signed(a)}</a>` : `<span title="${esc(source ?? r.source)}">${signed(a)}</span>`)
+          : '<span class="muted">—</span>';
     return `<td class="num grp fc">${signed(f)}${r.backtest && f != null ? '<sup>*</sup>' : ''}</td>
       <td class="num act ${a < 0 ? 'down' : a > 0 ? 'up' : ''}">${actual}</td>
       <td class="num">${miss == null ? '<span class="muted">—</span>' : `<span class="miss ${grade(miss)}" title="Forecast was ₱${Math.abs(miss).toFixed(2)} ${miss > 0 ? 'higher' : 'lower'} than the actual">${signed(miss)}</span>`}</td>`;

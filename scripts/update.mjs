@@ -5,7 +5,7 @@ import { CONFIG, FUELS, rootOf, frontContract, windows, manilaToday, latestEffec
 import { yahoo, usdphp, usdphpDetailed, opinet } from './market.mjs';
 import { recordFromDoe, recordFromNotices, benchmarkChecks } from './doe.mjs';
 import { estimatesFromNews, announcementsFromNews, rangeAnnouncementsFromNews, fetchNews, fetchNewsSources, ANNOUNCEMENTS_URL, RANGE_ANNOUNCEMENTS_URL, fetchAnnouncementArticles, announcementsFromArticles, newsCrosscheckStatus } from './news.mjs';
-import { mergeActual, sourceFor, confirmed } from './actuals.mjs';
+import { mergeActual, sourceFor, confirmed, applyRangeEstimates } from './actuals.mjs';
 import { appendRecord, observePublication, publishedTrack, walkForward } from './records.mjs';
 import { readUrl } from './http.mjs';
 import { SOURCE_CHAINS } from './sources.mjs';
@@ -24,13 +24,14 @@ export function historyRows(actuals = {}, log = {}, latestTuesday = null) {
     const pending = FUELS.some((fuel) => !Number.isFinite(entry[fuel]) && !entry.ranges?.[fuel]);
     const fuels = Object.fromEntries(FUELS.map((fuel) => {
       const actual = Number.isFinite(entry[fuel]) ? entry[fuel] : null;
-      const range = entry.ranges?.[fuel] ?? null;
+      const range = actual == null ? entry.ranges?.[fuel] ?? null : null;
       const provenance = actual != null
         ? sourceFor(entry, fuel)
         : range
         ? sourceFor(entry, fuel)
         : { source: 'Pending official actual', sourceUrl: null, items: [], provisional: false };
-      return [fuel, { actual, ...(range && { range }), forecast: log[date]?.[fuel]?.value ?? null, ...provenance }];
+      const { range: evidenceRange, ...publicProvenance } = provenance;
+      return [fuel, { actual, forecast: log[date]?.[fuel]?.value ?? null, ...publicProvenance }];
     }));
     return {
       date,
@@ -198,12 +199,12 @@ export async function runUpdate({ dataDir = new URL('../data/', import.meta.url)
       console.warn(`${name} failed: ${e.message}`);
     }
   }
+  applyRangeEstimates(actuals, log);
   await write('actuals.json', Object.fromEntries(Object.entries(actuals).sort()));
   await write('ytd.json', ytd);
   await write('notices.json', notices);
   await write('benchmarks.json', benchmarks);
   if (failures.length === 2) actualsNote = `Could not read the DOE's price reports (${failures.join('; ')}). Add actuals by hand via Actions > Run workflow if needed.`;
-
   // 2. Estimates published in the news. They come from the same Singapore prices, so they are shown beside the number as a
   //    cross-check and never change it (on Friday of the 10 Nov 2026 week the model said -12.2 for gasoline, the news -13).
   let newsNote = '';

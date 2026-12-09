@@ -57,14 +57,14 @@ elements = await render({
     provisional: true,
     source: 'Corroborated public range',
     fuels: {
-      gasoline: { forecast: 2.99, actual: null, range: { low: -3.9, high: -2.4 }, source: 'Corroborated public range', provisional: true },
+      gasoline: { forecast: 2.99, actual: -3.01, source: 'Corroborated public range', provisional: true },
       diesel: { forecast: 1.91, actual: null, source: 'Pending official actual' },
       kerosene: { forecast: 1.46, actual: null, source: 'Pending official actual' },
     },
   }],
 });
-assert.match(elements['#history'].innerHTML, /−3\.90–−2\.40/);
-assert.doesNotMatch(elements['#history'].innerHTML, /rollback Provisional range|Provisional estimate|badge/);
+assert.match(elements['#history'].innerHTML, /−3\.01/);
+assert.doesNotMatch(elements['#history'].innerHTML, /−3\.90–−2\.40|rollback Provisional range|Provisional estimate|badge/);
 assert.doesNotMatch(elements['#history'].innerHTML, /<sup/);
 elements = await render({
   ...base,
