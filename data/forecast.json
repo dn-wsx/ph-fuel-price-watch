@@ -1,7 +1,7 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2026-12-09T19:53:56.601Z",
+  "generatedAt": "2026-12-09T19:58:55.538Z",
   "asOf": "2026-12-10",
   "target": "2026-12-15",
   "window": {
@@ -1175,7 +1175,7 @@
   "actualsProblems": [],
   "newsNote": "",
   "benchmark": {
-    "checkedAt": "2026-12-09T19:53:56.601Z",
+    "checkedAt": "2026-12-09T19:58:55.538Z",
     "checks": [
       {
         "date": "2026-11-24",
@@ -1648,16 +1648,16 @@
     "brent": {
       "label": "Brent crude (context)",
       "unit": "USD/bbl",
-      "pct": -3.1,
-      "last": 87.86,
+      "pct": -3.12,
+      "last": 87.79,
       "lastDate": "2026-12-09",
       "through": "2026-12-09"
     },
     "gasoline": {
       "label": "US RBOB gasoline futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -1.18,
-      "last": 2.4874,
+      "pct": -1.2,
+      "last": 2.4854,
       "lastDate": "2026-12-09",
       "through": "2026-12-09"
     },
@@ -1665,7 +1665,7 @@
       "label": "US ULSD futures (fallback only)",
       "unit": "USD/gal",
       "pct": -6.91,
-      "last": 3.3723,
+      "last": 3.3726,
       "lastDate": "2026-12-09",
       "through": "2026-12-09"
     },
