@@ -1,7 +1,7 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2026-12-09T20:13:39.891Z",
+  "generatedAt": "2026-12-10T01:45:42.690Z",
   "asOf": "2026-12-10",
   "target": "2026-12-15",
   "window": {
@@ -14,49 +14,49 @@
       "2026-12-04"
     ]
   },
-  "confidence": "low",
+  "confidence": "medium",
   "rollWarning": false,
   "rollAdjusted": false,
   "singaporeData": true,
   "basis": "singapore",
-  "singaporeThrough": "2026-12-08",
+  "singaporeThrough": "2026-12-09",
   "fuels": {
     "gasoline": {
-      "raw": 0.09,
-      "value": 0.09,
-      "low": -1.71,
-      "high": 1.89,
+      "raw": 0.19,
+      "value": 0.19,
+      "low": -1.47,
+      "high": 1.85,
       "direction": "increase",
       "withinError": true,
       "source": "singapore",
       "proxy": "MOPS92",
-      "daysOfData": 2,
+      "daysOfData": 3,
       "calibrationWeeks": 14,
       "scale": 1.017
     },
     "diesel": {
-      "raw": -3.94,
-      "value": -3.89,
-      "low": -5.59,
-      "high": -2.18,
+      "raw": -3.75,
+      "value": -3.7,
+      "low": -5.01,
+      "high": -2.39,
       "direction": "decrease",
       "withinError": false,
       "source": "singapore",
       "proxy": "MOPSD",
-      "daysOfData": 2,
+      "daysOfData": 3,
       "calibrationWeeks": 14,
       "scale": 0.987
     },
     "kerosene": {
-      "raw": -3.97,
-      "value": -3.94,
-      "low": -5.47,
-      "high": -2.41,
+      "raw": -3.68,
+      "value": -3.65,
+      "low": -4.76,
+      "high": -2.54,
       "direction": "decrease",
       "withinError": false,
       "source": "singapore",
       "proxy": "MOPSK",
-      "daysOfData": 2,
+      "daysOfData": 3,
       "calibrationWeeks": 14,
       "scale": 0.992
     }
@@ -1163,7 +1163,7 @@
   "actualsProblems": [],
   "newsNote": "",
   "benchmark": {
-    "checkedAt": "2026-12-09T20:13:39.891Z",
+    "checkedAt": "2026-12-10T01:45:42.690Z",
     "checks": [
       {
         "date": "2026-11-24",
@@ -1421,7 +1421,7 @@
     "complete": false
   },
   "publicationTiming": {
-    "observations": 20,
+    "observations": 21,
     "schedule": "Retained until several weeks of publication observations are available."
   },
   "newsStatus": {
@@ -1480,7 +1480,7 @@
         "name": "Google News",
         "role": "main",
         "status": "ok",
-        "items": 52,
+        "items": 51,
         "url": "https://news.google.com/rss/search?q=oil%20price%20rollback%20OR%20hike%20next%20week%20Philippines%20diesel%20gasoline%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en"
       },
       {
@@ -1612,48 +1612,48 @@
     "mogas": {
       "label": "Singapore gasoline RON 92 (gasoline)",
       "unit": "USD/bbl",
-      "pct": 0.22,
-      "last": 95.31,
-      "lastDate": "2026-12-08",
-      "through": "2026-12-08"
+      "pct": 0.14,
+      "last": 95.71,
+      "lastDate": "2026-12-09",
+      "through": "2026-12-09"
     },
     "gasoil": {
       "label": "Singapore gasoil 0.001%S (diesel)",
       "unit": "USD/bbl",
-      "pct": -5.68,
-      "last": 127.52,
-      "lastDate": "2026-12-08",
-      "through": "2026-12-08"
+      "pct": -6.08,
+      "last": 128.26,
+      "lastDate": "2026-12-09",
+      "through": "2026-12-09"
     },
     "jet": {
       "label": "Singapore kerosene (kerosene)",
       "unit": "USD/bbl",
-      "pct": -5.78,
-      "last": 125.77,
-      "lastDate": "2026-12-08",
-      "through": "2026-12-08"
+      "pct": -6.1,
+      "last": 126.9,
+      "lastDate": "2026-12-09",
+      "through": "2026-12-09"
     },
     "brent": {
       "label": "Brent crude (context)",
       "unit": "USD/bbl",
-      "pct": -3.14,
-      "last": 87.76,
+      "pct": -3.13,
+      "last": 87.88,
       "lastDate": "2026-12-09",
       "through": "2026-12-09"
     },
     "gasoline": {
       "label": "US RBOB gasoline futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -1.24,
-      "last": 2.4829,
+      "pct": -1.11,
+      "last": 2.4928,
       "lastDate": "2026-12-09",
       "through": "2026-12-09"
     },
     "diesel": {
       "label": "US ULSD futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -6.93,
-      "last": 3.371,
+      "pct": -6.95,
+      "last": 3.3725,
       "lastDate": "2026-12-09",
       "through": "2026-12-09"
     },

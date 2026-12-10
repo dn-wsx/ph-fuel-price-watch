@@ -95,13 +95,13 @@
       ]
     }
   },
-  "updatedAt": "2026-12-09T20:13:39.891Z",
+  "updatedAt": "2026-12-10T01:45:42.690Z",
   "sourceHealth": [
     {
       "name": "Google News",
       "role": "main",
       "status": "ok",
-      "items": 52,
+      "items": 51,
       "url": "https://news.google.com/rss/search?q=oil%20price%20rollback%20OR%20hike%20next%20week%20Philippines%20diesel%20gasoline%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en"
     },
     {
