@@ -54,5 +54,12 @@
     "gasoline": -16.8,
     "diesel": -4.1,
     "kerosene": -3.7
+  },
+  "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Liquid%20Fuels%20Price%20Adjustment%20for%2024%20to%2025%20November%202026.pdf?prefix=dev%2Fmedia": {
+    "date": "2026-11-24",
+    "rows": 16,
+    "gasoline": -3,
+    "diesel": -2.6,
+    "kerosene": -1.6
   }
 }
