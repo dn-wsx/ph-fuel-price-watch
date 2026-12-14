@@ -372,88 +372,29 @@
   "2026-12-01": {
     "fuelSources": {
       "gasoline": {
-        "kind": "news",
-        "source": "DOE permitted public range (Rappler)",
-        "items": [
-          {
-            "title": "Fuel prices roll back for fourth straight week on December 1 Open navigation Business RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai",
-            "source": "rappler.com",
-            "sourceUrl": "https://www.rappler.com/business/fuel-prices-adjustments-december-1-2026/",
-            "published": "2026-11-27T08:00:00Z",
-            "link": "https://www.rappler.com/business/fuel-prices-adjustments-december-1-2026/"
-          }
-        ],
-        "provisional": true,
-        "range": {
-          "low": -3.9,
-          "high": -2.4
-        }
+        "kind": "official",
+        "source": "DOE Oil Monitor (year-to-date difference)",
+        "sourceUrl": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Oil%20Monitor%2001%20December.pdf?prefix=dev%2Fmedia",
+        "provisional": false
       },
       "diesel": {
-        "kind": "news",
-        "source": "DOE permitted public range (Rappler)",
-        "items": [
-          {
-            "title": "Fuel prices roll back for fourth straight week on December 1 Open navigation Business RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai",
-            "source": "rappler.com",
-            "sourceUrl": "https://www.rappler.com/business/fuel-prices-adjustments-december-1-2026/",
-            "published": "2026-11-27T08:00:00Z",
-            "link": "https://www.rappler.com/business/fuel-prices-adjustments-december-1-2026/"
-          }
-        ],
-        "provisional": true,
-        "range": {
-          "low": -3.1,
-          "high": -1.6
-        }
+        "kind": "official",
+        "source": "DOE Oil Monitor (year-to-date difference)",
+        "sourceUrl": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Oil%20Monitor%2001%20December.pdf?prefix=dev%2Fmedia",
+        "provisional": false
       },
       "kerosene": {
-        "kind": "news",
-        "source": "DOE permitted public range (Rappler)",
-        "items": [
-          {
-            "title": "Fuel prices roll back for fourth straight week on December 1 Open navigation Business RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai",
-            "source": "rappler.com",
-            "sourceUrl": "https://www.rappler.com/business/fuel-prices-adjustments-december-1-2026/",
-            "published": "2026-11-27T08:00:00Z",
-            "link": "https://www.rappler.com/business/fuel-prices-adjustments-december-1-2026/"
-          }
-        ],
-        "provisional": true,
-        "range": {
-          "low": -3,
-          "high": -1.5
-        }
+        "kind": "official",
+        "source": "DOE Oil Monitor (year-to-date difference)",
+        "sourceUrl": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Oil%20Monitor%2001%20December.pdf?prefix=dev%2Fmedia",
+        "provisional": false
       }
     },
-    "ranges": {
-      "gasoline": {
-        "low": -3.9,
-        "high": -2.4
-      },
-      "diesel": {
-        "low": -3.1,
-        "high": -1.6
-      },
-      "kerosene": {
-        "low": -3,
-        "high": -1.5
-      }
-    },
-    "source": "DOE permitted public range (Rappler)",
-    "gasoline": -3.01,
-    "diesel": -3.1,
-    "kerosene": -3,
-    "items": [
-      {
-        "title": "Fuel prices roll back for fourth straight week on December 1 Open navigation Business RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai",
-        "source": "rappler.com",
-        "sourceUrl": "https://www.rappler.com/business/fuel-prices-adjustments-december-1-2026/",
-        "published": "2026-11-27T08:00:00Z",
-        "link": "https://www.rappler.com/business/fuel-prices-adjustments-december-1-2026/"
-      }
-    ],
-    "provisional": true
+    "source": "DOE Oil Monitor (year-to-date difference)",
+    "gasoline": -2.4,
+    "diesel": -1.6,
+    "kerosene": -1.5,
+    "sourceUrl": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Oil%20Monitor%2001%20December.pdf?prefix=dev%2Fmedia"
   },
   "2026-12-08": {
     "fuelSources": {

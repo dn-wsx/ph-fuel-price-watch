@@ -88,5 +88,17 @@
     "gasoline": 53.75,
     "diesel": 56.73,
     "kerosene": 51.86
+  },
+  "2026-12-07": {
+    "n": 49,
+    "gasoline": 51.25,
+    "diesel": 53.83,
+    "kerosene": 49.41
+  },
+  "2026-12-01": {
+    "n": 48,
+    "gasoline": 48.35,
+    "diesel": 52.53,
+    "kerosene": 48.76
   }
 }

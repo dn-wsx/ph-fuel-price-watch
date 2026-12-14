@@ -169,5 +169,29 @@
     "source": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Oil%20Monitor%2017%20November.pdf?prefix=dev%2Fmedia",
     "sha256": "65f575bc070430b694db16d362d55bf72a6866bfbf8b06b558c32ba682fd9c45",
     "checkedOn": "2026-12-12"
+  },
+  "2026-12-07": {
+    "current": [
+      "2026-11-30",
+      "2026-12-04"
+    ],
+    "changes": {
+      "diesel": 1.2
+    },
+    "source": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Oil%20Monitor%2007%20December.pdf?prefix=dev%2Fmedia",
+    "sha256": "118d1b9d52a4cf92d53a7e2bcb51c59d6644841e0f6ea8d7ffcdfee5915b9af4",
+    "checkedOn": "2026-12-14"
+  },
+  "2026-12-01": {
+    "current": [
+      "2026-11-23",
+      "2026-11-27"
+    ],
+    "changes": {
+      "diesel": -3
+    },
+    "source": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Oil%20Monitor%2001%20December.pdf?prefix=dev%2Fmedia",
+    "sha256": "94d75938514202d121b7beda3e6e4a7f504228b8074dae1ed86d18b994a1418b",
+    "checkedOn": "2026-12-14"
   }
 }

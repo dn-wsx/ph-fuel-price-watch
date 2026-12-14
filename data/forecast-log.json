@@ -2,7 +2,7 @@
   "2026-11-03": {
     "backtest": true,
     "model": 2,
-    "generatedAt": "2026-12-12T11:51:22.118Z",
+    "generatedAt": "2026-12-14T14:02:50.512Z",
     "gasoline": {
       "raw": 1.78,
       "value": 1.78
@@ -19,7 +19,7 @@
   "2026-10-27": {
     "backtest": true,
     "model": 2,
-    "generatedAt": "2026-12-12T11:51:22.118Z",
+    "generatedAt": "2026-12-14T14:02:50.512Z",
     "gasoline": {
       "raw": -0.68,
       "value": -0.68
@@ -36,7 +36,7 @@
   "2026-10-20": {
     "backtest": true,
     "model": 2,
-    "generatedAt": "2026-12-12T11:51:22.118Z",
+    "generatedAt": "2026-12-14T14:02:50.512Z",
     "gasoline": {
       "raw": -4.23,
       "value": -4.23
@@ -53,7 +53,7 @@
   "2026-09-29": {
     "backtest": true,
     "model": 2,
-    "generatedAt": "2026-12-12T11:51:22.118Z",
+    "generatedAt": "2026-12-14T14:02:50.512Z",
     "gasoline": {
       "raw": -1.56,
       "value": -1.56
@@ -70,7 +70,7 @@
   "2026-09-22": {
     "backtest": true,
     "model": 2,
-    "generatedAt": "2026-12-12T11:51:22.118Z",
+    "generatedAt": "2026-12-14T14:02:50.512Z",
     "gasoline": {
       "raw": 4.4,
       "value": 4.4
@@ -87,7 +87,7 @@
   "2026-09-01": {
     "backtest": true,
     "model": 2,
-    "generatedAt": "2026-12-12T11:51:22.118Z",
+    "generatedAt": "2026-12-14T14:02:50.512Z",
     "gasoline": {
       "raw": -0.72,
       "value": -0.72
@@ -104,7 +104,7 @@
   "2026-08-25": {
     "backtest": true,
     "model": 2,
-    "generatedAt": "2026-12-12T11:51:22.118Z",
+    "generatedAt": "2026-12-14T14:02:50.512Z",
     "gasoline": {
       "raw": 1.39,
       "value": 1.39
@@ -1028,7 +1028,7 @@
   "2026-09-08": {
     "backtest": true,
     "model": 2,
-    "generatedAt": "2026-12-12T11:51:22.118Z",
+    "generatedAt": "2026-12-14T14:02:50.512Z",
     "gasoline": {
       "raw": 4.62,
       "value": 4.62
@@ -1045,7 +1045,7 @@
   "2026-09-15": {
     "backtest": true,
     "model": 2,
-    "generatedAt": "2026-12-12T11:51:22.118Z",
+    "generatedAt": "2026-12-14T14:02:50.512Z",
     "gasoline": {
       "raw": 5.5,
       "value": 5.5
@@ -1062,7 +1062,7 @@
   "2026-10-06": {
     "backtest": true,
     "model": 2,
-    "generatedAt": "2026-12-12T11:51:22.118Z",
+    "generatedAt": "2026-12-14T14:02:50.512Z",
     "gasoline": {
       "raw": 1.92,
       "value": 1.92
@@ -1079,7 +1079,7 @@
   "2026-10-13": {
     "backtest": true,
     "model": 2,
-    "generatedAt": "2026-12-12T11:51:22.118Z",
+    "generatedAt": "2026-12-14T14:02:50.512Z",
     "gasoline": {
       "raw": 1.08,
       "value": 1.08
@@ -1096,7 +1096,7 @@
   "2026-11-10": {
     "backtest": true,
     "model": 2,
-    "generatedAt": "2026-12-12T11:51:22.118Z",
+    "generatedAt": "2026-12-14T14:02:50.512Z",
     "gasoline": {
       "raw": -11.88,
       "value": -11.88
@@ -3807,25 +3807,25 @@
     ]
   },
   "2026-12-15": {
-    "generatedAt": "2026-12-12T11:51:22.118Z",
+    "generatedAt": "2026-12-14T14:02:50.512Z",
     "model": 2,
     "gasoline": {
       "raw": -0.17,
       "value": -0.17,
-      "low": -1.75,
-      "high": 1.41
+      "low": -1.72,
+      "high": 1.39
     },
     "diesel": {
       "raw": -4.48,
-      "value": -4.42,
-      "low": -5.46,
-      "high": -3.38
+      "value": -4.41,
+      "low": -5.56,
+      "high": -3.27
     },
     "kerosene": {
       "raw": -4.38,
-      "value": -4.35,
-      "low": -5.14,
-      "high": -3.55
+      "value": -4.32,
+      "low": -5.25,
+      "high": -3.38
     },
     "snapshots": {
       "1": {
@@ -3853,10 +3853,10 @@
         "kerosene": -3.95
       },
       "5": {
-        "at": "2026-12-12T11:51:22.118Z",
+        "at": "2026-12-14T14:02:50.512Z",
         "gasoline": -0.17,
-        "diesel": -4.42,
-        "kerosene": -4.35
+        "diesel": -4.41,
+        "kerosene": -4.32
       }
     },
     "records": [
@@ -4804,6 +4804,72 @@
             "daysOfData": 5,
             "calibrationWeeks": 14,
             "scale": 0.992
+          }
+        },
+        "sourceDates": {
+          "RB=F": "2026-12-11",
+          "HO=F": "2026-12-11",
+          "BZ=F": "2026-12-11",
+          "USDPHP": "2026-12-11",
+          "RBZ26": "2026-11-30",
+          "HOZ26": "2026-11-30",
+          "BZF27": "2026-11-30",
+          "MOPS92": "2026-12-11",
+          "MOPSK": "2026-12-11",
+          "MOPSD": "2026-12-11",
+          "HOF27": "2026-12-11",
+          "RBF27": "2026-12-11",
+          "BZG27": "2026-12-11"
+        },
+        "stage": "5",
+        "publishedObservedAt": "2026-12-14T14:02:56.797Z"
+      },
+      {
+        "target": "2026-12-15",
+        "generatedAt": "2026-12-14T14:02:50.512Z",
+        "model": 2,
+        "basis": "singapore",
+        "fuels": {
+          "gasoline": {
+            "raw": -0.17,
+            "value": -0.17,
+            "low": -1.72,
+            "high": 1.39,
+            "direction": "decrease",
+            "withinError": true,
+            "source": "singapore",
+            "proxy": "MOPS92",
+            "daysOfData": 5,
+            "calibrationWeeks": 15,
+            "scale": 1.005,
+            "news": -0.1
+          },
+          "diesel": {
+            "raw": -4.48,
+            "value": -4.41,
+            "low": -5.56,
+            "high": -3.27,
+            "direction": "decrease",
+            "withinError": false,
+            "source": "singapore",
+            "proxy": "MOPSD",
+            "daysOfData": 5,
+            "calibrationWeeks": 15,
+            "scale": 0.986,
+            "news": -3.55
+          },
+          "kerosene": {
+            "raw": -4.38,
+            "value": -4.32,
+            "low": -5.25,
+            "high": -3.38,
+            "direction": "decrease",
+            "withinError": false,
+            "source": "singapore",
+            "proxy": "MOPSK",
+            "daysOfData": 5,
+            "calibrationWeeks": 15,
+            "scale": 0.985
           }
         },
         "sourceDates": {
