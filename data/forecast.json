@@ -1,7 +1,7 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2026-12-15T06:34:56.722Z",
+  "generatedAt": "2026-12-15T07:11:32.091Z",
   "asOf": "2026-12-15",
   "target": "2026-12-22",
   "window": {
@@ -66,36 +66,68 @@
       "date": "2026-12-15",
       "fuels": {
         "gasoline": {
-          "actual": null,
+          "actual": -0.4,
           "forecast": -0.17,
-          "source": "Pending official actual",
-          "sourceUrl": null,
-          "items": [],
-          "provisional": false
+          "kind": "news",
+          "source": "DOE permitted retrospective estimate (Rappler)",
+          "items": [
+            {
+              "title": "Fuel prices roll back on December 15 Open navigation Consumer Issues RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai chatbot About Ra",
+              "source": "rappler.com",
+              "sourceUrl": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/",
+              "published": "2026-12-14T05:15:24.000Z",
+              "link": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/"
+            }
+          ],
+          "provisional": true
         },
         "diesel": {
-          "actual": null,
+          "actual": -4,
           "forecast": -4.41,
-          "source": "Pending official actual",
-          "sourceUrl": null,
-          "items": [],
-          "provisional": false
+          "kind": "news",
+          "source": "DOE permitted retrospective estimate (Rappler)",
+          "items": [
+            {
+              "title": "Fuel prices roll back on December 15 Open navigation Consumer Issues RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai chatbot About Ra",
+              "source": "rappler.com",
+              "sourceUrl": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/",
+              "published": "2026-12-14T05:15:24.000Z",
+              "link": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/"
+            }
+          ],
+          "provisional": true
         },
         "kerosene": {
-          "actual": null,
+          "actual": -4.3,
           "forecast": -4.32,
-          "source": "Pending official actual",
-          "sourceUrl": null,
-          "items": [],
-          "provisional": false
+          "kind": "news",
+          "source": "DOE permitted retrospective estimate (Rappler)",
+          "items": [
+            {
+              "title": "Fuel prices roll back on December 15 Open navigation Consumer Issues RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai chatbot About Ra",
+              "source": "rappler.com",
+              "sourceUrl": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/",
+              "published": "2026-12-14T05:15:24.000Z",
+              "link": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/"
+            }
+          ],
+          "provisional": true
         }
       },
       "backtest": false,
-      "pending": true,
-      "provisional": false,
-      "source": "Pending official actual",
+      "pending": false,
+      "provisional": true,
+      "source": "DOE permitted retrospective estimate (Rappler)",
       "sourceUrl": null,
-      "items": []
+      "items": [
+        {
+          "title": "Fuel prices roll back on December 15 Open navigation Consumer Issues RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai chatbot About Ra",
+          "source": "rappler.com",
+          "sourceUrl": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/",
+          "published": "2026-12-14T05:15:24.000Z",
+          "link": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/"
+        }
+      ]
     },
     {
       "date": "2026-12-08",
@@ -1182,15 +1214,11 @@
   "errors": [],
   "actualsNote": "",
   "actualsProblems": [
-    "News announcements could not be read (HTTP 503 after 3 attempts: https://news.google.com/rss/search?q=Philippines%20fuel%20gasoline%20diesel%20kerosene%20effective%20Tuesday%20announced%20price%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en).",
-    "rappler.com: feed could not be read (HTTP 403).",
-    "Rappler known range article: could not be read (HTTP 403).",
-    "Rappler known range article: could not be read (HTTP 403).",
     "Oil Monitor: 2026-12-07: not a Tuesday, skipped"
   ],
-  "newsNote": "Some news sources were unavailable: Google News, Rappler.",
+  "newsNote": "",
   "benchmark": {
-    "checkedAt": "2026-12-15T06:34:56.722Z",
+    "checkedAt": "2026-12-15T07:11:32.091Z",
     "checks": [
       {
         "date": "2026-12-07",
@@ -1450,13 +1478,13 @@
   },
   "latestActuals": {
     "date": "2026-12-15",
-    "missing": [
+    "missing": [],
+    "ranged": [],
+    "estimated": [
       "gasoline",
       "diesel",
       "kerosene"
     ],
-    "ranged": [],
-    "estimated": [],
     "complete": false
   },
   "publicationTiming": {
@@ -1467,7 +1495,7 @@
     "target": "2026-12-22",
     "status": "stale",
     "estimate": {
-      "gasoline": -0.1,
+      "gasoline": 0.15,
       "diesel": -3.55
     },
     "items": [
@@ -1482,12 +1510,6 @@
         "source": "GMA Network",
         "published": "2026-12-12T07:44:55.000Z",
         "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdnlkaXlKRlB3bjBwUzZBY0RwNVpfTkl2bzFhVUhUcUJvRlRFa3lZT2ZhaEhucUNtRDgyOUZpdno1dnZWbHBKTU0wRUFDQ1FjYWtUQVVIcktjQk1nN2RINDZ0WU4tVEZoYnNZbXFfU1N1eWl0ekFuX2VmZ3Q0NU5jUGpCXzlnVk9XdjVjaEZqc2t2dUtiWTh2SGtXZ2k1ei10eHh3aGRKZUkxdDNmYWw3cUc0TWhqWTBRdDNLMnFpbVMzQWZVcUNCeGZB0gHPAUFVX3lxTE9aWExkYzNxZjBsVWRZQ2FwSXA2ejRPVE9nVmVyOXFjXzdUZlNCTnpoTG9fcjhuSUlqZ3NMNnVXUVhSZG5uZVVlbVR1VGp4WEk0Z0FDbWZMZUZHRExNVWpnRllaUm9tYjVZbVZLdVI2TE1KRGpYWGJXeDJVWVk4QVBZaEJ3YW9YS1hReTI0S3Z3SnhYemI5aklZNDNhM2ZFZS1KU3hzNzhkWVBUS3FUX1FfMjBRQ2RCT0ZXRk8wU1lraTBhczZOWWtKOUhEX3JYZw?oc=5"
-      },
-      {
-        "title": "Over P4/liter diesel, P0.10/liter gasoline rollback expected next week\n<img width=\"auto\" height=\"150\" src=\"https://images.gmanews.tv/webpics/2025/06/jeepney_in_gas_station_2025_06_24_19_53_02.jpg\"/><br/>Motorists may soon heave a sigh of relief as pump prices of diesel and gasoline might be slashed in the coming week.\n",
-        "source": "GMA Network",
-        "published": "2026-12-12T07:44:55.000Z",
-        "link": "https://www.gmanetwork.com/news/money/economy/1012423/over-p4-liter-diesel-p0-10-liter-gasoline-rollback-expected-next-week/story/"
       },
       {
         "title": "Philippines Fuel Split: Diesel to Fall Up to P3.50/Liter, Gasoline to Rise Next Week",
@@ -1555,8 +1577,8 @@
       {
         "name": "Google News",
         "role": "main",
-        "status": "unavailable",
-        "error": "HTTP 503 after 2 attempts: https://news.google.com/rss/search?q=oil%20price%20rollback%20OR%20hike%20next%20week%20Philippines%20diesel%20gasoline%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en",
+        "status": "ok",
+        "items": 44,
         "url": "https://news.google.com/rss/search?q=oil%20price%20rollback%20OR%20hike%20next%20week%20Philippines%20diesel%20gasoline%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en"
       },
       {
@@ -1583,8 +1605,8 @@
       {
         "name": "Rappler",
         "role": "fallback",
-        "status": "unavailable",
-        "error": "HTTP 403",
+        "status": "ok",
+        "items": 10,
         "url": "https://www.rappler.com/business/feed/"
       }
     ],
@@ -1592,8 +1614,7 @@
       {
         "name": "Google News exact announcements",
         "role": "fallback",
-        "status": "unavailable",
-        "error": "HTTP 503 after 3 attempts: https://news.google.com/rss/search?q=Philippines%20fuel%20gasoline%20diesel%20kerosene%20effective%20Tuesday%20announced%20price%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en",
+        "status": "ok",
         "url": "https://news.google.com/rss/search?q=Philippines%20fuel%20gasoline%20diesel%20kerosene%20effective%20Tuesday%20announced%20price%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en"
       },
       {
@@ -1620,22 +1641,22 @@
       {
         "name": "rappler.com",
         "role": "fallback",
-        "status": "unavailable",
-        "error": "HTTP 403",
+        "status": "ok",
+        "items": 1,
         "url": "https://www.rappler.com/business/feed/"
       },
       {
         "name": "Rappler known range article",
         "role": "fallback",
-        "status": "unavailable",
-        "error": "HTTP 403",
+        "status": "ok",
+        "items": 1,
         "url": "https://www.rappler.com/business/fuel-prices-adjustments-december-1-2026/"
       },
       {
-        "name": "Rappler known range article",
+        "name": "Rappler known estimate article",
         "role": "fallback",
-        "status": "unavailable",
-        "error": "HTTP 403",
+        "status": "ok",
+        "items": 1,
         "url": "https://www.rappler.com/business/fuel-prices-adjustments-december-8-2026/"
       },
       {

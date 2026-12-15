@@ -455,5 +455,65 @@
       }
     ],
     "provisional": true
+  },
+  "2026-12-15": {
+    "fuelSources": {
+      "gasoline": {
+        "kind": "news",
+        "source": "DOE permitted retrospective estimate (Rappler)",
+        "items": [
+          {
+            "title": "Fuel prices roll back on December 15 Open navigation Consumer Issues RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai chatbot About Ra",
+            "source": "rappler.com",
+            "sourceUrl": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/",
+            "published": "2026-12-14T05:15:24.000Z",
+            "link": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/"
+          }
+        ],
+        "provisional": true
+      },
+      "diesel": {
+        "kind": "news",
+        "source": "DOE permitted retrospective estimate (Rappler)",
+        "items": [
+          {
+            "title": "Fuel prices roll back on December 15 Open navigation Consumer Issues RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai chatbot About Ra",
+            "source": "rappler.com",
+            "sourceUrl": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/",
+            "published": "2026-12-14T05:15:24.000Z",
+            "link": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/"
+          }
+        ],
+        "provisional": true
+      },
+      "kerosene": {
+        "kind": "news",
+        "source": "DOE permitted retrospective estimate (Rappler)",
+        "items": [
+          {
+            "title": "Fuel prices roll back on December 15 Open navigation Consumer Issues RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai chatbot About Ra",
+            "source": "rappler.com",
+            "sourceUrl": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/",
+            "published": "2026-12-14T05:15:24.000Z",
+            "link": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/"
+          }
+        ],
+        "provisional": true
+      }
+    },
+    "gasoline": -0.4,
+    "diesel": -4,
+    "kerosene": -4.3,
+    "source": "DOE permitted retrospective estimate (Rappler)",
+    "items": [
+      {
+        "title": "Fuel prices roll back on December 15 Open navigation Consumer Issues RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai chatbot About Ra",
+        "source": "rappler.com",
+        "sourceUrl": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/",
+        "published": "2026-12-14T05:15:24.000Z",
+        "link": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/"
+      }
+    ],
+    "provisional": true
   }
 }
