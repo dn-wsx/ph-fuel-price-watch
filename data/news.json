@@ -132,13 +132,13 @@
       ]
     }
   },
-  "updatedAt": "2026-12-14T14:02:50.512Z",
+  "updatedAt": "2026-12-15T06:34:56.722Z",
   "sourceHealth": [
     {
       "name": "Google News",
       "role": "main",
-      "status": "ok",
-      "items": 45,
+      "status": "unavailable",
+      "error": "HTTP 503 after 2 attempts: https://news.google.com/rss/search?q=oil%20price%20rollback%20OR%20hike%20next%20week%20Philippines%20diesel%20gasoline%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en",
       "url": "https://news.google.com/rss/search?q=oil%20price%20rollback%20OR%20hike%20next%20week%20Philippines%20diesel%20gasoline%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en"
     },
     {
@@ -165,8 +165,8 @@
     {
       "name": "Rappler",
       "role": "fallback",
-      "status": "ok",
-      "items": 10,
+      "status": "unavailable",
+      "error": "HTTP 403",
       "url": "https://www.rappler.com/business/feed/"
     }
   ]
