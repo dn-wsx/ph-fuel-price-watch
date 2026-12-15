@@ -194,6 +194,10 @@ const knownEstimateItem = {
 const knownEstimate = news.announcementsFromArticles([knownEstimateItem], '2026-12-10');
 assert.equal(knownEstimate['2026-12-08'].gasoline, 2.9);
 assert.equal(knownEstimate['2026-12-08'].source, 'DOE permitted retrospective estimate (Rappler)');
+assert.deepEqual(news.parseRetrospectiveEstimateText(
+  'The Department of Energy announced permitted price adjustments for December 15. Gasoline rollback of P0.40, diesel rollback of P4.00, and kerosene rollback of P4.30.',
+  '2026-12-15',
+), { gasoline: -0.4, diesel: -4, kerosene: -4.3 });
 const dec8 = news.announcementsFromNews([
   item('PH fuel price update: P2.90/L increase for gas, P1.30/L for diesel effective December 8 - Top Gear Philippines', 'https://www.topgear.com.ph', '2026-12-07T05:00:00Z'),
   item('Fuel prices go up starting Tuesday, December 8, gasoline P2.90/L and diesel P1.30/L - GMA Network', 'https://www.gmanetwork.com', '2026-12-07T05:00:00Z'),

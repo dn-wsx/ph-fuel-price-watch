@@ -41,8 +41,8 @@ function historyTable(rows) {
   const head = `<thead><tr><th rowspan="2" class="date">Tuesday</th>${FUEL_KEYS.map((k) => `<th colspan="3" class="grp">${NAMES[k]}</th>`).join('')}</tr>
     <tr>${FUEL_KEYS.map(() => '<th class="num grp">Forecast</th><th class="num">Actual</th><th class="num">Miss</th>').join('')}</tr></thead>`;
   const cells = (r, k) => {
-    const { forecast: f, actual: a, source, sourceUrl, items, provisional } = r.fuels[k],
-      miss = f != null && a != null && !(provisional ?? r.provisional) ? f - a : null;
+    const { forecast: f, actual: a, source, sourceUrl, items } = r.fuels[k],
+      miss = f != null && a != null ? f - a : null;
     const url = safeUrl(sourceUrl ?? items?.[0]?.link);
     const actual = r.pending && a == null
         ? '<span class="muted" title="Pending official actual">—</span>'

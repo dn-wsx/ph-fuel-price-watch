@@ -339,11 +339,11 @@ export async function fetchAnnouncementArticles({ today, fetchImpl = fetch, sign
   for (const feed of ARTICLE_FEEDS) {
     try {
       const response = await readUrl(feed.url, {
-        fetchImpl, signal, timeoutMs: 25_000, attempts: 2, maxBytes: 512_000,
+        fetchImpl, signal, timeoutMs: 25_000, attempts: 2, maxBytes: 1_500_000,
         headers: { 'User-Agent': 'Mozilla/5.0 ph-fuel-price-watch' },
       });
       let usable = 0;
-      for (const item of parsePublisherFeed(response.body, feed.publisher).slice(0, 20)) {
+      for (const item of parsePublisherFeed(response.body, feed.publisher).slice(0, 50)) {
         const date = manilaDate(item.published);
         if (date > today || date < addDays(today, -10)) continue;
         const publishedWeekday = new Date(date + 'T00:00:00Z').getUTCDay();

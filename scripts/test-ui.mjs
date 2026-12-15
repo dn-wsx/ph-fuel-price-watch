@@ -26,6 +26,7 @@ let elements = await render({
 });
 assert.match(elements['#history'].innerHTML, /provisional/i);
 assert.doesNotMatch(elements['#history'].innerHTML, /<sup/);
+assert.match(elements['#history'].innerHTML, /title="Forecast was ₱0\.70 higher/);
 assert.match(elements['#history'].innerHTML, /https:\/\/www.philstar.com\/fuel/);
 assert.doesNotMatch(elements['#history'].innerHTML, /<unsafe>/);
 assert.match(elements['#benchmark'].innerHTML, /2\.80/);
