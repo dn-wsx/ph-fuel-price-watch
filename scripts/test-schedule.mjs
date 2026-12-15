@@ -99,7 +99,8 @@ assert.match(workflow, /cron: '17,47 22-23 \* \* 0-5'/);
 assert.match(workflow, /cron: '17,47 0-12 \* \* 1-6'/);
 assert.match(workflow, /required: \$\{\{ steps\.schedule\.outputs\.required \}\}/);
 assert.match(workflow, /id: schedule\s+run: node scripts\/schedule\.mjs/);
-assert.match(workflow, /update:\s+needs: check\s+if: needs\.check\.outputs\.required == 'true'/);
+assert.match(workflow, /update:\s+needs: check\s+if: needs\.check\.outputs\.required == 'true'\s+runs-on: ubuntu-24\.04/);
+assert.match(workflow, /command -v pdftotext[^\n]*\|\|/);
 for (const job of ['deploy', 'health']) {
   assert.match(workflow, new RegExp(`${job}:\\s+needs: update`));
 }
