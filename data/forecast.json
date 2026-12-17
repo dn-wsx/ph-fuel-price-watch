@@ -1,7 +1,7 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2026-12-17T02:21:42.702Z",
+  "generatedAt": "2026-12-17T05:51:14.358Z",
   "asOf": "2026-12-17",
   "target": "2026-12-22",
   "window": {
@@ -1225,7 +1225,7 @@
   ],
   "newsNote": "",
   "benchmark": {
-    "checkedAt": "2026-12-17T02:21:42.702Z",
+    "checkedAt": "2026-12-17T05:51:14.358Z",
     "checks": [
       {
         "date": "2026-12-07",
@@ -1585,7 +1585,7 @@
         "name": "Google News",
         "role": "main",
         "status": "ok",
-        "items": 40,
+        "items": 39,
         "url": "https://news.google.com/rss/search?q=oil%20price%20rollback%20OR%20hike%20next%20week%20Philippines%20diesel%20gasoline%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en"
       },
       {
