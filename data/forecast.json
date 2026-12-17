@@ -1,8 +1,8 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2026-12-16T11:44:43.098Z",
-  "asOf": "2026-12-16",
+  "generatedAt": "2026-12-17T02:21:42.702Z",
+  "asOf": "2026-12-17",
   "target": "2026-12-22",
   "window": {
     "current": [
@@ -14,49 +14,49 @@
       "2026-12-11"
     ]
   },
-  "confidence": "low",
+  "confidence": "medium",
   "rollWarning": false,
   "rollAdjusted": false,
   "singaporeData": true,
   "basis": "singapore",
-  "singaporeThrough": "2026-12-15",
+  "singaporeThrough": "2026-12-16",
   "fuels": {
     "gasoline": {
-      "raw": -1.36,
-      "value": -1.36,
-      "low": -3.07,
-      "high": 0.34,
+      "raw": -1.32,
+      "value": -1.33,
+      "low": -2.94,
+      "high": 0.28,
       "direction": "decrease",
       "withinError": true,
       "source": "singapore",
       "proxy": "MOPS92",
-      "daysOfData": 2,
+      "daysOfData": 3,
       "calibrationWeeks": 15,
       "scale": 1.005
     },
     "diesel": {
-      "raw": -3.95,
-      "value": -3.89,
-      "low": -5.43,
-      "high": -2.36,
+      "raw": -4.11,
+      "value": -4.05,
+      "low": -5.35,
+      "high": -2.76,
       "direction": "decrease",
       "withinError": false,
       "source": "singapore",
       "proxy": "MOPSD",
-      "daysOfData": 2,
+      "daysOfData": 3,
       "calibrationWeeks": 15,
       "scale": 0.986
     },
     "kerosene": {
-      "raw": -3.75,
-      "value": -3.69,
-      "low": -5.07,
-      "high": -2.31,
+      "raw": -3.92,
+      "value": -3.86,
+      "low": -4.97,
+      "high": -2.75,
       "direction": "decrease",
       "withinError": false,
       "source": "singapore",
       "proxy": "MOPSK",
-      "daysOfData": 2,
+      "daysOfData": 3,
       "calibrationWeeks": 15,
       "scale": 0.985
     }
@@ -85,14 +85,21 @@
           "actual": -4,
           "forecast": -4.41,
           "kind": "news",
-          "source": "DOE permitted retrospective estimate (Rappler)",
+          "source": "Corroborated news announcements",
           "items": [
             {
-              "title": "Fuel prices roll back on December 15 Open navigation Consumer Issues RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai chatbot About Ra",
-              "source": "rappler.com",
-              "sourceUrl": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/",
-              "published": "2026-12-14T05:15:24.000Z",
-              "link": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/"
+              "title": "OIL PRICE WATCH: Diesel down by P4/L on December 15",
+              "source": "ABS-CBN",
+              "sourceUrl": "https://www.abs-cbn.com",
+              "published": "2026-12-14T20:50:58.000Z",
+              "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQNTJYUml3Q3REODZwSDBoOGttUDR1dTVreE96TVNmNnBNaUFrRi1mQjZ0MmZtdFkySmZSRHRodnpWRDEyVEtqbFpUNlU4VTd3N1J6RzRmazVmbnNYQ182dGw0UUZMWEpUUC1udHlmYkNPa1Yyd3dicVVoMi1uYVBfdFk2VFVpS01PMWlSTkhBQldTQVRyanJIU1RTZnhWS2lSNENlVzNPSEZzWUFRVlBZ?oc=5"
+            },
+            {
+              "title": "PH fuel price update: P4.00/L decrease for diesel, P0.40/L for gas effective December 15",
+              "source": "Top Gear Philippines",
+              "sourceUrl": "https://www.topgear.com.ph",
+              "published": "2026-12-14T10:15:00.000Z",
+              "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQbmw2YWdPRjNwUTJ1OFhnNTZ4SFdBUldwQ01mNnhJNG1RVnpWQVhQYWFQaC1IYTJVaW1RSF8wakMyRFFiZTJ5RktxT1FXZk4yaG5qeDMyNEEzNmp0WnVXT0M3RzhkOFVGSUVYbzFyWHl4b2w1LVhuVEF1QmdmdlhhaXhMc3FZQlNrclFwQmRCUWprU29Gbm1PSGM5R1M?oc=5"
             }
           ],
           "provisional": true
@@ -1218,7 +1225,7 @@
   ],
   "newsNote": "",
   "benchmark": {
-    "checkedAt": "2026-12-16T11:44:43.098Z",
+    "checkedAt": "2026-12-17T02:21:42.702Z",
     "checks": [
       {
         "date": "2026-12-07",
@@ -1488,7 +1495,7 @@
     "complete": false
   },
   "publicationTiming": {
-    "observations": 25,
+    "observations": 26,
     "schedule": "Retained until several weeks of publication observations are available."
   },
   "newsStatus": {
@@ -1578,7 +1585,7 @@
         "name": "Google News",
         "role": "main",
         "status": "ok",
-        "items": 39,
+        "items": 40,
         "url": "https://news.google.com/rss/search?q=oil%20price%20rollback%20OR%20hike%20next%20week%20Philippines%20diesel%20gasoline%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en"
       },
       {
@@ -1703,58 +1710,58 @@
     "mogas": {
       "label": "Singapore gasoline RON 92 (gasoline)",
       "unit": "USD/bbl",
-      "pct": -3.09,
-      "last": 92.17,
-      "lastDate": "2026-12-15",
-      "through": "2026-12-15"
+      "pct": -3.03,
+      "last": 92.34,
+      "lastDate": "2026-12-16",
+      "through": "2026-12-16"
     },
     "gasoil": {
       "label": "Singapore gasoil 0.001%S (diesel)",
       "unit": "USD/bbl",
-      "pct": -6.26,
-      "last": 118.31,
-      "lastDate": "2026-12-15",
-      "through": "2026-12-15"
+      "pct": -6.7,
+      "last": 117.75,
+      "lastDate": "2026-12-16",
+      "through": "2026-12-16"
     },
     "jet": {
       "label": "Singapore kerosene (kerosene)",
       "unit": "USD/bbl",
-      "pct": -6.03,
-      "last": 117.35,
-      "lastDate": "2026-12-15",
-      "through": "2026-12-15"
+      "pct": -6.45,
+      "last": 116.75,
+      "lastDate": "2026-12-16",
+      "through": "2026-12-16"
     },
     "brent": {
       "label": "Brent crude (context)",
       "unit": "USD/bbl",
-      "pct": -5.71,
-      "last": 83.17,
-      "lastDate": "2026-12-15",
-      "through": "2026-12-15"
+      "pct": -4.88,
+      "last": 86.18,
+      "lastDate": "2026-12-16",
+      "through": "2026-12-16"
     },
     "gasoline": {
       "label": "US RBOB gasoline futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -5.15,
-      "last": 2.3107,
-      "lastDate": "2026-12-15",
-      "through": "2026-12-15"
+      "pct": -4.02,
+      "last": 2.4068,
+      "lastDate": "2026-12-16",
+      "through": "2026-12-16"
     },
     "diesel": {
       "label": "US ULSD futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -5.85,
-      "last": 3.1343,
-      "lastDate": "2026-12-15",
-      "through": "2026-12-15"
+      "pct": -4.9,
+      "last": 3.2417,
+      "lastDate": "2026-12-16",
+      "through": "2026-12-16"
     },
     "fx": {
       "label": "USD/PHP",
       "unit": "PHP",
-      "pct": -0.06,
-      "last": 64.063,
-      "lastDate": "2026-12-15",
-      "through": "2026-12-15"
+      "pct": -0.08,
+      "last": 64.036,
+      "lastDate": "2026-12-16",
+      "through": "2026-12-16"
     }
   }
 }

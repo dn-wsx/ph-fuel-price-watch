@@ -474,14 +474,21 @@
       },
       "diesel": {
         "kind": "news",
-        "source": "DOE permitted retrospective estimate (Rappler)",
+        "source": "Corroborated news announcements",
         "items": [
           {
-            "title": "Fuel prices roll back on December 15 Open navigation Consumer Issues RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai chatbot About Ra",
-            "source": "rappler.com",
-            "sourceUrl": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/",
-            "published": "2026-12-14T05:15:24.000Z",
-            "link": "https://www.rappler.com/business/consumer-issues/fuel-prices-adjustments-december-15-2026/"
+            "title": "OIL PRICE WATCH: Diesel down by P4/L on December 15",
+            "source": "ABS-CBN",
+            "sourceUrl": "https://www.abs-cbn.com",
+            "published": "2026-12-14T20:50:58.000Z",
+            "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQNTJYUml3Q3REODZwSDBoOGttUDR1dTVreE96TVNmNnBNaUFrRi1mQjZ0MmZtdFkySmZSRHRodnpWRDEyVEtqbFpUNlU4VTd3N1J6RzRmazVmbnNYQ182dGw0UUZMWEpUUC1udHlmYkNPa1Yyd3dicVVoMi1uYVBfdFk2VFVpS01PMWlSTkhBQldTQVRyanJIU1RTZnhWS2lSNENlVzNPSEZzWUFRVlBZ?oc=5"
+          },
+          {
+            "title": "PH fuel price update: P4.00/L decrease for diesel, P0.40/L for gas effective December 15",
+            "source": "Top Gear Philippines",
+            "sourceUrl": "https://www.topgear.com.ph",
+            "published": "2026-12-14T10:15:00.000Z",
+            "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQbmw2YWdPRjNwUTJ1OFhnNTZ4SFdBUldwQ01mNnhJNG1RVnpWQVhQYWFQaC1IYTJVaW1RSF8wakMyRFFiZTJ5RktxT1FXZk4yaG5qeDMyNEEzNmp0WnVXT0M3RzhkOFVGSUVYbzFyWHl4b2w1LVhuVEF1QmdmdlhhaXhMc3FZQlNrclFwQmRCUWprU29Gbm1PSGM5R1M?oc=5"
           }
         ],
         "provisional": true
