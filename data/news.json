@@ -79,7 +79,14 @@
     },
     "2026-12-15": {
       "diesel": -3.6,
+      "kerosene": -4.2,
       "items": [
+        {
+          "title": "Diesel, kerosene prices may drop by up to P4.50/L on Dec. 15",
+          "source": "ABS-CBN",
+          "published": "2026-12-13T06:18:09.000Z",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZXBScTdQR1VGT2VuSUg4a1htRUZMN2JNYlBzNUhQTGt4Y09Mc3lVbF90bVUzRXBPQnplaGdNRmd5UmVlZWRneFlVTjZreEdDa1dJZ3IyYjlFcmJxT01lTjVkUmh4SlJ2QnhpbUNWSGNyeWpHMmVtYVhnWnhNSGRmZURiNzhVdXd3TlRBTjloTld4TTc2TzlmVEpNYjBpZWk5Z0UtaEVHeTlYcWNKaTlFNjN3?oc=5"
+        },
         {
           "title": "ABISO SA MGA MOTORISTA ⛽️\n\nMotorists may soon heave a sigh of relief as pump prices of diesel and gasoline might be slashed in the coming week. \n\nRead:\nhttps://www.gmanetwork.com/news/money/economy/1012423/over-p4-liter-diesel-p0-10-liter-gasoline-rollback-expected-next-week/story",
           "source": "Facebook",
@@ -119,7 +126,7 @@
       ]
     }
   },
-  "updatedAt": "2026-12-17T13:02:11.873Z",
+  "updatedAt": "2026-12-18T01:29:57.932Z",
   "sourceHealth": [
     {
       "name": "Google News",
@@ -152,8 +159,8 @@
     {
       "name": "Rappler",
       "role": "fallback",
-      "status": "ok",
-      "items": 10,
+      "status": "unavailable",
+      "error": "HTTP 403",
       "url": "https://www.rappler.com/business/feed/"
     }
   ]

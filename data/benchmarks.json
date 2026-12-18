@@ -180,7 +180,7 @@
     },
     "source": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Oil%20Monitor%2007%20December.pdf?prefix=dev%2Fmedia",
     "sha256": "118d1b9d52a4cf92d53a7e2bcb51c59d6644841e0f6ea8d7ffcdfee5915b9af4",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-18"
   },
   "2026-12-01": {
     "current": [
@@ -192,6 +192,6 @@
     },
     "source": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Oil%20Monitor%2001%20December.pdf?prefix=dev%2Fmedia",
     "sha256": "94d75938514202d121b7beda3e6e4a7f504228b8074dae1ed86d18b994a1418b",
-    "checkedOn": "2026-12-17"
+    "checkedOn": "2026-12-18"
   }
 }
