@@ -1,8 +1,8 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2026-12-18T11:38:25.417Z",
-  "asOf": "2026-12-18",
+  "generatedAt": "2026-12-19T01:16:07.176Z",
+  "asOf": "2026-12-19",
   "target": "2026-12-22",
   "window": {
     "current": [
@@ -14,50 +14,50 @@
       "2026-12-11"
     ]
   },
-  "confidence": "medium",
+  "confidence": "high",
   "rollWarning": false,
   "rollAdjusted": false,
   "singaporeData": true,
   "basis": "singapore",
-  "singaporeThrough": "2026-12-17",
+  "singaporeThrough": "2026-12-18",
   "fuels": {
     "gasoline": {
-      "raw": -0.74,
-      "value": -0.74,
-      "low": -2.31,
-      "high": 0.83,
+      "raw": -0.65,
+      "value": -0.66,
+      "low": -2.21,
+      "high": 0.9,
       "direction": "decrease",
       "withinError": true,
       "source": "singapore",
       "proxy": "MOPS92",
-      "daysOfData": 4,
+      "daysOfData": 5,
       "calibrationWeeks": 15,
       "scale": 1.005
     },
     "diesel": {
-      "raw": -2.9,
-      "value": -2.86,
-      "low": -4.05,
-      "high": -1.67,
+      "raw": -2.97,
+      "value": -2.93,
+      "low": -4.08,
+      "high": -1.78,
       "direction": "decrease",
       "withinError": false,
       "source": "singapore",
       "proxy": "MOPSD",
-      "daysOfData": 4,
+      "daysOfData": 5,
       "calibrationWeeks": 15,
       "scale": 0.986,
       "news": -3.2
     },
     "kerosene": {
-      "raw": -2.71,
-      "value": -2.67,
-      "low": -3.65,
-      "high": -1.68,
+      "raw": -2.78,
+      "value": -2.74,
+      "low": -3.67,
+      "high": -1.81,
       "direction": "decrease",
       "withinError": false,
       "source": "singapore",
       "proxy": "MOPSK",
-      "daysOfData": 4,
+      "daysOfData": 5,
       "calibrationWeeks": 15,
       "scale": 0.985
     }
@@ -1226,7 +1226,7 @@
   ],
   "newsNote": "",
   "benchmark": {
-    "checkedAt": "2026-12-18T11:38:25.417Z",
+    "checkedAt": "2026-12-19T01:16:07.176Z",
     "checks": [
       {
         "date": "2026-12-07",
@@ -1496,7 +1496,7 @@
     "complete": false
   },
   "publicationTiming": {
-    "observations": 27,
+    "observations": 28,
     "schedule": "Retained until several weeks of publication observations are available."
   },
   "newsStatus": {
@@ -1507,16 +1507,16 @@
     },
     "items": [
       {
+        "title": "Philippine Pump Prices Set for Deeper Cut: Diesel Down as Much as P3.20 a Liter",
+        "source": "BigGo Finance",
+        "published": "2026-12-18T22:55:00.000Z",
+        "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8telUtZENxRFZ4VEM2cGw4OXdkUjBocXg5aGN4R3F0UWdtYWtyZmJuZDR6dmZTX1ZjTVZBeF93SnpzdGtBSjhTNHpHVUxUVGNzWFJ5NjZFc3lWdTV5NGNKN3FTVXpKTFhVUjZNaEVSVnRuTlRZVmc?oc=5"
+      },
+      {
         "title": "Diesel, kerosene prices poised for P3-per-liter rollback during Christmas week",
         "source": "Philstar.com",
         "published": "2026-12-18T04:12:00.000Z",
         "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZVRVX19vSHBIVi0xM0w1VUpVdm82eGFDLTJPMVZIWnpWY3J4T2FaWHhPbXlrUmQtbVhpN1A2RERCb1M0cXFZUFZFdlpORERkNF92WGlnc1M1LVAxa1dnRWdHUjNxZS1lYkNQcTlvQW95ZU9JeTNTOEctTjRxZVQ0XzAtX1BJc3hBOU1RSmNhMWVJMVNuTnJTLUZJQThpZFMyTGYzbkZ6ZzdWWDNjaGhRWDVFZjBPcGg2dzVNdTVMdw?oc=5"
-      },
-      {
-        "title": "HEADS UP, MOTORISTS! ⛽️\n\nAnother round of fuel price reductions may be seen next week, with diesel prices expected to drop by as much as P3.20 per liter, according to initial industry estimates.\n\nRead more: https://www.gmanetwork.com/news/money/economy/1013040/diesel-gasoline-prices-seen-rolling-back-next-week/story/",
-        "source": "Facebook",
-        "published": "2026-12-18T02:01:38.000Z",
-        "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNNEM3dkhuamRqbHZ2anhWS1dfQzFDTjVxOThhaWhPSF9IdDlFa2lMMFFaTXlUTmNZeFpCTldDLXJ4RXdyZXRPNnpOajktVlIzWENNVFVfd1hLcDZlUnhPZlNXWTVaMTBYTUVCa2k5bDRicXU2LU55Y2ZGc2xUQzktckZpeldrNHJzU2hrZDcxVHgyNFg2X3dWT0ktVzJjZWthZzVxTDNZb2FybzNxSVRETmZCNFJreWhvUGpNZDA3UFU5a0l2NDc3Q21VNjJFQTNsSzB6ak5INUwwZ2ZiMU9J?oc=5"
       },
       {
         "title": "Diesel, gasoline prices seen rolling back next week\n<img width=\"auto\" height=\"150\" src=\"https://images.gmanews.tv/webpics/2026/12/27_2016_12_13_11_25_58_2026_12_18_09_41_27.jpg\"/><br/>Motorists may see another round of fuel price reductions next week, with diesel prices expected to drop by as much as P3.20 per liter, according to initial industry estimates.\n",
@@ -1560,7 +1560,7 @@
         "name": "Google News",
         "role": "main",
         "status": "ok",
-        "items": 42,
+        "items": 50,
         "url": "https://news.google.com/rss/search?q=oil%20price%20rollback%20OR%20hike%20next%20week%20Philippines%20diesel%20gasoline%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en"
       },
       {
@@ -1681,19 +1681,19 @@
     ]
   },
   "news": {
-    "updatedAt": "2026-12-18T11:38:25.417Z",
+    "updatedAt": "2026-12-19T01:16:07.176Z",
     "items": [
+      {
+        "title": "Philippine Pump Prices Set for Deeper Cut: Diesel Down as Much as P3.20 a Liter",
+        "source": "BigGo Finance",
+        "published": "2026-12-18T22:55:00.000Z",
+        "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8telUtZENxRFZ4VEM2cGw4OXdkUjBocXg5aGN4R3F0UWdtYWtyZmJuZDR6dmZTX1ZjTVZBeF93SnpzdGtBSjhTNHpHVUxUVGNzWFJ5NjZFc3lWdTV5NGNKN3FTVXpKTFhVUjZNaEVSVnRuTlRZVmc?oc=5"
+      },
       {
         "title": "Diesel, kerosene prices poised for P3-per-liter rollback during Christmas week",
         "source": "Philstar.com",
         "published": "2026-12-18T04:12:00.000Z",
         "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZVRVX19vSHBIVi0xM0w1VUpVdm82eGFDLTJPMVZIWnpWY3J4T2FaWHhPbXlrUmQtbVhpN1A2RERCb1M0cXFZUFZFdlpORERkNF92WGlnc1M1LVAxa1dnRWdHUjNxZS1lYkNQcTlvQW95ZU9JeTNTOEctTjRxZVQ0XzAtX1BJc3hBOU1RSmNhMWVJMVNuTnJTLUZJQThpZFMyTGYzbkZ6ZzdWWDNjaGhRWDVFZjBPcGg2dzVNdTVMdw?oc=5"
-      },
-      {
-        "title": "HEADS UP, MOTORISTS! ⛽️\n\nAnother round of fuel price reductions may be seen next week, with diesel prices expected to drop by as much as P3.20 per liter, according to initial industry estimates.\n\nRead more: https://www.gmanetwork.com/news/money/economy/1013040/diesel-gasoline-prices-seen-rolling-back-next-week/story/",
-        "source": "Facebook",
-        "published": "2026-12-18T02:01:38.000Z",
-        "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNNEM3dkhuamRqbHZ2anhWS1dfQzFDTjVxOThhaWhPSF9IdDlFa2lMMFFaTXlUTmNZeFpCTldDLXJ4RXdyZXRPNnpOajktVlIzWENNVFVfd1hLcDZlUnhPZlNXWTVaMTBYTUVCa2k5bDRicXU2LU55Y2ZGc2xUQzktckZpeldrNHJzU2hrZDcxVHgyNFg2X3dWT0ktVzJjZWthZzVxTDNZb2FybzNxSVRETmZCNFJreWhvUGpNZDA3UFU5a0l2NDc3Q21VNjJFQTNsSzB6ak5INUwwZ2ZiMU9J?oc=5"
       },
       {
         "title": "Diesel, gasoline prices seen rolling back next week\n<img width=\"auto\" height=\"150\" src=\"https://images.gmanews.tv/webpics/2026/12/27_2016_12_13_11_25_58_2026_12_18_09_41_27.jpg\"/><br/>Motorists may see another round of fuel price reductions next week, with diesel prices expected to drop by as much as P3.20 per liter, according to initial industry estimates.\n",
@@ -1707,58 +1707,58 @@
     "mogas": {
       "label": "Singapore gasoline RON 92 (gasoline)",
       "unit": "USD/bbl",
-      "pct": -2.18,
-      "last": 95.41,
-      "lastDate": "2026-12-17",
-      "through": "2026-12-17"
+      "pct": -1.49,
+      "last": 96.32,
+      "lastDate": "2026-12-18",
+      "through": "2026-12-18"
     },
     "gasoil": {
       "label": "Singapore gasoil 0.001%S (diesel)",
       "unit": "USD/bbl",
-      "pct": -5.64,
-      "last": 124.25,
-      "lastDate": "2026-12-17",
-      "through": "2026-12-17"
+      "pct": -5.13,
+      "last": 123.47,
+      "lastDate": "2026-12-18",
+      "through": "2026-12-18"
     },
     "jet": {
       "label": "Singapore kerosene (kerosene)",
       "unit": "USD/bbl",
-      "pct": -5.37,
-      "last": 123.26,
-      "lastDate": "2026-12-17",
-      "through": "2026-12-17"
+      "pct": -4.86,
+      "last": 122.42,
+      "lastDate": "2026-12-18",
+      "through": "2026-12-18"
     },
     "brent": {
       "label": "Brent crude (context)",
       "unit": "USD/bbl",
-      "pct": -3.49,
-      "last": 89.66,
-      "lastDate": "2026-12-17",
-      "through": "2026-12-17"
+      "pct": -2.98,
+      "last": 88.23,
+      "lastDate": "2026-12-18",
+      "through": "2026-12-18"
     },
     "gasoline": {
       "label": "US RBOB gasoline futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -2.89,
-      "last": 2.4621,
-      "lastDate": "2026-12-17",
-      "through": "2026-12-17"
+      "pct": -2.2,
+      "last": 2.4641,
+      "lastDate": "2026-12-18",
+      "through": "2026-12-18"
     },
     "diesel": {
       "label": "US ULSD futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -3.65,
-      "last": 3.3443,
-      "lastDate": "2026-12-17",
-      "through": "2026-12-17"
+      "pct": -2.85,
+      "last": 3.3539,
+      "lastDate": "2026-12-18",
+      "through": "2026-12-18"
     },
     "fx": {
       "label": "USD/PHP",
       "unit": "PHP",
-      "pct": -0.05,
-      "last": 64.148,
-      "lastDate": "2026-12-17",
-      "through": "2026-12-17"
+      "pct": -0.04,
+      "last": 64.144,
+      "lastDate": "2026-12-18",
+      "through": "2026-12-18"
     }
   }
 }

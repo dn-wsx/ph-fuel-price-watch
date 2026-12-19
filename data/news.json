@@ -54,7 +54,7 @@
       ]
     },
     "2026-12-15": {
-      "diesel": -3.6,
+      "diesel": -3.55,
       "kerosene": -4.2,
       "items": [
         {
@@ -62,6 +62,12 @@
           "source": "ABS-CBN",
           "published": "2026-12-13T06:18:09.000Z",
           "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZXBScTdQR1VGT2VuSUg4a1htRUZMN2JNYlBzNUhQTGt4Y09Mc3lVbF90bVUzRXBPQnplaGdNRmd5UmVlZWRneFlVTjZreEdDa1dJZ3IyYjlFcmJxT01lTjVkUmh4SlJ2QnhpbUNWSGNyeWpHMmVtYVhnWnhNSGRmZURiNzhVdXd3TlRBTjloTld4TTc2TzlmVEpNYjBpZWk5Z0UtaEVHeTlYcWNKaTlFNjN3?oc=5"
+        },
+        {
+          "title": "Diesel Prices May Drop by Up to P3.50/Liter, Gasoline to Increase Slightly Next Week",
+          "source": "Daily Tribune",
+          "published": "2026-12-12T14:08:00.000Z",
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPaG1tN2xEaER4Ui1kSFQ3Yl9kQkRVaUN6YVdvek96M3FGZ09MdXF3dDZqZzA2SFJ5cWpubl9aMWl6SXQ5OEhXUnRqNWpmS0VFU3JOMUVkeFVoQk1PSU5jX2hDMnpSMXZLZHp3YU5hY3FzN0ZNajZnXzIzUnU1azJZWE9KaFJlcU10X3Jv?oc=5"
         },
         {
           "title": "ABISO SA MGA MOTORISTA ⛽️\n\nMotorists may soon heave a sigh of relief as pump prices of diesel and gasoline might be slashed in the coming week. \n\nRead:\nhttps://www.gmanetwork.com/news/money/economy/1012423/over-p4-liter-diesel-p0-10-liter-gasoline-rollback-expected-next-week/story",
@@ -105,16 +111,16 @@
       "diesel": -3.2,
       "items": [
         {
+          "title": "Philippine Pump Prices Set for Deeper Cut: Diesel Down as Much as P3.20 a Liter",
+          "source": "BigGo Finance",
+          "published": "2026-12-18T22:55:00.000Z",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8telUtZENxRFZ4VEM2cGw4OXdkUjBocXg5aGN4R3F0UWdtYWtyZmJuZDR6dmZTX1ZjTVZBeF93SnpzdGtBSjhTNHpHVUxUVGNzWFJ5NjZFc3lWdTV5NGNKN3FTVXpKTFhVUjZNaEVSVnRuTlRZVmc?oc=5"
+        },
+        {
           "title": "Diesel, kerosene prices poised for P3-per-liter rollback during Christmas week",
           "source": "Philstar.com",
           "published": "2026-12-18T04:12:00.000Z",
           "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZVRVX19vSHBIVi0xM0w1VUpVdm82eGFDLTJPMVZIWnpWY3J4T2FaWHhPbXlrUmQtbVhpN1A2RERCb1M0cXFZUFZFdlpORERkNF92WGlnc1M1LVAxa1dnRWdHUjNxZS1lYkNQcTlvQW95ZU9JeTNTOEctTjRxZVQ0XzAtX1BJc3hBOU1RSmNhMWVJMVNuTnJTLUZJQThpZFMyTGYzbkZ6ZzdWWDNjaGhRWDVFZjBPcGg2dzVNdTVMdw?oc=5"
-        },
-        {
-          "title": "HEADS UP, MOTORISTS! ⛽️\n\nAnother round of fuel price reductions may be seen next week, with diesel prices expected to drop by as much as P3.20 per liter, according to initial industry estimates.\n\nRead more: https://www.gmanetwork.com/news/money/economy/1013040/diesel-gasoline-prices-seen-rolling-back-next-week/story/",
-          "source": "Facebook",
-          "published": "2026-12-18T02:01:38.000Z",
-          "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNNEM3dkhuamRqbHZ2anhWS1dfQzFDTjVxOThhaWhPSF9IdDlFa2lMMFFaTXlUTmNZeFpCTldDLXJ4RXdyZXRPNnpOajktVlIzWENNVFVfd1hLcDZlUnhPZlNXWTVaMTBYTUVCa2k5bDRicXU2LU55Y2ZGc2xUQzktckZpeldrNHJzU2hrZDcxVHgyNFg2X3dWT0ktVzJjZWthZzVxTDNZb2FybzNxSVRETmZCNFJreWhvUGpNZDA3UFU5a0l2NDc3Q21VNjJFQTNsSzB6ak5INUwwZ2ZiMU9J?oc=5"
         },
         {
           "title": "Diesel, gasoline prices seen rolling back next week\n<img width=\"auto\" height=\"150\" src=\"https://images.gmanews.tv/webpics/2026/12/27_2016_12_13_11_25_58_2026_12_18_09_41_27.jpg\"/><br/>Motorists may see another round of fuel price reductions next week, with diesel prices expected to drop by as much as P3.20 per liter, according to initial industry estimates.\n",
@@ -125,13 +131,13 @@
       ]
     }
   },
-  "updatedAt": "2026-12-18T11:38:25.417Z",
+  "updatedAt": "2026-12-19T01:16:07.176Z",
   "sourceHealth": [
     {
       "name": "Google News",
       "role": "main",
       "status": "ok",
-      "items": 42,
+      "items": 50,
       "url": "https://news.google.com/rss/search?q=oil%20price%20rollback%20OR%20hike%20next%20week%20Philippines%20diesel%20gasoline%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en"
     },
     {
