@@ -1,7 +1,7 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2026-12-19T01:16:07.176Z",
+  "generatedAt": "2026-12-19T05:11:44.156Z",
   "asOf": "2026-12-19",
   "target": "2026-12-22",
   "window": {
@@ -1222,11 +1222,13 @@
   "errors": [],
   "actualsNote": "",
   "actualsProblems": [
+    "rappler.com: feed could not be read (HTTP 403).",
+    "Rappler known range article: could not be read (HTTP 403).",
     "Oil Monitor: 2026-12-07: not a Tuesday, skipped"
   ],
-  "newsNote": "",
+  "newsNote": "Some news sources were unavailable: Rappler.",
   "benchmark": {
-    "checkedAt": "2026-12-19T01:16:07.176Z",
+    "checkedAt": "2026-12-19T05:11:44.156Z",
     "checks": [
       {
         "date": "2026-12-07",
@@ -1560,7 +1562,7 @@
         "name": "Google News",
         "role": "main",
         "status": "ok",
-        "items": 50,
+        "items": 49,
         "url": "https://news.google.com/rss/search?q=oil%20price%20rollback%20OR%20hike%20next%20week%20Philippines%20diesel%20gasoline%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en"
       },
       {
@@ -1587,8 +1589,8 @@
       {
         "name": "Rappler",
         "role": "fallback",
-        "status": "ok",
-        "items": 10,
+        "status": "unavailable",
+        "error": "HTTP 403",
         "url": "https://www.rappler.com/business/feed/"
       }
     ],
@@ -1623,15 +1625,15 @@
       {
         "name": "rappler.com",
         "role": "fallback",
-        "status": "ok",
-        "items": 0,
+        "status": "unavailable",
+        "error": "HTTP 403",
         "url": "https://www.rappler.com/business/feed/"
       },
       {
-        "name": "Rappler known estimate article",
+        "name": "Rappler known range article",
         "role": "fallback",
-        "status": "ok",
-        "items": 1,
+        "status": "unavailable",
+        "error": "HTTP 403",
         "url": "https://www.rappler.com/business/fuel-prices-adjustments-december-8-2026/"
       },
       {
@@ -1681,7 +1683,7 @@
     ]
   },
   "news": {
-    "updatedAt": "2026-12-19T01:16:07.176Z",
+    "updatedAt": "2026-12-19T05:11:44.156Z",
     "items": [
       {
         "title": "Philippine Pump Prices Set for Deeper Cut: Diesel Down as Much as P3.20 a Liter",
@@ -1731,24 +1733,24 @@
     "brent": {
       "label": "Brent crude (context)",
       "unit": "USD/bbl",
-      "pct": -2.98,
-      "last": 88.23,
+      "pct": -2.58,
+      "last": 90.02,
       "lastDate": "2026-12-18",
       "through": "2026-12-18"
     },
     "gasoline": {
       "label": "US RBOB gasoline futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -2.2,
-      "last": 2.4641,
+      "pct": -2.29,
+      "last": 2.4526,
       "lastDate": "2026-12-18",
       "through": "2026-12-18"
     },
     "diesel": {
       "label": "US ULSD futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -2.85,
-      "last": 3.3539,
+      "pct": -2.98,
+      "last": 3.3316,
       "lastDate": "2026-12-18",
       "through": "2026-12-18"
     },
