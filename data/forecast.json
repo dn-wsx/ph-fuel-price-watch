@@ -1,7 +1,7 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2026-12-22T06:43:38.414Z",
+  "generatedAt": "2026-12-22T14:39:34.085Z",
   "asOf": "2026-12-22",
   "target": "2026-12-29",
   "window": {
@@ -1231,7 +1231,7 @@
   ],
   "newsNote": "",
   "benchmark": {
-    "checkedAt": "2026-12-22T06:43:38.414Z",
+    "checkedAt": "2026-12-22T14:39:34.085Z",
     "checks": [
       {
         "date": "2026-12-14",
@@ -1514,7 +1514,7 @@
       {
         "title": "OIL PRICE WATCH: Diesel prices may drop by up to P3/L on Dec. 22",
         "source": "ABS-CBN",
-        "published": "2026-12-20T11:12:46.000Z",
+        "published": "2026-12-19T04:05:28.000Z",
         "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNbW1tdnJWMXdzbDVQWkVHazQtblpPLWtja3JnelVjX2swTjQ0M1NVdzY3RVFNTlRsU3N4aExIRkFYMFE0NGFlcnRlbWw3cldrcGd2cTBtR18zc2F1TnJRdF9rQVE5VWV6MmRJTGpXaWRlcC1aYmpNUHZqelhtOE9RVEttUjVyaS1velhlZDdyMjF5eGdzQjdPZ010ekVNSDlrNDk2ZE5xTEMwQlVfODJkdDQwdnROVFU?oc=5"
       },
       {
@@ -1528,6 +1528,12 @@
         "source": "Philstar.com",
         "published": "2026-12-18T04:12:00.000Z",
         "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZVRVX19vSHBIVi0xM0w1VUpVdm82eGFDLTJPMVZIWnpWY3J4T2FaWHhPbXlrUmQtbVhpN1A2RERCb1M0cXFZUFZFdlpORERkNF92WGlnc1M1LVAxa1dnRWdHUjNxZS1lYkNQcTlvQW95ZU9JeTNTOEctTjRxZVQ0XzAtX1BJc3hBOU1RSmNhMWVJMVNuTnJTLUZJQThpZFMyTGYzbkZ6ZzdWWDNjaGhRWDVFZjBPcGg2dzVNdTVMd9IBxgFBVV95cUxNcHdrZlVjVEduM0xXV0tTMFJSdXV5UVN6RjQ5RGJrTjlQbDVSRjFPZGFPODl3aGo4YkJMb2MtVnhCUmxzUTI5eGlvdzNUeHBEeXRQM0hMWkl0aHFvUkJjZVZDd2pGbW5pdElRemZaX1A4N05MSVZhU0gxRWVUUE1UcUxXWjY0TXNKU01SVUN5RGZ4NlBra3prcGRuRExPZC1ndDdSVXI3MWRFclJ4T0E5TktLVi0xeUtCRUFtUkE3Q3JSdmdkWmc?oc=5"
+      },
+      {
+        "title": "Fuel Price Rollback Next Week — Diesel Down P3 to P3.20, Gasoline Down P0.40 to P0.60 Per Liter",
+        "source": "PhilNews",
+        "published": "2026-12-18T04:06:07.000Z",
+        "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPTWFiZmxJaklSRjJUZjBxYUduemdLSTZUVlVzb09DWW5Eel9VVzExYko1TUp6S0NBal9xcWpXVGhoRUYyYUJIVWtqeE5VUlRyajgtMEJMZE8zamRERUU4bE9mUDM0ZVpTaGxFLXJ0OFg4T1hUTTB1bTZXa1FNSFJhbjFPWGR3Tm1KUk9jUE5xMWhXTlBiQlhlMzI1dUNlT1NhZkt5UGpVMnRQNVFROXppNk91c1QwSFNYVkxyUWN5cTkwZw?oc=5"
       }
     ],
     "staleTarget": "2026-12-22",
@@ -1566,7 +1572,7 @@
         "name": "Google News",
         "role": "main",
         "status": "ok",
-        "items": 44,
+        "items": 46,
         "url": "https://news.google.com/rss/search?q=oil%20price%20rollback%20OR%20hike%20next%20week%20Philippines%20diesel%20gasoline%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en"
       },
       {
