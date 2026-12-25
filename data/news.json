@@ -74,12 +74,6 @@
       "diesel": -3.2,
       "items": [
         {
-          "title": "OIL PRICE WATCH: Diesel prices may drop by up to P3/L on Dec. 22",
-          "source": "ABS-CBN",
-          "published": "2026-12-19T04:05:28.000Z",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNbW1tdnJWMXdzbDVQWkVHazQtblpPLWtja3JnelVjX2swTjQ0M1NVdzY3RVFNTlRsU3N4aExIRkFYMFE0NGFlcnRlbWw3cldrcGd2cTBtR18zc2F1TnJRdF9rQVE5VWV6MmRJTGpXaWRlcC1aYmpNUHZqelhtOE9RVEttUjVyaS1velhlZDdyMjF5eGdzQjdPZ010ekVNSDlrNDk2ZE5xTEMwQlVfODJkdDQwdnROVFU?oc=5"
-        },
-        {
           "title": "Philippine Pump Prices Set for Deeper Cut: Diesel Down as Much as P3.20 a Liter",
           "source": "BigGo Finance",
           "published": "2026-12-18T22:55:00.000Z",
@@ -100,7 +94,7 @@
       ]
     }
   },
-  "updatedAt": "2026-12-24T13:52:33.247Z",
+  "updatedAt": "2026-12-25T02:32:22.552Z",
   "sourceHealth": [
     {
       "name": "Google News",
@@ -133,8 +127,8 @@
     {
       "name": "Rappler",
       "role": "fallback",
-      "status": "unavailable",
-      "error": "HTTP 403",
+      "status": "ok",
+      "items": 10,
       "url": "https://www.rappler.com/business/feed/"
     }
   ]
