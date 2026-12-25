@@ -74,6 +74,12 @@
       "diesel": -3.2,
       "items": [
         {
+          "title": "OIL PRICE WATCH: Diesel prices may drop by up to P3/L on Dec. 22",
+          "source": "ABS-CBN",
+          "published": "2026-12-20T11:12:46.000Z",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNbW1tdnJWMXdzbDVQWkVHazQtblpPLWtja3JnelVjX2swTjQ0M1NVdzY3RVFNTlRsU3N4aExIRkFYMFE0NGFlcnRlbWw3cldrcGd2cTBtR18zc2F1TnJRdF9rQVE5VWV6MmRJTGpXaWRlcC1aYmpNUHZqelhtOE9RVEttUjVyaS1velhlZDdyMjF5eGdzQjdPZ010ekVNSDlrNDk2ZE5xTEMwQlVfODJkdDQwdnROVFU?oc=5"
+        },
+        {
           "title": "Philippine Pump Prices Set for Deeper Cut: Diesel Down as Much as P3.20 a Liter",
           "source": "BigGo Finance",
           "published": "2026-12-18T22:55:00.000Z",
@@ -94,13 +100,13 @@
       ]
     }
   },
-  "updatedAt": "2026-12-25T02:32:22.552Z",
+  "updatedAt": "2026-12-25T05:59:13.267Z",
   "sourceHealth": [
     {
       "name": "Google News",
       "role": "main",
       "status": "ok",
-      "items": 26,
+      "items": 28,
       "url": "https://news.google.com/rss/search?q=oil%20price%20rollback%20OR%20hike%20next%20week%20Philippines%20diesel%20gasoline%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en"
     },
     {
