@@ -1,135 +1,136 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2026-12-28T02:07:22.116Z",
-  "asOf": "2026-12-28",
-  "target": "2026-12-29",
+  "generatedAt": "2026-12-29T04:13:27.572Z",
+  "asOf": "2026-12-29",
+  "target": "2027-01-05",
   "window": {
     "current": [
-      "2026-12-21",
-      "2026-12-25"
+      "2026-12-28",
+      "2027-01-01"
     ],
     "previous": [
-      "2026-12-14",
-      "2026-12-18"
+      "2026-12-21",
+      "2026-12-25"
     ]
   },
-  "confidence": "medium",
+  "confidence": "low",
   "rollWarning": false,
   "rollAdjusted": false,
   "singaporeData": true,
   "basis": "singapore",
-  "singaporeThrough": "2026-12-24",
+  "singaporeThrough": "2026-12-28",
   "fuels": {
     "gasoline": {
-      "raw": 1.39,
-      "value": 1.39,
-      "low": -0.16,
-      "high": 2.95,
+      "raw": 0.84,
+      "value": 0.85,
+      "low": -0.98,
+      "high": 2.68,
       "direction": "increase",
       "withinError": true,
       "source": "singapore",
       "proxy": "MOPS92",
-      "daysOfData": 4,
+      "daysOfData": 1,
       "calibrationWeeks": 15,
-      "scale": 1.005,
-      "news": 1.3
+      "scale": 1.005
     },
     "diesel": {
-      "raw": 0.58,
-      "value": 0.57,
-      "low": -0.57,
-      "high": 1.72,
-      "direction": "increase",
+      "raw": -0.9,
+      "value": -0.88,
+      "low": -2.74,
+      "high": 0.97,
+      "direction": "decrease",
       "withinError": true,
       "source": "singapore",
       "proxy": "MOPSD",
-      "daysOfData": 4,
+      "daysOfData": 1,
       "calibrationWeeks": 15,
-      "scale": 0.986,
-      "news": 0.5
+      "scale": 0.986
     },
     "kerosene": {
-      "raw": 0.26,
-      "value": 0.26,
-      "low": -0.67,
-      "high": 1.19,
-      "direction": "increase",
+      "raw": -1.56,
+      "value": -1.53,
+      "low": -3.23,
+      "high": 0.16,
+      "direction": "decrease",
       "withinError": true,
       "source": "singapore",
       "proxy": "MOPSK",
-      "daysOfData": 4,
+      "daysOfData": 1,
       "calibrationWeeks": 15,
       "scale": 0.985
     }
   },
   "history": [
     {
+      "date": "2026-12-29",
+      "fuels": {
+        "gasoline": {
+          "actual": null,
+          "forecast": 1.39,
+          "source": "Pending official actual",
+          "sourceUrl": null,
+          "items": [],
+          "provisional": false
+        },
+        "diesel": {
+          "actual": null,
+          "forecast": 0.57,
+          "source": "Pending official actual",
+          "sourceUrl": null,
+          "items": [],
+          "provisional": false
+        },
+        "kerosene": {
+          "actual": null,
+          "forecast": 0.26,
+          "source": "Pending official actual",
+          "sourceUrl": null,
+          "items": [],
+          "provisional": false
+        }
+      },
+      "backtest": false,
+      "pending": true,
+      "provisional": false,
+      "source": "Pending official actual",
+      "sourceUrl": null,
+      "items": []
+    },
+    {
       "date": "2026-12-22",
       "fuels": {
         "gasoline": {
           "actual": -0.4,
           "forecast": -0.66,
-          "kind": "news",
-          "source": "DOE permitted retrospective estimate (Rappler)",
-          "items": [
-            {
-              "title": "Fuel prices roll back on December 22 Open navigation Business RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai chatbot About Rappler S",
-              "source": "rappler.com",
-              "sourceUrl": "https://www.rappler.com/business/fuel-prices-roll-back-december-22-2026/",
-              "published": "2026-12-21T05:12:21.000Z",
-              "link": "https://www.rappler.com/business/fuel-prices-roll-back-december-22-2026/"
-            }
-          ],
+          "kind": "notice",
+          "source": "DOE Prior Notice (company filings)",
+          "sourceUrl": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Website%20Posting%20itmsfuel%20Dec%2022-28.pdf?prefix=dev%2Fmedia",
           "provisional": true
         },
         "diesel": {
           "actual": -3.25,
           "forecast": -2.93,
-          "kind": "news",
-          "source": "DOE permitted retrospective estimate (Rappler)",
-          "items": [
-            {
-              "title": "Fuel prices roll back on December 22 Open navigation Business RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai chatbot About Rappler S",
-              "source": "rappler.com",
-              "sourceUrl": "https://www.rappler.com/business/fuel-prices-roll-back-december-22-2026/",
-              "published": "2026-12-21T05:12:21.000Z",
-              "link": "https://www.rappler.com/business/fuel-prices-roll-back-december-22-2026/"
-            }
-          ],
+          "kind": "notice",
+          "source": "DOE Prior Notice (company filings)",
+          "sourceUrl": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Website%20Posting%20itmsfuel%20Dec%2022-28.pdf?prefix=dev%2Fmedia",
           "provisional": true
         },
         "kerosene": {
           "actual": -2.7,
           "forecast": -2.74,
-          "kind": "news",
-          "source": "DOE permitted retrospective estimate (Rappler)",
-          "items": [
-            {
-              "title": "Fuel prices roll back on December 22 Open navigation Business RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai chatbot About Rappler S",
-              "source": "rappler.com",
-              "sourceUrl": "https://www.rappler.com/business/fuel-prices-roll-back-december-22-2026/",
-              "published": "2026-12-21T05:12:21.000Z",
-              "link": "https://www.rappler.com/business/fuel-prices-roll-back-december-22-2026/"
-            }
-          ],
+          "kind": "notice",
+          "source": "DOE Prior Notice (company filings)",
+          "sourceUrl": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Website%20Posting%20itmsfuel%20Dec%2022-28.pdf?prefix=dev%2Fmedia",
           "provisional": true
         }
       },
       "backtest": false,
       "pending": false,
       "provisional": true,
-      "source": "DOE permitted retrospective estimate (Rappler)",
-      "sourceUrl": null,
-      "items": [
-        {
-          "title": "Fuel prices roll back on December 22 Open navigation Business RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai chatbot About Rappler S",
-          "source": "rappler.com",
-          "sourceUrl": "https://www.rappler.com/business/fuel-prices-roll-back-december-22-2026/",
-          "published": "2026-12-21T05:12:21.000Z",
-          "link": "https://www.rappler.com/business/fuel-prices-roll-back-december-22-2026/"
-        }
-      ]
+      "source": "DOE Prior Notice (company filings)",
+      "sourceUrl": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Website%20Posting%20itmsfuel%20Dec%2022-28.pdf?prefix=dev%2Fmedia",
+      "items": []
     },
     {
       "date": "2026-12-15",
@@ -752,7 +753,8 @@
       "2026-12-08",
       "2026-12-15",
       "2026-12-22",
-      "2026-12-29"
+      "2026-12-29",
+      "2027-01-05"
     ],
     "stages": [
       {
@@ -1229,13 +1231,30 @@
   "actualsNote": "",
   "actualsProblems": [
     "inquirer.net: feed could not be read (HTTP 403).",
+    "Prior Notice: notice Website Posting itmsfuel Dec 29-Jan 4.pdf: no clear agreement among companies",
+    "Oil Monitor: 2026-12-21: not a Tuesday, skipped",
     "Oil Monitor: 2026-12-14: not a Tuesday, skipped",
     "Oil Monitor: 2026-12-07: not a Tuesday, skipped"
   ],
   "newsNote": "Some news sources were unavailable: Inquirer.",
   "benchmark": {
-    "checkedAt": "2026-12-28T02:07:22.116Z",
+    "checkedAt": "2026-12-29T04:13:27.572Z",
     "checks": [
+      {
+        "date": "2026-12-21",
+        "source": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Oil%20Monitor%2021%20December.pdf?prefix=dev%2Fmedia",
+        "current": [
+          "2026-12-14",
+          "2026-12-18"
+        ],
+        "previous": [
+          "2026-12-07",
+          "2026-12-11"
+        ],
+        "tolerance": 0.15,
+        "fuels": {},
+        "status": "unavailable"
+      },
       {
         "date": "2026-12-14",
         "source": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Oil%20Monitor%20As%20of%2014%20December%202026.pdf?prefix=dev%2Fmedia",
@@ -1474,70 +1493,37 @@
           }
         },
         "status": "matched"
-      },
-      {
-        "date": "2026-09-29",
-        "source": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Oil%20Monitor%2029%20September.pdf?prefix=dev%2Fmedia",
-        "current": [
-          "2026-09-21",
-          "2026-09-25"
-        ],
-        "previous": [
-          "2026-09-14",
-          "2026-09-18"
-        ],
-        "tolerance": 0.15,
-        "fuels": {},
-        "status": "unavailable"
       }
     ]
   },
   "latestActuals": {
-    "date": "2026-12-22",
-    "missing": [],
-    "ranged": [],
-    "estimated": [
+    "date": "2026-12-29",
+    "missing": [
       "gasoline",
       "diesel",
       "kerosene"
     ],
+    "ranged": [],
+    "estimated": [],
     "complete": false
   },
   "publicationTiming": {
-    "observations": 32,
+    "observations": 33,
     "schedule": "Retained until several weeks of publication observations are available."
   },
   "newsStatus": {
-    "target": "2026-12-29",
-    "status": "current",
+    "target": "2027-01-05",
+    "status": "stale",
     "estimate": {
-      "gasoline": 1.3,
+      "gasoline": 1.4,
       "diesel": 0.5
     },
     "items": [
-      {
-        "title": "Oil prices are expected to increase next week as the country prepares to welcome the New Year.\n\nAn industry source on Saturday, Dec. 26 projected diesel and kerosene prices to increase by P0.50 per liter and gasoline prices by P1.00 to P1.50 per liter.\n\nRead:\nhttps://www.gmanetwork.com/news/money/companies/1013774/gasoline-prices-seen-rising-by-up-to-p1-50-liter-diesel-by-p0-50-ahead-of-new-year/story",
-        "source": "Facebook",
-        "published": "2026-12-26T09:45:20.000Z",
-        "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNYUpMb2F4bWJJSkZQQjQ3ZG51dTBneHRES21hQk90dkJPOTdlNWZhakhocU9QMWNkaG5lTnJ0VDQtTzRmeDlVWUw3eHc1djRaMGo1aTRYc0RCSG9tUVZGTDEzZ0c5ZjExT1h3MFBUVVpqeGhiYVBNUHRnS0FPRUo2WW40d3RWcDhENUI3VXIzS1pnYk5oYUJtaVBybUdiYnNNWXVNc0dkV3kwdzRQVUwtVVVZTmpQMzQ5bXRGN015ZHVPREQ4MnAyOXBEZldXSWJBWWE2Sg?oc=5"
-      },
       {
         "title": "Gasoline prices seen rising by up to P1.50/liter, diesel by P0.50 ahead of New Year\n<img width=\"auto\" height=\"150\" src=\"https://images.gmanews.tv/webpics/2026/11/2026-11-11T073918Z_1198281065_RC2GKOA7WRDW_RTRMADP_3_ASEAN-SUMMIT-PREVIEW_2026_11_13_00_56_12.jpg\"/><br/>Oil prices are expected to increase next week as the country prepares to welcome the New Year.\n",
         "source": "GMA Network",
         "published": "2026-12-26T08:11:56.000Z",
         "link": "https://www.gmanetwork.com/news/money/companies/1013774/gasoline-prices-seen-rising-by-up-to-p1-50-liter-diesel-by-p0-50-ahead-of-new-year/story/"
-      },
-      {
-        "title": "Gasoline prices to rise by up to P1.50/L as 2026 fuel hikes top P43",
-        "source": "ABS-CBN",
-        "published": "2026-12-26T04:45:36.000Z",
-        "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQcG03NzVQYW9HdndrWUhQbV81XzBVNkJvUEZDY1Uzd0U1dF9lUXRvdkdkMmJyUmVvMnhJMnNzUWZIWldoNDV6X19QdWhSclFld2tLaVNVUjhSLTQ2dHVXbkIta3FNUkV0aURpUmpGQjJNRUJ3S2VRbjFBQ0lGYkRhWDNlbGpVWkN0a1BfdXg3UDZRRE5zd2J6UXVpZUZWNndKUDZWb3g4aGJKLTJLSFlRRnhaQ2ZvRkhKQXMtcVRB?oc=5"
-      },
-      {
-        "title": "Motorists may face higher fuel costs next week, with oil companies expected to raise pump prices following two consecutive weeks of rollbacks, according to initial industry estimates.\n\nRead more:\nhttps://www.gmanetwork.com/news/money/companies/1013686/up-to-p1-30-liter-gasoline-p0-50-liter-diesel-hike-seen-next-week/story/",
-        "source": "Facebook",
-        "published": "2026-12-25T16:46:22.000Z",
-        "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOVmRzaEk1TDRQdkFEMDgwSzg5MnBxSXBZQktkbFUwZGhfa2hLNDJDc1ZXanJLRURhbnBqMWFQSlBKZWZCOXlRZV81SFhlbTVsMXYwZWRrbUNvNFVzOHN3S1VxTVNZOHRwazNINWdZdlR1ek1Rc3hFTkNzUmRGTXF2RWItcWxwNm9ZajZvczg0dXduamlpQzh2WHBKRE15bUVJQTBOblcyMU00UVUzNmVPclRHbWFBaFpMd0FuMVJSbWxQcXN1RThOc1ZRRGZ2OE1XRXFzMg?oc=5"
       },
       {
         "title": "Motorists may face higher fuel costs next week, with oil companies expected to raise pump prices following two consecutive weeks of rollbacks, according to initial industry estimates.\n\nRead more:\nhttps://www.gmanetwork.com/news/money/companies/1013686/up-to-p1-30-liter-gasoline-p0-50-liter-diesel-hike-seen-next-week/story/",
@@ -1550,14 +1536,9 @@
         "source": "GMA Network",
         "published": "2026-12-25T04:22:20.000Z",
         "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQVGVGekZiUjFRdTBUZ2wxN0NURHR5d2FETnBodm11eVlOWmlnUmlLeFFHUV91TGg1MWVVd2NCZVFpcDlyNzN4MTU5bUx5WUNRdXI3WnlKVHBnZzZWT0NlckM4LUU3ak9DcXhzYkVHbnBDQVVQMTZGTUhCdC1TdlZfbXpuajRqUzdMbVl3dFZWQnA5Znc2djNzNWh1U1ZmMDloV1Uzc29FRmpNbkY0NEYzZjZMaEtIc0R2SzlsLUJmYW1sT3pRTjZv0gHMAUFVX3lxTE80VGhIZW9BUFVhcDlCN0JHcU5UN01lVTB2b1pfVWlWbmdWX083VUt0LV9IZW84aV8zcmRUT255enhCeW5laXBUVk1qYm5XVExiRWtNU19hZ29jNU5DSXluLXFsdENpU1JiUEdzc2I3cVBhSjI0Y0pOaGNFQ0lPUExnM3daNFBSZks3Y0ZPMkNFWnZ5OGxQNVkxMFVwOU9veG1NdURVeVkzZmJDRWVrS1lTeHBwM0hnalBja0pPNllRSzcwRy1sSFdKc1VNNA?oc=5"
-      },
-      {
-        "title": "Up to P1.30/liter gasoline, P0.50/liter diesel hike seen next week\n<img width=\"auto\" height=\"150\" src=\"https://images.gmanews.tv/webpics/2018/02/13_2018_02_14_14_27_39.jpg\"/><br/>Motorists may face higher fuel costs next week, with oil companies expected to raise pump prices following two consecutive weeks of rollbacks, according to initial industry estimates.\n",
-        "source": "GMA Network",
-        "published": "2026-12-25T04:22:20.000Z",
-        "link": "https://www.gmanetwork.com/news/money/companies/1013686/up-to-p1-30-liter-gasoline-p0-50-liter-diesel-hike-seen-next-week/story/"
       }
     ],
+    "staleTarget": "2026-12-29",
     "error": null
   },
   "sourceHealth": {
@@ -1593,7 +1574,7 @@
         "name": "Google News",
         "role": "main",
         "status": "ok",
-        "items": 43,
+        "items": 36,
         "url": "https://news.google.com/rss/search?q=oil%20price%20rollback%20OR%20hike%20next%20week%20Philippines%20diesel%20gasoline%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en"
       },
       {
@@ -1706,109 +1687,63 @@
       }
     ]
   },
-  "news": {
-    "updatedAt": "2026-12-28T02:07:22.116Z",
-    "items": [
-      {
-        "title": "Oil prices are expected to increase next week as the country prepares to welcome the New Year.\n\nAn industry source on Saturday, Dec. 26 projected diesel and kerosene prices to increase by P0.50 per liter and gasoline prices by P1.00 to P1.50 per liter.\n\nRead:\nhttps://www.gmanetwork.com/news/money/companies/1013774/gasoline-prices-seen-rising-by-up-to-p1-50-liter-diesel-by-p0-50-ahead-of-new-year/story",
-        "source": "Facebook",
-        "published": "2026-12-26T09:45:20.000Z",
-        "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNYUpMb2F4bWJJSkZQQjQ3ZG51dTBneHRES21hQk90dkJPOTdlNWZhakhocU9QMWNkaG5lTnJ0VDQtTzRmeDlVWUw3eHc1djRaMGo1aTRYc0RCSG9tUVZGTDEzZ0c5ZjExT1h3MFBUVVpqeGhiYVBNUHRnS0FPRUo2WW40d3RWcDhENUI3VXIzS1pnYk5oYUJtaVBybUdiYnNNWXVNc0dkV3kwdzRQVUwtVVVZTmpQMzQ5bXRGN015ZHVPREQ4MnAyOXBEZldXSWJBWWE2Sg?oc=5"
-      },
-      {
-        "title": "Gasoline prices seen rising by up to P1.50/liter, diesel by P0.50 ahead of New Year\n<img width=\"auto\" height=\"150\" src=\"https://images.gmanews.tv/webpics/2026/11/2026-11-11T073918Z_1198281065_RC2GKOA7WRDW_RTRMADP_3_ASEAN-SUMMIT-PREVIEW_2026_11_13_00_56_12.jpg\"/><br/>Oil prices are expected to increase next week as the country prepares to welcome the New Year.\n",
-        "source": "GMA Network",
-        "published": "2026-12-26T08:11:56.000Z",
-        "link": "https://www.gmanetwork.com/news/money/companies/1013774/gasoline-prices-seen-rising-by-up-to-p1-50-liter-diesel-by-p0-50-ahead-of-new-year/story/"
-      },
-      {
-        "title": "Gasoline prices to rise by up to P1.50/L as 2026 fuel hikes top P43",
-        "source": "ABS-CBN",
-        "published": "2026-12-26T04:45:36.000Z",
-        "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQcG03NzVQYW9HdndrWUhQbV81XzBVNkJvUEZDY1Uzd0U1dF9lUXRvdkdkMmJyUmVvMnhJMnNzUWZIWldoNDV6X19QdWhSclFld2tLaVNVUjhSLTQ2dHVXbkIta3FNUkV0aURpUmpGQjJNRUJ3S2VRbjFBQ0lGYkRhWDNlbGpVWkN0a1BfdXg3UDZRRE5zd2J6UXVpZUZWNndKUDZWb3g4aGJKLTJLSFlRRnhaQ2ZvRkhKQXMtcVRB?oc=5"
-      },
-      {
-        "title": "Motorists may face higher fuel costs next week, with oil companies expected to raise pump prices following two consecutive weeks of rollbacks, according to initial industry estimates.\n\nRead more:\nhttps://www.gmanetwork.com/news/money/companies/1013686/up-to-p1-30-liter-gasoline-p0-50-liter-diesel-hike-seen-next-week/story/",
-        "source": "Facebook",
-        "published": "2026-12-25T16:46:22.000Z",
-        "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOVmRzaEk1TDRQdkFEMDgwSzg5MnBxSXBZQktkbFUwZGhfa2hLNDJDc1ZXanJLRURhbnBqMWFQSlBKZWZCOXlRZV81SFhlbTVsMXYwZWRrbUNvNFVzOHN3S1VxTVNZOHRwazNINWdZdlR1ek1Rc3hFTkNzUmRGTXF2RWItcWxwNm9ZajZvczg0dXduamlpQzh2WHBKRE15bUVJQTBOblcyMU00UVUzNmVPclRHbWFBaFpMd0FuMVJSbWxQcXN1RThOc1ZRRGZ2OE1XRXFzMg?oc=5"
-      },
-      {
-        "title": "Motorists may face higher fuel costs next week, with oil companies expected to raise pump prices following two consecutive weeks of rollbacks, according to initial industry estimates.\n\nRead more:\nhttps://www.gmanetwork.com/news/money/companies/1013686/up-to-p1-30-liter-gasoline-p0-50-liter-diesel-hike-seen-next-week/story/",
-        "source": "Facebook",
-        "published": "2026-12-25T05:59:17.000Z",
-        "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOOHEwTkpoVTE5Um5DeWR5U21DTnI2bHZhdXVVdmJNSzhzYzNpaldJUWpuVGlMSVpXc05aNnZLcTFseEJicWt3YTNEZ2plZDJIbGx4cEtRX3FqVElGYXJ5Q1lxRUxPekFhem5MdWdIZEp5MTlxckRXMDB4U1dkU3EzLUJURUd6aWlUdDY5S18xWmRBOVQ4WWlPaG1rWGNieUlFSXhGQm5yZXQ4UVM0NlNTZFZNeHlRcC1RR1o4dWtMZTJ4dm84TVhZdE5SbmVST2UyalBZ?oc=5"
-      },
-      {
-        "title": "Up to P1.30/liter gasoline, P0.50/liter diesel hike seen next week",
-        "source": "GMA Network",
-        "published": "2026-12-25T04:22:20.000Z",
-        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQVGVGekZiUjFRdTBUZ2wxN0NURHR5d2FETnBodm11eVlOWmlnUmlLeFFHUV91TGg1MWVVd2NCZVFpcDlyNzN4MTU5bUx5WUNRdXI3WnlKVHBnZzZWT0NlckM4LUU3ak9DcXhzYkVHbnBDQVVQMTZGTUhCdC1TdlZfbXpuajRqUzdMbVl3dFZWQnA5Znc2djNzNWh1U1ZmMDloV1Uzc29FRmpNbkY0NEYzZjZMaEtIc0R2SzlsLUJmYW1sT3pRTjZv0gHMAUFVX3lxTE80VGhIZW9BUFVhcDlCN0JHcU5UN01lVTB2b1pfVWlWbmdWX083VUt0LV9IZW84aV8zcmRUT255enhCeW5laXBUVk1qYm5XVExiRWtNU19hZ29jNU5DSXluLXFsdENpU1JiUEdzc2I3cVBhSjI0Y0pOaGNFQ0lPUExnM3daNFBSZks3Y0ZPMkNFWnZ5OGxQNVkxMFVwOU9veG1NdURVeVkzZmJDRWVrS1lTeHBwM0hnalBja0pPNllRSzcwRy1sSFdKc1VNNA?oc=5"
-      },
-      {
-        "title": "Up to P1.30/liter gasoline, P0.50/liter diesel hike seen next week\n<img width=\"auto\" height=\"150\" src=\"https://images.gmanews.tv/webpics/2018/02/13_2018_02_14_14_27_39.jpg\"/><br/>Motorists may face higher fuel costs next week, with oil companies expected to raise pump prices following two consecutive weeks of rollbacks, according to initial industry estimates.\n",
-        "source": "GMA Network",
-        "published": "2026-12-25T04:22:20.000Z",
-        "link": "https://www.gmanetwork.com/news/money/companies/1013686/up-to-p1-30-liter-gasoline-p0-50-liter-diesel-hike-seen-next-week/story/"
-      }
-    ]
-  },
+  "news": null,
   "market": {
     "mogas": {
       "label": "Singapore gasoline RON 92 (gasoline)",
       "unit": "USD/bbl",
-      "pct": 3.1,
-      "last": 96.44,
-      "lastDate": "2026-12-24",
-      "through": "2026-12-24"
+      "pct": 1.55,
+      "last": 98.08,
+      "lastDate": "2026-12-28",
+      "through": "2026-12-28"
     },
     "gasoil": {
       "label": "Singapore gasoil 0.001%S (diesel)",
       "unit": "USD/bbl",
-      "pct": 0.89,
-      "last": 120.14,
-      "lastDate": "2026-12-24",
-      "through": "2026-12-24"
+      "pct": -1.99,
+      "last": 119.51,
+      "lastDate": "2026-12-28",
+      "through": "2026-12-28"
     },
     "jet": {
       "label": "Singapore kerosene (kerosene)",
       "unit": "USD/bbl",
-      "pct": 0.31,
-      "last": 117.99,
-      "lastDate": "2026-12-24",
-      "through": "2026-12-24"
+      "pct": -3.23,
+      "last": 116.32,
+      "lastDate": "2026-12-28",
+      "through": "2026-12-28"
     },
     "brent": {
       "label": "Brent crude (context)",
       "unit": "USD/bbl",
-      "pct": 5.45,
-      "last": 90.8,
-      "lastDate": "2026-12-24",
-      "through": "2026-12-24"
+      "pct": -1.46,
+      "last": 90.15,
+      "lastDate": "2026-12-28",
+      "through": "2026-12-28"
     },
     "gasoline": {
       "label": "US RBOB gasoline futures (fallback only)",
       "unit": "USD/gal",
-      "pct": 3.06,
-      "last": 2.418,
-      "lastDate": "2026-12-24",
-      "through": "2026-12-24"
+      "pct": -2.04,
+      "last": 2.4168,
+      "lastDate": "2026-12-28",
+      "through": "2026-12-28"
     },
     "diesel": {
       "label": "US ULSD futures (fallback only)",
       "unit": "USD/gal",
-      "pct": 1.73,
-      "last": 3.16,
-      "lastDate": "2026-12-24",
-      "through": "2026-12-24"
+      "pct": -4.44,
+      "last": 3.1516,
+      "lastDate": "2026-12-28",
+      "through": "2026-12-28"
     },
     "fx": {
       "label": "USD/PHP",
       "unit": "PHP",
-      "pct": 0.17,
-      "last": 64.105,
-      "lastDate": "2026-12-24",
-      "through": "2026-12-24"
+      "pct": 0.37,
+      "last": 64.452,
+      "lastDate": "2026-12-28",
+      "through": "2026-12-28"
     }
   }
 }

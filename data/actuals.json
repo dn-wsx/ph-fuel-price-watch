@@ -462,61 +462,29 @@
   "2026-12-22": {
     "fuelSources": {
       "gasoline": {
-        "kind": "news",
-        "source": "DOE permitted retrospective estimate (Rappler)",
-        "items": [
-          {
-            "title": "Fuel prices roll back on December 22 Open navigation Business RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai chatbot About Rappler S",
-            "source": "rappler.com",
-            "sourceUrl": "https://www.rappler.com/business/fuel-prices-roll-back-december-22-2026/",
-            "published": "2026-12-21T05:12:21.000Z",
-            "link": "https://www.rappler.com/business/fuel-prices-roll-back-december-22-2026/"
-          }
-        ],
+        "kind": "notice",
+        "source": "DOE Prior Notice (company filings)",
+        "sourceUrl": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Website%20Posting%20itmsfuel%20Dec%2022-28.pdf?prefix=dev%2Fmedia",
         "provisional": true
       },
       "diesel": {
-        "kind": "news",
-        "source": "DOE permitted retrospective estimate (Rappler)",
-        "items": [
-          {
-            "title": "Fuel prices roll back on December 22 Open navigation Business RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai chatbot About Rappler S",
-            "source": "rappler.com",
-            "sourceUrl": "https://www.rappler.com/business/fuel-prices-roll-back-december-22-2026/",
-            "published": "2026-12-21T05:12:21.000Z",
-            "link": "https://www.rappler.com/business/fuel-prices-roll-back-december-22-2026/"
-          }
-        ],
+        "kind": "notice",
+        "source": "DOE Prior Notice (company filings)",
+        "sourceUrl": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Website%20Posting%20itmsfuel%20Dec%2022-28.pdf?prefix=dev%2Fmedia",
         "provisional": true
       },
       "kerosene": {
-        "kind": "news",
-        "source": "DOE permitted retrospective estimate (Rappler)",
-        "items": [
-          {
-            "title": "Fuel prices roll back on December 22 Open navigation Business RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai chatbot About Rappler S",
-            "source": "rappler.com",
-            "sourceUrl": "https://www.rappler.com/business/fuel-prices-roll-back-december-22-2026/",
-            "published": "2026-12-21T05:12:21.000Z",
-            "link": "https://www.rappler.com/business/fuel-prices-roll-back-december-22-2026/"
-          }
-        ],
+        "kind": "notice",
+        "source": "DOE Prior Notice (company filings)",
+        "sourceUrl": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Website%20Posting%20itmsfuel%20Dec%2022-28.pdf?prefix=dev%2Fmedia",
         "provisional": true
       }
     },
     "gasoline": -0.4,
     "diesel": -3.25,
     "kerosene": -2.7,
-    "source": "DOE permitted retrospective estimate (Rappler)",
-    "items": [
-      {
-        "title": "Fuel prices roll back on December 22 Open navigation Business RAPPLER Close menu Join MUNI Latest news Video Philippines Investigative Inside Track Fact Check People Voices Business Technology and Platforms Environment Weather Science World BrandRap Special coverages Rappler+ Exclusives Subscribe to Newsletters RappLearn MovePH Movements & Partners Bulletin Board Topics Rai chatbot About Rappler S",
-        "source": "rappler.com",
-        "sourceUrl": "https://www.rappler.com/business/fuel-prices-roll-back-december-22-2026/",
-        "published": "2026-12-21T05:12:21.000Z",
-        "link": "https://www.rappler.com/business/fuel-prices-roll-back-december-22-2026/"
-      }
-    ],
+    "source": "DOE Prior Notice (company filings)",
+    "sourceUrl": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Website%20Posting%20itmsfuel%20Dec%2022-28.pdf?prefix=dev%2Fmedia",
     "provisional": true
   }
 }
