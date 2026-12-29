@@ -1,7 +1,7 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2026-12-29T04:13:27.572Z",
+  "generatedAt": "2026-12-29T15:46:47.310Z",
   "asOf": "2026-12-29",
   "target": "2027-01-05",
   "window": {
@@ -1238,7 +1238,7 @@
   ],
   "newsNote": "Some news sources were unavailable: Inquirer.",
   "benchmark": {
-    "checkedAt": "2026-12-29T04:13:27.572Z",
+    "checkedAt": "2026-12-29T15:46:47.310Z",
     "checks": [
       {
         "date": "2026-12-21",
@@ -1515,15 +1515,15 @@
     "target": "2027-01-05",
     "status": "stale",
     "estimate": {
-      "gasoline": 1.4,
-      "diesel": 0.5
+      "gasoline": 15.5,
+      "diesel": 15.5
     },
     "items": [
       {
-        "title": "Gasoline prices seen rising by up to P1.50/liter, diesel by P0.50 ahead of New Year\n<img width=\"auto\" height=\"150\" src=\"https://images.gmanews.tv/webpics/2026/11/2026-11-11T073918Z_1198281065_RC2GKOA7WRDW_RTRMADP_3_ASEAN-SUMMIT-PREVIEW_2026_11_13_00_56_12.jpg\"/><br/>Oil prices are expected to increase next week as the country prepares to welcome the New Year.\n",
-        "source": "GMA Network",
-        "published": "2026-12-26T08:11:56.000Z",
-        "link": "https://www.gmanetwork.com/news/money/companies/1013774/gasoline-prices-seen-rising-by-up-to-p1-50-liter-diesel-by-p0-50-ahead-of-new-year/story/"
+        "title": "Motorists may face higher fuel costs next week, with oil companies expected to raise pump prices following two consecutive weeks of rollbacks, according to initial industry estimates.\n\nRead more:\nhttps://www.gmanetwork.com/news/money/companies/1013686/up-to-p1-30-liter-gasoline-p0-50-liter-diesel-hike-seen-next-week/story/",
+        "source": "Facebook",
+        "published": "2026-12-25T16:46:22.000Z",
+        "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOVmRzaEk1TDRQdkFEMDgwSzg5MnBxSXBZQktkbFUwZGhfa2hLNDJDc1ZXanJLRURhbnBqMWFQSlBKZWZCOXlRZV81SFhlbTVsMXYwZWRrbUNvNFVzOHN3S1VxTVNZOHRwazNINWdZdlR1ek1Rc3hFTkNzUmRGTXF2RWItcWxwNm9ZajZvczg0dXduamlpQzh2WHBKRE15bUVJQTBOblcyMU00UVUzNmVPclRHbWFBaFpMd0FuMVJSbWxQcXN1RThOc1ZRRGZ2OE1XRXFzMg?oc=5"
       },
       {
         "title": "Motorists may face higher fuel costs next week, with oil companies expected to raise pump prices following two consecutive weeks of rollbacks, according to initial industry estimates.\n\nRead more:\nhttps://www.gmanetwork.com/news/money/companies/1013686/up-to-p1-30-liter-gasoline-p0-50-liter-diesel-hike-seen-next-week/story/",
@@ -1574,7 +1574,7 @@
         "name": "Google News",
         "role": "main",
         "status": "ok",
-        "items": 36,
+        "items": 42,
         "url": "https://news.google.com/rss/search?q=oil%20price%20rollback%20OR%20hike%20next%20week%20Philippines%20diesel%20gasoline%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en"
       },
       {
@@ -1740,10 +1740,10 @@
     "fx": {
       "label": "USD/PHP",
       "unit": "PHP",
-      "pct": 0.37,
-      "last": 64.452,
-      "lastDate": "2026-12-28",
-      "through": "2026-12-28"
+      "pct": 0.22,
+      "last": 64.259,
+      "lastDate": "2026-12-29",
+      "through": "2026-12-29"
     }
   }
 }
