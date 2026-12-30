@@ -1,7 +1,7 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2026-12-30T02:40:26.052Z",
+  "generatedAt": "2026-12-30T06:24:52.620Z",
   "asOf": "2026-12-30",
   "target": "2027-01-05",
   "window": {
@@ -1231,14 +1231,15 @@
   "actualsNote": "",
   "actualsProblems": [
     "inquirer.net: feed could not be read (HTTP 403).",
+    "rappler.com: feed could not be read (HTTP 403).",
     "Prior Notice: notice Website Posting itmsfuel Dec 29-Jan 4.pdf: no clear agreement among companies",
     "Oil Monitor: 2026-12-21: not a Tuesday, skipped",
     "Oil Monitor: 2026-12-14: not a Tuesday, skipped",
     "Oil Monitor: 2026-12-07: not a Tuesday, skipped"
   ],
-  "newsNote": "Some news sources were unavailable: Inquirer.",
+  "newsNote": "Some news sources were unavailable: Inquirer, Rappler.",
   "benchmark": {
-    "checkedAt": "2026-12-30T02:40:26.052Z",
+    "checkedAt": "2026-12-30T06:24:52.620Z",
     "checks": [
       {
         "date": "2026-12-21",
@@ -1601,8 +1602,8 @@
       {
         "name": "Rappler",
         "role": "fallback",
-        "status": "ok",
-        "items": 10,
+        "status": "unavailable",
+        "error": "HTTP 403",
         "url": "https://www.rappler.com/business/feed/"
       }
     ],
@@ -1637,8 +1638,8 @@
       {
         "name": "rappler.com",
         "role": "fallback",
-        "status": "ok",
-        "items": 0,
+        "status": "unavailable",
+        "error": "HTTP 403",
         "url": "https://www.rappler.com/business/feed/"
       },
       {

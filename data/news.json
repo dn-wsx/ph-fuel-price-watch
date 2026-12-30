@@ -82,7 +82,7 @@
       ]
     }
   },
-  "updatedAt": "2026-12-30T02:40:26.052Z",
+  "updatedAt": "2026-12-30T06:24:52.620Z",
   "sourceHealth": [
     {
       "name": "Google News",
@@ -115,8 +115,8 @@
     {
       "name": "Rappler",
       "role": "fallback",
-      "status": "ok",
-      "items": 10,
+      "status": "unavailable",
+      "error": "HTTP 403",
       "url": "https://www.rappler.com/business/feed/"
     }
   ]
