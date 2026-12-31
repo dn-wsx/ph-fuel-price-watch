@@ -1,8 +1,8 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2026-12-30T14:43:44.527Z",
-  "asOf": "2026-12-30",
+  "generatedAt": "2026-12-31T02:38:12.298Z",
+  "asOf": "2026-12-31",
   "target": "2027-01-05",
   "window": {
     "current": [
@@ -14,49 +14,49 @@
       "2026-12-25"
     ]
   },
-  "confidence": "low",
+  "confidence": "medium",
   "rollWarning": false,
   "rollAdjusted": false,
   "singaporeData": true,
   "basis": "singapore",
-  "singaporeThrough": "2026-12-29",
+  "singaporeThrough": "2026-12-30",
   "fuels": {
     "gasoline": {
-      "raw": 1.38,
-      "value": 1.38,
-      "low": -0.31,
-      "high": 3.07,
+      "raw": 1.21,
+      "value": 1.21,
+      "low": -0.39,
+      "high": 2.82,
       "direction": "increase",
       "withinError": true,
       "source": "singapore",
       "proxy": "MOPS92",
-      "daysOfData": 2,
+      "daysOfData": 3,
       "calibrationWeeks": 15,
       "scale": 1.005
     },
     "diesel": {
-      "raw": -1.03,
-      "value": -1.02,
-      "low": -2.53,
-      "high": 0.5,
+      "raw": -2.38,
+      "value": -2.35,
+      "low": -3.64,
+      "high": -1.05,
       "direction": "decrease",
-      "withinError": true,
+      "withinError": false,
       "source": "singapore",
       "proxy": "MOPSD",
-      "daysOfData": 2,
+      "daysOfData": 3,
       "calibrationWeeks": 15,
       "scale": 0.986
     },
     "kerosene": {
-      "raw": -1.61,
-      "value": -1.59,
-      "low": -2.93,
-      "high": -0.25,
+      "raw": -2.89,
+      "value": -2.85,
+      "low": -3.95,
+      "high": -1.75,
       "direction": "decrease",
       "withinError": false,
       "source": "singapore",
       "proxy": "MOPSK",
-      "daysOfData": 2,
+      "daysOfData": 3,
       "calibrationWeeks": 15,
       "scale": 0.985
     }
@@ -1238,7 +1238,7 @@
   ],
   "newsNote": "Some news sources were unavailable: Inquirer.",
   "benchmark": {
-    "checkedAt": "2026-12-30T14:43:44.527Z",
+    "checkedAt": "2026-12-31T02:38:12.298Z",
     "checks": [
       {
         "date": "2026-12-21",
@@ -1508,7 +1508,7 @@
     "complete": false
   },
   "publicationTiming": {
-    "observations": 34,
+    "observations": 35,
     "schedule": "Retained until several weeks of publication observations are available."
   },
   "newsStatus": {
@@ -1692,58 +1692,58 @@
     "mogas": {
       "label": "Singapore gasoline RON 92 (gasoline)",
       "unit": "USD/bbl",
-      "pct": 2.46,
-      "last": 99.84,
-      "lastDate": "2026-12-29",
-      "through": "2026-12-29"
+      "pct": 2.51,
+      "last": 99.1,
+      "lastDate": "2026-12-30",
+      "through": "2026-12-30"
     },
     "gasoil": {
       "label": "Singapore gasoil 0.001%S (diesel)",
       "unit": "USD/bbl",
-      "pct": -2,
-      "last": 119.5,
-      "lastDate": "2026-12-29",
-      "through": "2026-12-29"
+      "pct": -3.39,
+      "last": 114.4,
+      "lastDate": "2026-12-30",
+      "through": "2026-12-30"
     },
     "jet": {
       "label": "Singapore kerosene (kerosene)",
       "unit": "USD/bbl",
-      "pct": -3.14,
-      "last": 116.52,
-      "lastDate": "2026-12-29",
-      "through": "2026-12-29"
+      "pct": -4.46,
+      "last": 111.67,
+      "lastDate": "2026-12-30",
+      "through": "2026-12-30"
     },
     "brent": {
       "label": "Brent crude (context)",
       "unit": "USD/bbl",
-      "pct": -1.89,
-      "last": 89.37,
-      "lastDate": "2026-12-29",
-      "through": "2026-12-29"
+      "pct": -2.89,
+      "last": 87.03,
+      "lastDate": "2026-12-30",
+      "through": "2026-12-30"
     },
     "gasoline": {
       "label": "US RBOB gasoline futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -1.99,
-      "last": 2.4194,
-      "lastDate": "2026-12-29",
-      "through": "2026-12-29"
+      "pct": -2.25,
+      "last": 2.3985,
+      "lastDate": "2026-12-30",
+      "through": "2026-12-30"
     },
     "diesel": {
       "label": "US ULSD futures (fallback only)",
       "unit": "USD/gal",
-      "pct": -5.54,
-      "last": 3.0788,
-      "lastDate": "2026-12-29",
-      "through": "2026-12-29"
+      "pct": -6.83,
+      "last": 2.9876,
+      "lastDate": "2026-12-30",
+      "through": "2026-12-30"
     },
     "fx": {
       "label": "USD/PHP",
       "unit": "PHP",
-      "pct": 0.22,
-      "last": 64.259,
-      "lastDate": "2026-12-29",
-      "through": "2026-12-29"
+      "pct": 0.21,
+      "last": 64.334,
+      "lastDate": "2026-12-30",
+      "through": "2026-12-30"
     }
   }
 }
