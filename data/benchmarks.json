@@ -202,7 +202,7 @@
     "changes": {},
     "source": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Oil%20Monitor%20As%20of%2014%20December%202026.pdf?prefix=dev%2Fmedia",
     "sha256": "3b9c98242c057d6c528f04eaa514ac004a5146d698d228425acba45fff4523b3",
-    "checkedOn": "2026-12-31"
+    "checkedOn": "2027-01-01"
   },
   "2026-12-21": {
     "current": [
@@ -212,6 +212,6 @@
     "changes": {},
     "source": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/Oil%20Monitor%2021%20December.pdf?prefix=dev%2Fmedia",
     "sha256": "24dbfb921718a7766e2eb01bc0ebe0cd9a3c6a649813ef14a662ed5d67858ce8",
-    "checkedOn": "2026-12-31"
+    "checkedOn": "2027-01-01"
   }
 }
