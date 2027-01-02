@@ -1,7 +1,7 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2027-01-02T02:41:00.987Z",
+  "generatedAt": "2027-01-02T06:11:42.122Z",
   "asOf": "2027-01-02",
   "target": "2027-01-05",
   "window": {
@@ -1239,7 +1239,7 @@
   ],
   "newsNote": "",
   "benchmark": {
-    "checkedAt": "2027-01-02T02:41:00.987Z",
+    "checkedAt": "2027-01-02T06:11:42.122Z",
     "checks": [
       {
         "date": "2026-12-21",
@@ -1694,7 +1694,7 @@
     ]
   },
   "news": {
-    "updatedAt": "2027-01-02T02:41:00.987Z",
+    "updatedAt": "2027-01-02T06:11:42.122Z",
     "items": [
       {
         "title": "Rollback for diesel, P2 hike for gasoline expected Jan. 5\nDiesel prices are expected to drop in the first full week of 2027, while gasoline prices could climb by as much as P2 a liter, as supply shifts in Asia push the two fuel price movements in opposite directions. An industry source projected a diesel rollback of P1.80 to P2 per liter for the week\n",
