@@ -1,8 +1,8 @@
 {
   "sample": false,
   "model": 2,
-  "generatedAt": "2027-01-01T15:49:10.328Z",
-  "asOf": "2027-01-01",
+  "generatedAt": "2027-01-02T02:41:00.987Z",
+  "asOf": "2027-01-02",
   "target": "2027-01-05",
   "window": {
     "current": [
@@ -33,7 +33,7 @@
       "daysOfData": 4,
       "calibrationWeeks": 15,
       "scale": 1.005,
-      "news": -2
+      "news": 2
     },
     "diesel": {
       "raw": -2.49,
@@ -46,7 +46,8 @@
       "proxy": "MOPSD",
       "daysOfData": 4,
       "calibrationWeeks": 15,
-      "scale": 0.986
+      "scale": 0.986,
+      "news": -1.85
     },
     "kerosene": {
       "raw": -3.04,
@@ -1231,15 +1232,14 @@
   "errors": [],
   "actualsNote": "",
   "actualsProblems": [
-    "inquirer.net: feed could not be read (HTTP 403).",
     "Prior Notice: notice Website Posting itmsfuel Dec 29-Jan 4.pdf: no clear agreement among companies",
     "Oil Monitor: 2026-12-21: not a Tuesday, skipped",
     "Oil Monitor: 2026-12-14: not a Tuesday, skipped",
     "Oil Monitor: 2026-12-07: not a Tuesday, skipped"
   ],
-  "newsNote": "Some news sources were unavailable: Inquirer.",
+  "newsNote": "",
   "benchmark": {
-    "checkedAt": "2027-01-01T15:49:10.328Z",
+    "checkedAt": "2027-01-02T02:41:00.987Z",
     "checks": [
       {
         "date": "2026-12-21",
@@ -1516,20 +1516,27 @@
     "target": "2027-01-05",
     "status": "current",
     "estimate": {
-      "gasoline": -2
+      "gasoline": 2,
+      "diesel": -1.85
     },
     "items": [
       {
-        "title": "Gasoline prices seen rising by P2 a liter, diesel falling in first week of 2027",
-        "source": "Philstar.com",
-        "published": "2027-01-01T07:02:00.000Z",
-        "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUm1oOS1UdWJMVFNTeTAwdmgwRm1LREpCMUtqZkdEVFR2ZC1LcGg2U2YyWkRKTlVGR2J3TlNLNXRpRDRtbXVSdTNDRTYzT2RvTVlzb1cyMEhpUVNVYm9KY1ljOXhBSExfcFVvc0NUUEFYSHdod0ZUTFZTRG13TzBWUkV1dFF6YTU2T0owVEJhNEE2bVBqbHZmb2JfcTBjM0dkbjFheXdkOTloQ1VXdjVBNGd1RFBoM2lKR0dRWNIBwwFBVV95cUxNbTFsZXBUNEpnSG1NSllYZm41MVNUV2hzcS1Hd1VFNlBwY19oSG16S3NEU0ZXY1lzNE8wT29EZEpJZTRoSHBMMlhNRFRzaTRtUTJmTjlocUNNNFBsOFJYUmROMFpfMG1UaVNfVWI2ZXFJTFhmdExfc05BSWU0eHB5MU5raXNtNWVVY25QdlY3NVZnXzF0YVpScTNacVR0d1RyR3pmRVBNVGNrRFV5aHlXRVRDYVpfeWJ1RzhfUDhoQW9hLVE?oc=5"
+        "title": "Rollback for diesel, P2 hike for gasoline expected Jan. 5\nDiesel prices are expected to drop in the first full week of 2027, while gasoline prices could climb by as much as P2 a liter, as supply shifts in Asia push the two fuel price movements in opposite directions. An industry source projected a diesel rollback of P1.80 to P2 per liter for the week\n",
+        "source": "Inquirer",
+        "published": "2027-01-02T05:30:00.000Z",
+        "link": "https://business.inquirer.net/628635/rollback-for-diesel-p2-hike-for-gasoline-expected-jan-5"
       },
       {
-        "title": "Gasoline prices seen rising by P2 a liter, diesel falling in first week of 2027\nMotorists face mixed fuel price adjustments next week.\n",
-        "source": "Philstar",
-        "published": "2027-01-01T07:02:00.000Z",
-        "link": "https://www.philstar.com/business/2027/01/01/2580360/gasoline-prices-seen-rising-p2-liter-diesel-falling-first-week-2027"
+        "title": "Rollback for diesel, P2 hike for gasoline expected Jan. 5",
+        "source": "Inquirer.net",
+        "published": "2027-01-01T21:30:00.000Z",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNWkJXbjV3ZU82bWVOVG1hTTVHQUZnWFFwbkY1QVJNLS1xZUVSb0Jqb0o2elpjRm9nZ0xDaVBQNFRlQWR5ZUFkTGRqTkJCLUNYM3hNemlUeDFiSXlFdXdyeXhsRE14aFo3cjZXbnlRaWhJQWdlSmFUYjMxX0Q1Z0VkRUFVQlFZdmtWQjNIb19HY1huYVczWHNr0gGcAUFVX3lxTE1ua3ZwSmdpLW1iWi1LSHZ1V2tjNWhZd0VYVUc1aVk4MlRPSE9weVlkOWw3d1NfN3hnV2pveXVuNkw2T1BzdmNxOTlZbXZQUW5xMmVMQVBZNEtqTEoxWWt4ak1OZjFhcUNXeHJram95b1FOU3lWb1N2SWVDRHJMcC1WSDRUUGhUbmlhdGlXNTZuRXhVRVlyMkZaRmduVg?oc=5"
+      },
+      {
+        "title": "Gasoline prices seen rising by P2 a liter, diesel falling next week",
+        "source": "Philstar.com",
+        "published": "2027-01-01T06:57:45.000Z",
+        "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZklpV2ZLeW5qcUJMeFRkWTBMR2pXQ2pNQjU4aUZmYURMNms2YkFvaUIzQkcxRy1MZ2NVeThac3RRV0pxZWVKREVlYWI4eDhBenREdWxiOWRVZkIxbC1WT0ZBS2NQZWdQWThMU2ZQVkZZeG9tWjZNdzY1ODZnTHZNWGVBWDBXZnV1ZGx1bUZ6dHpEazRuWkRlaERzZFlNQi1ManJ4ZENTVU9JU2NTNXJpaVdNYXF6QdIBuwFBVV95cUxQOXZhMld0NVd4ek5RWExjUm56VUI0d2RGRTM1bmwxT2lkR0FHdVBIQ2s0TGF2WHkwS2JqVkwyMG4xcXNjZGJDcEQ4OTdwQUwyVnBLM0k2bUpIUGZuQ0cwYmplUGhJOWo0SlRPQm55QWpKYmI2bEdUOXUyMFJ0UXRPTFdoRlhBcm51akhod2pGd0xGSVNNY3dDZnd5eVM2TzI0Nm13Z184c3gxcW1vOHk1UDJjUEVNZERwTHE4?oc=5"
       },
       {
         "title": "Gasoline seen up by P1.80 per liter; diesel down P1.80 in first full week of New Year 2027, says source\n<img width=\"auto\" height=\"150\" src=\"https://images.gmanews.tv/webpics/2018/02/13_2018_02_14_14_27_39.jpg\"/><br/>Mixed movements are expected for pump prices in the first full week of the New Year 2027, with gasoline seen to increase while diesel prices decline.\n",
@@ -1573,7 +1580,7 @@
         "name": "Google News",
         "role": "main",
         "status": "ok",
-        "items": 22,
+        "items": 23,
         "url": "https://news.google.com/rss/search?q=oil%20price%20rollback%20OR%20hike%20next%20week%20Philippines%20diesel%20gasoline%20when%3A10d&hl=en-PH&gl=PH&ceid=PH:en"
       },
       {
@@ -1586,8 +1593,8 @@
       {
         "name": "Inquirer",
         "role": "fallback",
-        "status": "unavailable",
-        "error": "HTTP 403",
+        "status": "ok",
+        "items": 30,
         "url": "https://business.inquirer.net/feed"
       },
       {
@@ -1622,8 +1629,8 @@
       {
         "name": "inquirer.net",
         "role": "fallback",
-        "status": "unavailable",
-        "error": "HTTP 403",
+        "status": "ok",
+        "items": 0,
         "url": "https://business.inquirer.net/feed"
       },
       {
@@ -1687,19 +1694,25 @@
     ]
   },
   "news": {
-    "updatedAt": "2027-01-01T15:49:10.328Z",
+    "updatedAt": "2027-01-02T02:41:00.987Z",
     "items": [
       {
-        "title": "Gasoline prices seen rising by P2 a liter, diesel falling in first week of 2027",
-        "source": "Philstar.com",
-        "published": "2027-01-01T07:02:00.000Z",
-        "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUm1oOS1UdWJMVFNTeTAwdmgwRm1LREpCMUtqZkdEVFR2ZC1LcGg2U2YyWkRKTlVGR2J3TlNLNXRpRDRtbXVSdTNDRTYzT2RvTVlzb1cyMEhpUVNVYm9KY1ljOXhBSExfcFVvc0NUUEFYSHdod0ZUTFZTRG13TzBWUkV1dFF6YTU2T0owVEJhNEE2bVBqbHZmb2JfcTBjM0dkbjFheXdkOTloQ1VXdjVBNGd1RFBoM2lKR0dRWNIBwwFBVV95cUxNbTFsZXBUNEpnSG1NSllYZm41MVNUV2hzcS1Hd1VFNlBwY19oSG16S3NEU0ZXY1lzNE8wT29EZEpJZTRoSHBMMlhNRFRzaTRtUTJmTjlocUNNNFBsOFJYUmROMFpfMG1UaVNfVWI2ZXFJTFhmdExfc05BSWU0eHB5MU5raXNtNWVVY25QdlY3NVZnXzF0YVpScTNacVR0d1RyR3pmRVBNVGNrRFV5aHlXRVRDYVpfeWJ1RzhfUDhoQW9hLVE?oc=5"
+        "title": "Rollback for diesel, P2 hike for gasoline expected Jan. 5\nDiesel prices are expected to drop in the first full week of 2027, while gasoline prices could climb by as much as P2 a liter, as supply shifts in Asia push the two fuel price movements in opposite directions. An industry source projected a diesel rollback of P1.80 to P2 per liter for the week\n",
+        "source": "Inquirer",
+        "published": "2027-01-02T05:30:00.000Z",
+        "link": "https://business.inquirer.net/628635/rollback-for-diesel-p2-hike-for-gasoline-expected-jan-5"
       },
       {
-        "title": "Gasoline prices seen rising by P2 a liter, diesel falling in first week of 2027\nMotorists face mixed fuel price adjustments next week.\n",
-        "source": "Philstar",
-        "published": "2027-01-01T07:02:00.000Z",
-        "link": "https://www.philstar.com/business/2027/01/01/2580360/gasoline-prices-seen-rising-p2-liter-diesel-falling-first-week-2027"
+        "title": "Rollback for diesel, P2 hike for gasoline expected Jan. 5",
+        "source": "Inquirer.net",
+        "published": "2027-01-01T21:30:00.000Z",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNWkJXbjV3ZU82bWVOVG1hTTVHQUZnWFFwbkY1QVJNLS1xZUVSb0Jqb0o2elpjRm9nZ0xDaVBQNFRlQWR5ZUFkTGRqTkJCLUNYM3hNemlUeDFiSXlFdXdyeXhsRE14aFo3cjZXbnlRaWhJQWdlSmFUYjMxX0Q1Z0VkRUFVQlFZdmtWQjNIb19HY1huYVczWHNr0gGcAUFVX3lxTE1ua3ZwSmdpLW1iWi1LSHZ1V2tjNWhZd0VYVUc1aVk4MlRPSE9weVlkOWw3d1NfN3hnV2pveXVuNkw2T1BzdmNxOTlZbXZQUW5xMmVMQVBZNEtqTEoxWWt4ak1OZjFhcUNXeHJram95b1FOU3lWb1N2SWVDRHJMcC1WSDRUUGhUbmlhdGlXNTZuRXhVRVlyMkZaRmduVg?oc=5"
+      },
+      {
+        "title": "Gasoline prices seen rising by P2 a liter, diesel falling next week",
+        "source": "Philstar.com",
+        "published": "2027-01-01T06:57:45.000Z",
+        "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZklpV2ZLeW5qcUJMeFRkWTBMR2pXQ2pNQjU4aUZmYURMNms2YkFvaUIzQkcxRy1MZ2NVeThac3RRV0pxZWVKREVlYWI4eDhBenREdWxiOWRVZkIxbC1WT0ZBS2NQZWdQWThMU2ZQVkZZeG9tWjZNdzY1ODZnTHZNWGVBWDBXZnV1ZGx1bUZ6dHpEazRuWkRlaERzZFlNQi1ManJ4ZENTVU9JU2NTNXJpaVdNYXF6QdIBuwFBVV95cUxQOXZhMld0NVd4ek5RWExjUm56VUI0d2RGRTM1bmwxT2lkR0FHdVBIQ2s0TGF2WHkwS2JqVkwyMG4xcXNjZGJDcEQ4OTdwQUwyVnBLM0k2bUpIUGZuQ0cwYmplUGhJOWo0SlRPQm55QWpKYmI2bEdUOXUyMFJ0UXRPTFdoRlhBcm51akhod2pGd0xGSVNNY3dDZnd5eVM2TzI0Nm13Z184c3gxcW1vOHk1UDJjUEVNZERwTHE4?oc=5"
       },
       {
         "title": "Gasoline seen up by P1.80 per liter; diesel down P1.80 in first full week of New Year 2027, says source\n<img width=\"auto\" height=\"150\" src=\"https://images.gmanews.tv/webpics/2018/02/13_2018_02_14_14_27_39.jpg\"/><br/>Mixed movements are expected for pump prices in the first full week of the New Year 2027, with gasoline seen to increase while diesel prices decline.\n",
